@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetGestión — Demo · Mutualismo e historia clínica</title>
+<meta name="theme-color" content="#1B3A6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZyBmaWxsPSIjMUIzQTZCIj4KICAgIDxlbGxpcHNlIGN4PSIyMiIgY3k9IjQ0IiByeD0iOC41IiByeT0iMTEiIHRyYW5zZm9ybT0icm90YXRlKC0yMiAyMiA0NCkiLz4KICAgIDxlbGxpcHNlIGN4PSIzOSIgY3k9IjI3IiByeD0iOSIgcnk9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSgtOCAzOSAyNykiLz4KICAgIDxlbGxpcHNlIGN4PSI2MSIgY3k9IjI3IiByeD0iOSIgcnk9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDYxIDI3KSIvPgogICAgPGVsbGlwc2UgY3g9Ijc4IiBjeT0iNDQiIHJ4PSI4LjUiIHJ5PSIxMSIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNzggNDQpIi8+CiAgICA8cGF0aCBkPSJNNTAgNDZjLTkgMC0xNSA3LTIxIDE1LTYgOC05IDEzLTkgMTkgMCA4IDYgMTIgMTMgMTIgNyAwIDExLTMgMTctM3MxMCAzIDE3IDNjNyAwIDEzLTQgMTMtMTIgMC02LTMtMTEtOS0xOS02LTgtMTItMTUtMjEtMTV6Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiMyQkI2NzMiPgogICAgPHJlY3QgeD0iNDUiIHk9IjU4IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSIyIi8+CiAgICA8cmVjdCB4PSIzNiIgeT0iNjciIHdpZHRoPSIyOCIgaGVpZ2h0PSIxMCIgcng9IjIiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VetGestión">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #F7F8FA; color: #1a1a1a; font-size: 15px; }
+.app { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.login-screen { max-width: 400px; margin: 80px auto; background: #fff; border-radius: 12px; border: 1px solid #e0e0e0; padding: 2.5rem; text-align: center; }
+.login-screen h1 { font-size: 22px; color: #1B3A6B; margin-bottom: 8px; }
+.login-screen p { font-size: 14px; color: #666; margin-bottom: 2rem; }
+.btn-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #fff; font-size: 15px; cursor: pointer; color: #333; }
+.btn-google:hover { background: #f5f5f5; }
+.btn-google img { width: 20px; height: 20px; }
+.no-access { color: #dc3545; font-size: 14px; margin-top: 1rem; }
+.header { background: #1B3A6B; color: #fff; border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.header h1 { font-size: 20px; }
+.header p { font-size: 13px; opacity: 0.75; }
+.header-right { text-align: right; }
+.header-right .mes { font-size: 13px; opacity: 0.8; }
+.header-right .user { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.btn-logout { font-size: 12px; background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 3px 10px; border-radius: 6px; cursor: pointer; margin-top: 4px; }
+.sync-status { font-size: 12px; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-top: 4px; }
+.sync-ok { background: #d4edda; color: #155724; }
+.sync-err { background: #f8d7da; color: #721c24; }
+.tabs { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab { padding: 8px 18px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; cursor: pointer; background: #fff; color: #555; }
+.tab.active { background: #1B3A6B; color: #fff; border-color: #1B3A6B; }
+.section { display: none; }
+.section.active { display: block; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 1rem; }
+.metric { background: #fff; border-radius: 8px; padding: 1rem; border: 1px solid #e0e0e0; }
+.metric .label { font-size: 12px; color: #666; margin-bottom: 4px; }
+.metric .value { font-size: 24px; font-weight: bold; color: #1B3A6B; }
+.metric .value.danger { color: #dc3545; }
+.metric .value.success { color: #28a745; }
+.card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 16px; font-weight: bold; margin-bottom: 1rem; color: #1B3A6B; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-row.full { grid-template-columns: 1fr; }
+.form-row.tri { grid-template-columns: 1fr 1fr 1fr; }
+.form-group label { font-size: 13px; color: #555; display: block; margin-bottom: 4px; }
+.form-group input, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: #1B3A6B; }
+.btn { padding: 8px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: #1B3A6B; color: #fff; }
+.btn-success { background: #28a745; color: #fff; }
+.btn-warning { background: #e67e22; color: #fff; }
+.btn-wa { background: #25D366; color: #fff; border: none; }
+.btn-outline { background: #fff; color: #555; border: 1px solid #ccc; }
+.btn-export { background: #217346; color: #fff; border: none; }
+.btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.search-bar { display: flex; gap: 8px; margin-bottom: 1rem; }
+.search-bar input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+th { font-size: 12px; font-weight: bold; color: #555; text-align: left; padding: 8px 10px; border-bottom: 2px solid #eee; background: #f8f9fa; }
+td { padding: 9px 10px; border-bottom: 1px solid #f0f0f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+tr:hover td { background: #f8f9fa; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.badge.ok { background: #d4edda; color: #155724; }
+.badge.mora { background: #f8d7da; color: #721c24; }
+.badge.atrasado { background: #fff3cd; color: #856404; }
+.action-btn { background: none; border: none; cursor: pointer; color: #666; font-size: 16px; padding: 3px 6px; border-radius: 4px; }
+.action-btn:hover { background: #f0f0f0; }
+.mora-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.mora-item:last-child { border-bottom: none; }
+.empty { text-align: center; color: #999; font-size: 14px; padding: 2rem; }
+.cuota-info { background: #EBF3FF; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #555; margin-bottom: 1rem; display: flex; gap: 16px; flex-wrap: wrap; }
+.cuota-info strong { color: #1B3A6B; }
+.mascota-block { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px; position: relative; background: #fafafa; }
+.mascota-block h3 { font-size: 14px; color: #666; margin-bottom: 10px; }
+.mascota-remove { position: absolute; top: 10px; right: 10px; background: none; border: none; cursor: pointer; color: #dc3545; font-size: 18px; font-weight: bold; }
+.section-divider { font-size: 12px; font-weight: bold; color: #888; border-bottom: 1px solid #eee; padding-bottom: 6px; margin: 1rem 0 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.overlay.visible { display: flex; }
+.modal { background: #fff; border-radius: 12px; padding: 1.5rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee; }
+.modal-header h2 { font-size: 18px; color: #1B3A6B; }
+.recibo-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+.recibo-row:last-of-type { border-bottom: none; }
+.recibo-row .rl { color: #666; }
+.recibo-row .rv { font-weight: bold; }
+.recibo-total { background: #d4edda; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; margin: 1rem 0; }
+.recibo-total .rl { color: #155724; font-size: 15px; font-weight: bold; }
+.recibo-total .rv { color: #155724; font-size: 22px; font-weight: bold; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; background: #1B3A6B; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; color: #fff; flex-shrink: 0; }
+.perfil-field { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+.perfil-field:last-child { border-bottom: none; }
+.perfil-field .fl { color: #666; }
+.perfil-field .fv { font-weight: bold; text-align: right; max-width: 60%; word-break: break-word; white-space: normal; }
+.pet-card { background: #EBF3FF; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.pet-name { font-size: 14px; font-weight: bold; color: #1B3A6B; margin-bottom: 4px; }
+.pet-details { font-size: 13px; color: #555; display: flex; gap: 12px; flex-wrap: wrap; }
+.loading { text-align: center; padding: 3rem; color: #888; }
+.mes-check { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+.mes-check.selected { background: #EBF3FF; border-color: #1B3A6B; }
+.mes-check label { font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
+.mes-check .monto { font-size: 14px; font-weight: bold; color: #1B3A6B; }
+.total-atrasado { background: #fff3cd; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; margin: 1rem 0; }
+.total-atrasado .rl { color: #856404; font-size: 15px; font-weight: bold; }
+.total-atrasado .rv { color: #856404; font-size: 22px; font-weight: bold; }
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .form-row.tri { grid-template-columns: 1fr 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── v2 ── */
+.form-row .form-group.full { grid-column: 1 / -1; }
+.form-group textarea { width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:6px; font-size:14px; font-family:inherit; resize:vertical; }
+.form-group textarea:focus { outline:none; border-color:#1B3A6B; }
+.badge.cliente { background:#e8e4f8; color:#4b3a8f; }
+.check-fallecida { display:flex; align-items:center; gap:6px; font-size:13px; color:#666; margin-top:4px; }
+.check-fallecida input { width:auto; }
+.alerta-mini { font-size:12px; color:#a12a2a; margin-top:4px; }
+.alerta-box { background:#fdecea; color:#a12a2a; border-radius:8px; padding:8px 12px; font-size:14px; margin-bottom:10px; font-weight:bold; }
+.alerta-box.gris { background:#e9ecef; color:#555; font-weight:normal; }
+.modal.modal-ancho { max-width: 860px; }
+.adj-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.adj-chip { display:inline-flex; align-items:center; gap:4px; background:#EBF3FF; color:#1B3A6B; border:1px solid #c9dbf5; border-radius:14px; padding:3px 10px; font-size:13px; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.adj-x { border:none; background:none; color:#a12a2a; cursor:pointer; font-size:13px; padding:0 0 0 4px; }
+#rg-files { font-size:14px; }
+a.btn { text-decoration:none; display:inline-block; }
+.ficha-datos { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:6px 18px; background:#f7f9fc; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+.ficha-datos .fl { color:#777; margin-right:6px; }
+.ficha-datos .fv { font-weight:bold; }
+.ficha-botones { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+.ficha-botones .btn { padding:6px 10px; font-size:13px; }
+.reg-item { border:1px solid #e3e8f0; border-left:4px solid #1B3A6B; border-radius:8px; padding:10px 12px; margin-bottom:10px; background:#fff; }
+.reg-item.reg-vacuna { border-left-color:#28a745; }
+.reg-item.reg-desparasitacion { border-left-color:#e67e22; }
+.reg-item.reg-cirugia { border-left-color:#dc3545; }
+.reg-item.reg-nota { border-left-color:#888; }
+.reg-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
+.reg-linea { font-size:14px; margin-top:3px; }
+.reg-linea .fl { color:#777; }
+.paciente-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 8px; border-bottom:1px solid #f0f0f0; cursor:pointer; border-radius:6px; }
+.paciente-row:hover { background:#f3f7ff; }
+@media (max-width: 600px) { .paciente-row { flex-direction:column; align-items:flex-start; } .reg-head { flex-direction:column; } }
+#login-screen { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:#f4f6fa; z-index:9999; padding:20px; }
+.login-card { background:#fff; border-radius:14px; padding:32px 28px; max-width:360px; width:100%; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,.08); }
+.login-card img { height:80px; width:auto; object-fit:contain; margin-bottom:12px; }
+.login-card h1 { color:#1B3A6B; font-size:20px; margin-bottom:4px; }
+.login-card p { color:#777; font-size:14px; margin-bottom:22px; }
+.btn-google { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:12px; border:1px solid #ccc; border-radius:8px; background:#fff; font-size:15px; cursor:pointer; }
+.btn-google:hover { background:#f5f7fb; }
+#login-error { color:#dc3545; font-size:13px; margin-top:14px; min-height:18px; }
+.user-box { display:flex; align-items:center; gap:8px; font-size:12px; color:#666; margin-top:4px; flex-wrap:wrap; justify-content:flex-end; }
+.user-box button { border:1px solid #ccc; background:#fff; border-radius:6px; padding:2px 8px; font-size:12px; cursor:pointer; }
+.badge.baja { background:#e9ecef; color:#555; }
+tr.fila-baja td { color:#999; }
+.aviso { display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fff8e1; border:1px solid #ffe08a; color:#7a5b00; border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:1rem; }
+.mora-total { background:#fdecea; color:#a12a2a; border-radius:8px; padding:10px 14px; font-size:14px; margin-bottom:10px; }
+.ver-bajas { display:flex; align-items:center; gap:6px; font-size:13px; color:#666; margin-top:8px; }
+body.guardando .btn, body.guardando button { pointer-events:none; opacity:.6; }
+
+/* ── VetGestión demo ── */
+.demo-banner { background:#e9f7ef; border:1px solid #b6e3c8; color:#1d5c3a; border-radius:10px; padding:10px 14px; margin-bottom:1rem; font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.demo-banner a { color:#1B3A6B; font-weight:bold; text-decoration:none; white-space:nowrap; }
+.demo-banner .contacto { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.demo-banner button { border:1px solid #9fd4b5; background:#fff; color:#1d5c3a; border-radius:6px; padding:4px 10px; font-size:13px; cursor:pointer; }
+.vg-marca { font-size:12px; opacity:.8; margin-top:2px; }
+.login-card .vg-sub { color:#1B3A6B; font-size:14px; font-weight:bold; margin:-14px 0 14px; }
+.login-card ul { text-align:left; font-size:13px; color:#555; margin:0 0 18px 18px; line-height:1.6; }
+.login-contacto { font-size:12px; color:#777; margin-top:16px; line-height:1.7; }
+.login-contacto a { color:#1B3A6B; text-decoration:none; font-weight:bold; }
+.wa-burbuja { background:#e7ffdb; border-radius:10px; padding:12px 14px; white-space:pre-wrap; font-size:14px; line-height:1.45; text-align:left; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+.btn-danger { background:#dc3545; color:#fff; }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <img src="" data-logo alt="VetGestión">
+    <h1>VetGestión</h1>
+    <p>Mutualismo e historia clínica para veterinarias</p>
+    <div class="vg-sub">Demo para probar sin compromiso</div>
+    <ul>
+      <li>Socios, cuotas, recibos y morosos</li>
+      <li>Historia clínica de socios y clientes</li>
+      <li>Vacunas y controles con aviso por WhatsApp</li>
+    </ul>
+    <button class="btn btn-primary" id="login-btn" onclick="ingresar()" style="width:100%;padding:12px;font-size:15px">▶ Entrar al demo</button>
+    <div id="login-error"></div>
+    <div style="font-size:12px;color:#888">Sin contraseña. Los datos son ficticios y quedan solo en tu navegador.</div>
+    <div class="login-contacto">¿Te interesa para tu veterinaria?<br><a href="https://wa.me/59899193716?text=Hola!%20Vi%20el%20demo%20de%20VetGesti%C3%B3n%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">📱 099 193 716</a><br><a href="mailto:vetgestion2026@gmail.com?subject=Consulta%20por%20VetGesti%C3%B3n">✉️ vetgestion2026@gmail.com</a><br><a href="https://instagram.com/vet.gestion" target="_blank" rel="noopener">📷 @vet.gestion</a></div>
+  </div>
+</div>
+
+<div id="app-main" style="display:none">
+
+<div class="app">
+  <div class="header">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="" data-logo style="height:52px;width:auto;object-fit:contain;border-radius:6px;background:#fff;padding:2px">
+        <div>
+          <h1 class="clinica-nombre">Veterinaria Demo</h1>
+          <p>Mutualismo e historia clínica · <strong>VetGestión</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="mes" id="mes-actual"></div>
+      <span class="sync-status sync-ok" id="sync-status">● Demo</span>
+      <div class="user-box"><button onclick="salir()">Salir del demo</button></div>
+    </div>
+  </div>
+
+
+  <div class="demo-banner">
+    <div>🧪 <strong>Estás usando el demo de VetGestión.</strong> Todo es de ejemplo: probá cargar socios, cobrar cuotas o abrir una historia clínica. <button onclick="reiniciarDemo()">↺ Volver a los datos de ejemplo</button></div>
+    <div class="contacto"><a href="https://wa.me/59899193716?text=Hola!%20Vi%20el%20demo%20de%20VetGesti%C3%B3n%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">📱 099 193 716</a><a href="mailto:vetgestion2026@gmail.com?subject=Consulta%20por%20VetGesti%C3%B3n">✉️ vetgestion2026@gmail.com</a><a href="https://instagram.com/vet.gestion" target="_blank" rel="noopener">📷 @vet.gestion</a></div>
+  </div>
+
+  <div id="wa-demo-overlay" class="overlay" style="z-index:1300">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-header"><h2>📱 Mensaje de WhatsApp</h2><button class="action-btn" onclick="cerrarWaDemo()" style="font-size:22px">&times;</button></div>
+      <div style="font-size:13px;color:#666;margin-bottom:10px">En el demo no se envía nada (los teléfonos son inventados). En tu versión se abre WhatsApp con este mensaje listo para mandar:</div>
+      <div class="wa-burbuja" id="wa-demo-texto"></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="cerrarWaDemo()">Entendido</button></div>
+    </div>
+  </div>
+
+  <!-- RECIBO MODAL -->
+  <div id="recibo-overlay" class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="" data-logo style="height:56px;width:auto;object-fit:contain;border-radius:6px">
+          <div>
+            <h2 class="clinica-nombre">Veterinaria Demo</h2>
+            <div style="font-size:13px;color:#666">Comprobante de pago — Mutualismo</div>
+            <div style="font-size:12px;color:#999;margin-top:2px" id="r-num"></div>
+          </div>
+        </div>
+        <button class="action-btn" onclick="cerrarRecibo()" style="font-size:22px">&times;</button>
+      </div>
+      <div id="r-body"></div>
+      <div class="recibo-total"><div class="rl">Total abonado</div><div class="rv" id="r-total"></div></div>
+      <div style="text-align:center;font-size:12px;color:#999;margin-bottom:1rem">Gracias por confiar en <span class="clinica-nombre">Veterinaria Demo</span></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="cerrarRecibo()">&times; Cerrar</button>
+        <button class="btn btn-wa" id="btn-wa" onclick="enviarWA()">📱 WhatsApp</button>
+        <button class="btn btn-success" onclick="imprimirRecibo()">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFIL MODAL -->
+  <div id="perfil-overlay" class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="avatar" id="p-avatar"></div>
+          <div>
+            <div style="font-size:17px;font-weight:bold;color:#1B3A6B" id="p-nombre"></div>
+            <div style="font-size:13px;color:#666" id="p-sub"></div>
+          </div>
+        </div>
+        <button class="action-btn" onclick="cerrarPerfil()" style="font-size:22px">&times;</button>
+      </div>
+      <div class="section-divider">👤 Datos del tutor</div>
+      <div id="p-tutor"></div>
+      <div class="section-divider" style="margin-top:1.25rem">🐾 Mascotas</div>
+      <div id="p-mascotas"></div>
+      <div class="section-divider" style="margin-top:1.25rem">💰 Historial de cobros</div>
+      <div id="p-cobros"></div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="btn btn-wa" id="p-btn-wa" onclick="waDesde()">📱 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIGURACIÓN -->
+  <div id="clave-overlay" class="overlay">
+    <div class="modal" style="max-width:340px">
+      <h2 id="clave-titulo" style="color:#1B3A6B;font-size:17px;margin-bottom:4px"></h2>
+      <div id="clave-sub" style="font-size:13px;color:#777;margin-bottom:12px"></div>
+      <input type="password" id="clave-input" autocomplete="off" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px">
+      <div id="clave-error" style="color:#dc3545;font-size:13px;min-height:16px;margin-top:6px"></div>
+      <div class="btn-row" style="justify-content:flex-end">
+        <button class="btn btn-outline" id="clave-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="clave-ok">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="config-overlay" class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ Configuración</h2>
+        <button class="action-btn" onclick="cerrarConfig()" style="font-size:22px">&times;</button>
+      </div>
+      <div class="section-divider">🏥 Veterinaria</div>
+      <div class="form-group" style="margin-bottom:1rem"><label>Nombre (aparece en recibos, historias y mensajes)</label>
+        <input type="text" id="cfg-clinica" maxlength="60" placeholder="Veterinaria …"></div>
+      <div class="section-divider">💰 Tarifas</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cuota base (1 mascota) $</label>
+          <input type="number" id="cfg-base" min="0">
+        </div>
+        <div class="form-group">
+          <label>Adicional por mascota extra $</label>
+          <input type="number" id="cfg-extra" min="0">
+        </div>
+      </div>
+      <div style="background:#EBF3FF;border-radius:8px;padding:10px 14px;font-size:13px;color:#555;margin-bottom:1rem">
+        Ejemplo con configuración actual: 1 mascota = <strong id="cfg-ej1">$—</strong> · 2 mascotas = <strong id="cfg-ej2">$—</strong> · 3 mascotas = <strong id="cfg-ej3">$—</strong>
+      </div>
+      <div class="section-divider" style="margin-top:1rem">🩺 Veterinarios</div>
+      <div class="form-group" style="margin-bottom:1rem"><label>Uno por renglón (aparecen para elegir en cada consulta)</label>
+        <textarea id="cfg-vets" rows="3" placeholder="Dra. Ana Silva&#10;Dr. Juan Pérez"></textarea></div>
+      <div class="section-divider" style="margin-top:1rem">🗑️ Administración de datos</div>
+      <div style="background:#fff3cd;border-radius:8px;padding:12px;margin-bottom:1rem;font-size:13px;color:#856404">
+        ⚠️ Las siguientes acciones son irreversibles. Usalas solo para limpiar datos de prueba. (En el demo podés volver a los datos de ejemplo con el botón ↺ de arriba.)
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="cambiarClave()">🔑 Cambiar contraseña</button>
+        <button class="btn btn-outline" onclick="descargarRespaldo()">💾 Descargar respaldo completo</button>
+        <button class="btn btn-danger" onclick="borrarCobros()">🗑 Borrar todos los cobros</button>
+        <button class="btn btn-danger" onclick="borrarSocios()">🗑 Borrar todos los socios</button>
+        <button class="btn btn-danger" onclick="borrarTodo()">🗑 Borrar TODO</button>
+      </div>
+      <div class="btn-row" style="margin-top:1.5rem">
+        <button class="btn btn-outline" onclick="cerrarConfig()">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarConfig()">✓ Guardar configuración</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR SOCIO -->
+  <div id="editar-overlay" class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="e-titulo">✏️ Editar socio</h2>
+        <button class="action-btn" onclick="cerrarEditar()" style="font-size:22px">&times;</button>
+      </div>
+      <input type="hidden" id="e-id">
+      <div class="section-divider">👤 Datos del tutor</div>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre completo *</label><input type="text" id="e-nombre"></div>
+        <div class="form-group"><label>Cédula *</label><input type="text" id="e-ci"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Teléfono (celular)</label><input type="tel" id="e-tel" placeholder="099 123 456"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="e-email"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Dirección</label><input type="text" id="e-dir"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" id="e-grupo-alta"><label>Fecha de alta</label><input type="date" id="e-fecha"></div>
+        <div class="form-group" id="e-grupo-baja"><label>Baja: último mes que paga (vacío = activo)</label><input type="month" id="e-baja"></div>
+        <div class="form-group"><label>Notas</label><input type="text" id="e-notas"></div>
+      </div>
+      <div class="section-divider" style="margin-top:1rem">🐾 Mascotas</div>
+      <div id="e-mascotas-form"></div>
+      <button class="btn btn-outline" onclick="addMascotaEdit()" style="margin-bottom:1rem">+ Agregar mascota</button>
+      <div class="cuota-info">
+        Cuota estimada: <strong id="e-cuota-preview">$—</strong>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="cerrarEditar()">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarEdicion()">✓ Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MESES ATRASADOS -->
+  <div id="atrasados-overlay" class="overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Cobro de meses atrasados</h2>
+          <div style="font-size:13px;color:#666" id="at-socio-nombre"></div>
+        </div>
+        <button class="action-btn" onclick="cerrarAtrasados()" style="font-size:22px">&times;</button>
+      </div>
+      <p style="font-size:13px;color:#666;margin-bottom:1rem">Seleccioná los meses que querés cobrar:</p>
+      <div id="at-meses-list"></div>
+      <div class="total-atrasado" id="at-total-box" style="display:none">
+        <div class="rl">Total a cobrar</div>
+        <div class="rv" id="at-total"></div>
+      </div>
+      <div class="form-row" style="margin-top:12px">
+        <div class="form-group"><label>Forma de pago</label>
+          <select id="at-forma"><option>Efectivo</option><option>Transferencia</option><option>Débito</option></select>
+        </div>
+        <div class="form-group"><label>Observación</label>
+          <input type="text" id="at-obs" placeholder="Opcional...">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="cerrarAtrasados()">Cancelar</button>
+        <button class="btn btn-warning" onclick="registrarAtrasados()">💰 Registrar y generar recibo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('resumen',this)">📊 Resumen</button>
+    <button class="tab" onclick="showTab('socios',this)">👥 Socios</button>
+    <button class="tab" onclick="showTab('nuevo',this)">+ Nuevo</button>
+    <button class="tab" data-tab="clinica" onclick="showTab('clinica',this)">🩺 Clínica</button>
+    <button class="tab" onclick="showTab('cobros',this)">💰 Cobros</button>
+    <button class="tab" onclick="showTab('mora',this)">⚠️ Morosos</button>
+  </div>
+
+  <div id="tab-resumen" class="section active">
+    <div class="aviso" id="aviso-respaldo"><span id="aviso-respaldo-txt"></span><button class="btn btn-outline" style="padding:5px 10px;font-size:13px" onclick="descargarRespaldo()">💾 Descargar respaldo</button></div>
+    <div class="metrics">
+      <div class="metric"><div class="label">Socios activos</div><div class="value" id="m-socios">—</div></div>
+      <div class="metric"><div class="label">Mascotas</div><div class="value" id="m-mascotas">—</div></div>
+      <div class="metric"><div class="label">En mora</div><div class="value danger" id="m-mora">—</div></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:1rem;flex-wrap:wrap">
+      <button class="btn btn-outline" onclick="abrirFinanzas()">📈 Ver finanzas</button>
+      <button class="btn btn-outline" onclick="abrirConfig()">⚙️ Configuración</button>
+      <button class="btn btn-outline" id="btn-bloquear" onclick="bloquear()" style="display:none">🔒 Bloquear</button>
+      <button class="btn btn-export" onclick="exportarExcel()">📥 Exportar a Excel</button>
+    </div>
+    <div id="finanzas-panel" style="display:none;margin-bottom:1rem">
+      <div class="card" style="background:#EBF3FF">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h2 style="margin-bottom:0">📈 Finanzas</h2>
+          <button class="action-btn" onclick="toggleFinanzas()" style="font-size:20px">&times;</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="label">Esperado este mes</div><div class="value" id="m-esperado">—</div></div>
+          <div class="metric"><div class="label">Cobrado de cuotas de este mes</div><div class="value success" id="m-cobrado">—</div></div>
+          <div class="metric"><div class="label">Pendiente este mes</div><div class="value danger" id="m-pendiente">—</div></div>
+          <div class="metric"><div class="label">Ingresado este mes (por fecha de cobro)</div><div class="value success" id="m-ingresos">—</div></div>
+          <div class="metric"><div class="label">Total cobrado histórico</div><div class="value" id="m-historico">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Actividad reciente</h2>
+      <div id="actividad-list"><div class="loading">Cargando...</div></div>
+    </div>
+  </div>
+
+  <div id="tab-clinica" class="section">
+    <div class="search-bar">
+      <input type="text" id="cl-search" placeholder="Buscar paciente: mascota, tutor, cédula, teléfono o chip..." oninput="renderClinica()">
+    </div>
+    <div class="card">
+      <h2>Pacientes</h2>
+      <div id="cl-resultados"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0">💉 Vencimientos y controles</h2>
+        <select id="venc-rango" onchange="cargarVencimientos()" style="padding:6px 8px;border:1px solid #ccc;border-radius:6px">
+          <option value="30">Vencidos y próximos 30 días</option>
+          <option value="7">Vencidos y próximos 7 días</option>
+          <option value="vencidos">Solo vencidos</option>
+        </select>
+      </div>
+      <div id="venc-list"></div>
+    </div>
+  </div>
+
+  <div id="ficha-overlay" class="overlay">
+    <div class="modal modal-ancho">
+      <div class="modal-header">
+        <div><h2 id="f-titulo" style="margin-bottom:4px"></h2><div id="f-sub"></div></div>
+        <button class="action-btn" onclick="cerrarFicha()" style="font-size:22px">&times;</button>
+      </div>
+      <div id="f-alertas"></div>
+      <div id="f-datos" class="ficha-datos"></div>
+      <div class="ficha-botones">
+        <button class="btn btn-primary" onclick="nuevoRegistro('consulta')">🩺 Consulta</button>
+        <button class="btn btn-success" onclick="nuevoRegistro('vacuna')">💉 Vacuna</button>
+        <button class="btn btn-warning" onclick="nuevoRegistro('desparasitacion')">🪱 Desparasitación</button>
+        <button class="btn btn-outline" onclick="nuevoRegistro('cirugia')">🏥 Cirugía / proc.</button>
+        <button class="btn btn-outline" onclick="nuevoRegistro('estudio')">🔬 Estudio / análisis</button>
+        <button class="btn btn-outline" onclick="nuevoRegistro('nota')">📝 Nota</button>
+      </div>
+      <div class="ficha-botones">
+        <button class="btn btn-outline" onclick="editarDatosFicha()">✏️ Editar datos</button>
+        <button class="btn btn-outline" onclick="imprimirHistoria()">🖨️ Imprimir historia</button>
+        <button class="btn btn-wa" onclick="enviarHistoriaPDF()">📤 Enviar historia (PDF)</button>
+        <button class="btn btn-outline" id="f-btn-wa" onclick="waFicha()">💬 Chat con el tutor</button>
+      </div>
+      <div class="section-divider">📋 Historia clínica</div>
+      <div id="f-historia"><div class="loading">Cargando…</div></div>
+    </div>
+  </div>
+
+  <div id="reg-overlay" class="overlay" style="z-index:1100">
+    <div class="modal modal-ancho">
+      <div class="modal-header">
+        <h2 id="reg-titulo"></h2>
+        <button class="action-btn" onclick="cerrarRegistro()" style="font-size:22px">&times;</button>
+      </div>
+      <div id="reg-form"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="cerrarRegistro()">Cancelar</button>
+        <button class="btn btn-primary" id="reg-guardar" onclick="guardarRegistro()">✓ Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="visor-overlay" class="overlay" style="z-index:1200">
+    <div class="modal modal-ancho">
+      <div class="modal-header">
+        <h2 id="visor-titulo" style="word-break:break-word"></h2>
+        <button class="action-btn" onclick="cerrarVisor()" style="font-size:22px">&times;</button>
+      </div>
+      <div id="visor-cuerpo" style="text-align:center"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="cerrarVisor()">Cerrar</button>
+        <a class="btn btn-outline" id="visor-descargar" href="#" download>⬇️ Descargar</a>
+        <button class="btn btn-wa" onclick="compartirAdjunto()">📤 Compartir / WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-socios" class="section">
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar por nombre, apellido, cédula, N° socio o mascota..." id="search-input" oninput="renderSocios()">
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <label class="ver-bajas"><input type="checkbox" id="ver-bajas" onchange="renderSocios()"> <span id="ver-bajas-lbl">Mostrar dados de baja</span></label>
+        <label class="ver-bajas"><input type="checkbox" id="ver-clientes" onchange="renderSocios()"> <span id="ver-clientes-lbl">Mostrar clientes no socios</span></label>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table>
+        <thead><tr>
+          <th style="width:8%">N° Socio</th>
+          <th style="width:18%">Nombre</th>
+          <th style="width:13%">Cédula</th>
+          <th style="width:7%">Masc.</th>
+          <th style="width:10%">Cuota</th>
+          <th style="width:12%">Estado</th>
+          <th style="width:13%">Teléfono</th>
+          <th style="width:19%">Acciones</th>
+        </tr></thead>
+        <tbody id="tabla-socios"></tbody>
+      </table>
+      <div id="tabla-empty" class="empty" style="display:none">No se encontraron socios</div>
+    </div>
+  </div>
+
+  <div id="tab-nuevo" class="section">
+    <div class="card">
+      <h2 id="n-titulo">Registrar nuevo socio</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Tipo</label>
+          <select id="n-tipo" onchange="cambiarTipoNuevo()">
+            <option value="socio">Socio del mutualismo (paga cuota)</option>
+            <option value="cliente">Cliente no socio (solo clínica)</option>
+          </select></div>
+        <div class="form-group"></div>
+      </div>
+      <div class="section-divider">👤 Datos del tutor</div>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre completo *</label><input type="text" id="n-nombre" placeholder="Juan Pérez"></div>
+        <div class="form-group"><label>Cédula *</label><input type="text" id="n-ci" placeholder="1.234.567-8"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Teléfono (celular)</label><input type="tel" id="n-tel" placeholder="099 123 456"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="n-email" placeholder="correo@mail.com"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Dirección</label><input type="text" id="n-dir" placeholder="Calle, número, ciudad"></div>
+      </div>
+      <div class="section-divider" style="margin-top:1.25rem">🐾 Mascotas</div>
+      <div id="mascotas-form"></div>
+      <button class="btn btn-outline" onclick="addMascota()" style="margin-bottom:1rem">+ Agregar mascota</button>
+      <div class="cuota-info" id="n-cuota-info">
+        Cuota base: <strong id="cfg-show-base">$—</strong> &nbsp;|&nbsp; Adicional: <strong id="cfg-show-extra">$—</strong> por mascota extra &nbsp;|&nbsp; Cuota estimada: <strong id="cuota-preview">$—</strong>
+      </div>
+      <div class="form-row">
+        <div class="form-group" id="n-grupo-alta"><label>Fecha de alta</label><input type="date" id="n-fecha"></div>
+        <div class="form-group"><label>Notas</label><input type="text" id="n-notas" placeholder="Observaciones..."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="limpiarForm()">Limpiar</button>
+        <button class="btn btn-primary" id="n-btn" onclick="agregarSocio()">+ Registrar socio</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-cobros" class="section">
+    <div class="card">
+      <h2>Registrar cobro</h2>
+      <div class="form-row">
+        <div class="form-group" style="position:relative"><label>Socio</label>
+          <input type="text" id="c-socio-search" placeholder="Escribí nombre, N° socio o mascota..." oninput="filtrarSociosCobro()" autocomplete="off">
+          <input type="hidden" id="c-socio">
+          <div id="c-socio-dropdown" style="display:none;position:absolute;z-index:999;background:#fff;border:1px solid #ccc;border-radius:8px;max-height:200px;overflow-y:auto;width:100%;box-shadow:0 4px 12px rgba(0,0,0,0.1)"></div>
+        </div>
+        <div class="form-group">
+          <label>Forma de pago</label>
+          <select id="c-forma"><option>Efectivo</option><option>Transferencia</option><option>Débito</option></select>
+        </div>
+      </div>
+      <div id="c-meses-container" style="display:none">
+        <div class="section-divider">Meses pendientes — seleccioná los que querés cobrar</div>
+        <div id="c-meses-list"></div>
+        <div class="total-atrasado" id="c-total-box" style="display:none;margin-top:12px">
+          <div class="rl">Total a cobrar</div>
+          <div class="rv" id="c-total"></div>
+        </div>
+      </div>
+      <div id="c-aldía" style="display:none;text-align:center;padding:1rem;color:#28a745;font-size:15px;font-weight:bold">
+        ✓ Este socio está al día — no tiene meses pendientes
+      </div>
+      <div class="form-row full" style="margin-top:12px">
+        <div class="form-group"><label>Observación</label><input type="text" id="c-obs" placeholder="Opcional..."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="registrarCobro()">✓ Registrar y generar recibo</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Historial de cobros</h2>
+      <table>
+        <thead><tr>
+          <th style="width:22%">Socio</th><th style="width:15%">Período</th>
+          <th style="width:13%">Monto</th><th style="width:15%">Forma</th>
+          <th style="width:20%">Fecha</th><th style="width:15%">Recibo</th>
+        </tr></thead>
+        <tbody id="tabla-cobros"></tbody>
+      </table>
+      <div id="cobros-empty" class="empty">Sin cobros registrados</div>
+    </div>
+  </div>
+
+  <div id="tab-mora" class="section">
+    <div class="card">
+      <h2>⚠️ Socios con cuota pendiente</h2>
+      <div id="mora-list"><div class="loading">Cargando...</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app-main -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script type="module">
+// ═══════════════════════════════════════════════════════════════════
+// VetGestión — MODO DEMO
+// Reemplaza Firebase por un almacenamiento local en el navegador.
+// Cada persona que abre el demo tiene su propia copia de los datos de ejemplo:
+// lo que cargue o borre queda solo en su navegador y no afecta a nadie más.
+// ═══════════════════════════════════════════════════════════════════
+const DEMO_KEY = 'vetgestion-demo-v1';
+const DEMO_SESION = 'vetgestion-demo-sesion';
+const clonar = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+const idAuto = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-5);
+
+// ── DATOS DE EJEMPLO (ficticios) ─────────────────────────
+function crearDatosDemo() {
+  let semilla = 20261203;
+  const rnd = () => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla / 2147483648; };
+  const elegir = a => a[Math.floor(rnd() * a.length)];
+  const entre = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  const haceDias = n => { const d = new Date(hoy); d.setDate(d.getDate() - n); return d; };
+  const masMeses = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
+  const sinT = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  const S = { socios: {}, cobros: {}, historia: {}, adjuntos: {}, config: {} };
+  const VETS = ['Dra. Lucía Fernández', 'Dr. Martín Sosa'];
+  const BASE = 350, EXTRA = 120;
+  S.config.tarifas = { base: BASE, extra: EXTRA, actualizado: Date.now(), por: '' };
+  S.config.veterinarios = { lista: VETS, actualizado: Date.now() };
+  S.config.clinica = { nombre: 'Veterinaria Demo' };
+
+  const nombres = ['María José Pereira', 'Juan Carlos Rodríguez', 'Ana Laura González', 'Diego Martínez', 'Carolina Silva',
+    'Sebastián López', 'Valentina Fernández', 'Martín Díaz', 'Florencia Castro', 'Gonzalo Núñez', 'Lucía Méndez',
+    'Federico Sosa', 'Camila Rivero', 'Pablo Acosta', 'Natalia Olivera', 'Rodrigo Cabrera', 'Andrea Suárez',
+    'Matías Ramos', 'Paula Benítez', 'Nicolás Vázquez', 'Sofía Techera', 'Alejandro Píriz', 'Mariana Correa',
+    'Jorge Bentancor', 'Lorena Viera', 'Santiago Machado', 'Cecilia Ferreira', 'Bruno Cardozo'];
+  const calles = ['Av. Italia', 'Rivera', '18 de Julio', 'Garibaldi', 'Av. Giannattasio', 'Bvar. Artigas', 'Propios',
+    'Camino Maldonado', 'Av. de las Instrucciones', 'Ruta 8', 'Gral. Flores', 'Millán'];
+  const perros = [['Toby', 'Mestizo'], ['Luna', 'Labrador'], ['Max', 'Ovejero alemán'], ['Lola', 'Caniche'], ['Rocky', 'Bulldog francés'],
+    ['Coco', 'Beagle'], ['Kira', 'Golden retriever'], ['Simón', 'Mestizo'], ['Nina', 'Border collie'], ['Bruno', 'Boxer'],
+    ['Mora', 'Mestizo'], ['Thor', 'Rottweiler'], ['Frida', 'Dachshund'], ['Pancho', 'Mestizo'], ['Maya', 'Cimarrón uruguayo']];
+  const gatos = [['Michi', 'Común europeo'], ['Tom', 'Siamés'], ['Pelusa', 'Persa'], ['Felipe', 'Común europeo'],
+    ['Mía', 'Angora'], ['Garfield', 'Común europeo'], ['Olivia', 'Común europeo'], ['Simba', 'Maine coon']];
+  const colores = ['Negro', 'Blanco y negro', 'Marrón', 'Dorado', 'Atigrado', 'Gris', 'Blanco', 'Tricolor', 'Canela'];
+  const alertas = ['Alérgico a la penicilina', 'Agresivo al manipular, usar bozal', 'Cardiópata, controlar anestesia', 'Epiléptico (fenobarbital)', 'Diabético'];
+
+  const socios = [];
+  let nro = 0;
+  nombres.forEach((nombre, i) => {
+    const cliente = i >= 24;            // los últimos 4 son clientes no socios
+    const nMasc = rnd() < 0.62 ? 1 : rnd() < 0.75 ? 2 : 3;
+    const mascotas = [];
+    for (let k = 0; k < nMasc; k++) {
+      const esGato = rnd() < 0.35;
+      const [mn, raza] = esGato ? elegir(gatos) : elegir(perros);
+      if (mascotas.some(m => m.nombre === mn)) continue;
+      const fnac = iso(haceDias(entre(200, 4800)));
+      mascotas.push({ id: idAuto() + k, nombre: mn, especie: esGato ? 'Gato' : 'Perro', raza, sexo: rnd() < 0.5 ? 'Macho' : 'Hembra',
+        color: elegir(colores), fnac, castrado: elegir(['Sí', 'Sí', 'No', '']), chip: rnd() < 0.4 ? '858' + String(entre(100000000, 999999999)) + String(entre(100, 999)) : '',
+        alertas: rnd() < 0.12 ? elegir(alertas) : '', fallecida: false });
+    }
+    const ci = `${entre(1, 6)}.${entre(100, 999)}.${entre(100, 999)}-${entre(0, 9)}`;
+    const tel = `09${entre(1, 9)} ${entre(100, 999)} ${entre(100, 999)}`;
+    const altaD = new Date(hoy.getFullYear(), hoy.getMonth() - entre(2, 14), 1, 12);
+    const s = { id: 'demo' + pad(i + 1) + idAuto().slice(0, 4), tipo: cliente ? 'cliente' : 'socio', nroSocio: cliente ? null : ++nro, nombre, ci, tel,
+      email: rnd() < 0.5 ? sinT(nombre).split(' ')[0] + '.' + sinT(nombre).split(' ').slice(-1)[0] + '@correo.com' : '',
+      dir: `${elegir(calles)} ${entre(100, 4800)}`, notas: '', alta: cliente ? '' : iso(altaD), mascotas, ts: altaD.getTime(), creadoPor: '' };
+    if (i === 6) s.notas = 'Prefiere que lo llamen de tarde';
+    if (i === 11) mascotas.push({ id: idAuto() + 'f', nombre: 'Sultán', especie: 'Perro', raza: 'Mestizo', sexo: 'Macho', color: 'Negro', fnac: iso(haceDias(5200)), castrado: 'Sí', chip: '', alertas: '', fallecida: true });
+    socios.push(s);
+  });
+  // dos bajas
+  [socios[20], socios[22]].forEach(s => { const b = masMeses(hoy, -entre(1, 3)); s.baja = `${b.getFullYear()}-${pad(b.getMonth() + 1)}`; s.bajaRegistrada = Date.now(); s.bajaPor = ''; });
+
+  // ── cobros ──
+  const cuotaDe = s => BASE + Math.max(0, s.mascotas.filter(m => !m.fallecida).length - 1) * EXTRA;
+  const debe = { 2: 2, 5: 1, 9: 3, 13: 1, 17: 4, 19: 2 };   // índice de socio → meses que debe
+  const pagos = [];
+  socios.forEach((s, i) => {
+    if (s.tipo === 'cliente') return;
+    const [ay, am] = s.alta.split('-').map(Number);
+    let limY = hoy.getFullYear(), limM = hoy.getMonth() + 1;
+    if (s.baja) { const [by, bm] = s.baja.split('-').map(Number); limY = by; limM = bm; }
+    const meses = [];
+    for (let y = ay, m = am; y < limY || (y === limY && m <= limM); m++, m > 12 && (m = 1, y++)) meses.push({ y, m });
+    let deja = debe[i] || 0;
+    if (!deja && !s.baja && rnd() < 0.1) deja = 1;   // algunos todavía no pagaron este mes
+    meses.slice(0, meses.length - deja).forEach(p => pagos.push({ s, ...p }));
+  });
+  pagos.sort((a, b) => (a.y - b.y) || (a.m - b.m));
+  const forma = () => elegir(['Efectivo', 'Efectivo', 'Transferencia', 'Débito']);
+  let recibo = 0;
+  pagos.forEach(p => {
+    const dia = entre(1, 18);
+    let f = new Date(p.y, p.m - 1, dia, 10 + entre(0, 8), entre(0, 59));
+    if (f > new Date()) f = new Date(Date.now() - entre(1, 40) * 3600000);
+    const nr = 'REC-' + String(++recibo).padStart(4, '0');
+    const id = `${p.s.id}_${p.y}_${pad(p.m)}`;
+    S.cobros[id] = { socioId: p.s.id, nroSocio: p.s.nroSocio, nombre: p.s.nombre, mes: p.m, anio: p.y, monto: cuotaDe(p.s),
+      forma: forma(), obs: '', fecha: f.toLocaleDateString('es-UY'), nRecibo: nr, tel: p.s.tel, ts: f.getTime(), por: '' };
+  });
+  S.config.contadores = { socio: nro, recibo };
+
+  // ── historia clínica ──
+  const vet = () => elegir(VETS);
+  const regs = [];
+  const add = (s, m, tipo, fecha, datos) => {
+    const grupo = tipo === 'vacuna' ? 'vacuna:' + sinT(datos.vacuna) : tipo === 'desparasitacion' ? 'desp:' + sinT(datos.tipoDesp) : tipo;
+    const f = iso(fecha);
+    regs.push({ id: idAuto() + regs.length, tipo, fecha: f, grupo, adjuntos: [], socioId: s.id, mascotaId: m.id, mascotaNombre: m.nombre,
+      tutorNombre: s.nombre, veterinario: vet(), ts: fecha.getTime(), ...datos });
+  };
+  const consultas = [
+    { motivo: 'Vómitos y decaimiento', anamnesis: 'Vomitó 3 veces desde ayer. Comió algo en la calle.', mucosas: 'Rosadas', hidratacion: 'Deshidratación leve',
+      examen: 'Dolor leve a la palpación abdominal.', diagPres: 'Gastroenteritis aguda', tratamiento: 'Fluidoterapia SC, antiemético inyectable.',
+      receta: 'Ayuno de sólidos 12 h. Luego dieta blanda (arroz y pollo hervido) 3 días.\nOmeprazol 10 mg: 1 comprimido en ayunas por 5 días.' },
+    { motivo: 'Picazón y caída de pelo', anamnesis: 'Se rasca mucho hace 2 semanas, sobre todo de noche.', mucosas: 'Rosadas', hidratacion: 'Normal',
+      examen: 'Alopecia y eritema en zona lumbar. Se observan pulgas.', diagPres: 'Dermatitis alérgica por pulgas', diagDef: 'DAPP',
+      tratamiento: 'Antiparasitario externo aplicado en la clínica.', receta: 'Prednisolona 5 mg: medio comprimido cada 12 h por 5 días.\nRepetir pipeta en 30 días.' },
+    { motivo: 'Control anual', mucosas: 'Rosadas', hidratacion: 'Normal', examen: 'Buen estado general. Dentadura con sarro leve.',
+      diagPres: 'Sano', receta: 'Mantener alimento balanceado. Evaluar limpieza dental en próximo control.' },
+    { motivo: 'Renguea de la pata trasera', anamnesis: 'Empezó después de correr en la plaza.', mucosas: 'Rosadas', hidratacion: 'Normal',
+      examen: 'Dolor en rodilla derecha, sin inestabilidad marcada.', diagPres: 'Esguince leve', tratamiento: 'Antiinflamatorio inyectable.',
+      receta: 'Meloxicam 1,5 mg/ml: 0,1 ml por kg una vez al día con comida, por 4 días.\nReposo, paseos cortos con correa.' },
+    { motivo: 'Otitis', anamnesis: 'Sacude la cabeza y tiene mal olor en la oreja.', mucosas: 'Rosadas', hidratacion: 'Normal',
+      examen: 'Conducto auditivo izquierdo con secreción marrón.', diagPres: 'Otitis externa', tratamiento: 'Limpieza de oído.',
+      receta: 'Gotas óticas: 4 gotas en oído izquierdo cada 12 h por 10 días.\nLimpiar antes con solución limpiadora.' },
+  ];
+  socios.forEach((s, i) => s.mascotas.forEach((m, k) => {
+    if (m.fallecida) { add(s, m, 'nota', haceDias(entre(400, 600)), { titulo: 'Fallecimiento', detalle: 'El tutor avisa que falleció por causas naturales.', proxima: '' }); return; }
+    const perro = m.especie === 'Perro';
+    const peso = perro ? +(entre(40, 380) / 10).toFixed(1) : +(entre(28, 62) / 10).toFixed(1);
+    // vacunas: una vieja reemplazada + la vigente; algunas vencen pronto o ya vencieron
+    const vac = perro ? 'Antirrábica' : 'Triple felina';
+    const ultimaHace = (i + k) % 5 === 0 ? entre(345, 362) : (i + k) % 9 === 0 ? entre(372, 395) : entre(60, 330);
+    const fUlt = haceDias(ultimaHace);
+    add(s, m, 'vacuna', masMeses(fUlt, -12), { vacuna: vac, producto: perro ? 'Rabisin' : 'Felocell', lote: 'L' + entre(10000, 99999), peso: +(peso * 0.95).toFixed(1), obs: '', proxima: iso(masMeses(fUlt, 0)), reemplazada: true });
+    add(s, m, 'vacuna', fUlt, { vacuna: vac, producto: perro ? 'Rabisin' : 'Felocell', lote: 'L' + entre(10000, 99999), peso, obs: '', proxima: iso(masMeses(fUlt, 12)) });
+    if (perro && rnd() < 0.7) {
+      const f = haceDias(entre(30, 340));
+      add(s, m, 'vacuna', f, { vacuna: 'Séxtuple (polivalente canina)', producto: 'Vanguard Plus', lote: 'V' + entre(1000, 9999), peso, obs: '', proxima: iso(masMeses(f, 12)) });
+    }
+    // desparasitación cada 3 meses
+    const fd = haceDias((i * 7 + k * 11) % 80 + 8);
+    add(s, m, 'desparasitacion', fd, { tipoDesp: 'Interna y externa', producto: perro ? 'Comprimido masticable' : 'Pipeta felina', dosis: perro ? '1 comprimido' : '1 pipeta', peso, obs: '', proxima: iso(masMeses(fd, 3)) });
+    // consultas
+    const nc = entre(0, 2);
+    for (let c = 0; c < nc; c++) {
+      const f = haceDias(c === 0 && rnd() < 0.25 ? entre(2, 10) : entre(15, 300));
+      const base = consultas[(i + k + c) % consultas.length];
+      add(s, m, 'consulta', f, { ...base, peso, temp: +(38 + rnd() * 1.4).toFixed(1), fc: entre(80, 140), fr: entre(18, 36), proxima: c === 0 && f > haceDias(12) ? iso(new Date(f.getTime() + 14 * 86400000)) : '' });
+    }
+    if (m.castrado === 'Sí' && rnd() < 0.3) {
+      add(s, m, 'cirugia', haceDias(entre(120, 900)), { procedimiento: m.sexo === 'Hembra' ? 'Ovariohisterectomía' : 'Orquiectomía', anestesia: 'Anestesia general inhalatoria',
+        peso, descripcion: 'Procedimiento sin complicaciones.', receta: 'Collar isabelino 10 días. Antibiótico y analgésico según indicación. Retirar puntos a los 10 días.', proxima: '' });
+    }
+    if (rnd() < 0.18) {
+      add(s, m, 'estudio', haceDias(entre(20, 200)), { tipoEstudio: elegir(['Análisis de sangre', 'Ecografía', 'Radiografía']), laboratorio: 'Laboratorio de referencia',
+        resultado: 'Valores dentro de rangos normales para la especie y edad.', proxima: '' });
+    }
+  }));
+  // algunos controles ya avisados por WhatsApp
+  regs.filter(r => r.proxima && !r.reemplazada).slice(0, 3).forEach(r => { r.avisado = Date.now() - 86400000 * 2; });
+  regs.forEach(r => { const { id, ...d } = r; S.historia[id] = d; });
+  socios.forEach(s => { const { id, ...d } = s; S.socios[id] = d; });
+  return S;
+}
+
+// ── ALMACENAMIENTO ───────────────────────────────────────
+let STORE = null;
+try { const t = localStorage.getItem(DEMO_KEY); if (t) STORE = JSON.parse(t); } catch (e) {}
+if (!STORE || !STORE.socios) STORE = crearDatosDemo();
+let avisoEspacio = false;
+function guardarStore() {
+  try { localStorage.setItem(DEMO_KEY, JSON.stringify(STORE)); }
+  catch (e) {
+    if (!avisoEspacio) { avisoEspacio = true; alert('Este navegador no tiene más espacio para el demo (los archivos adjuntos ocupan bastante). Los cambios se mantienen hasta que cierres la página.'); }
+  }
+}
+guardarStore();
+const coleccion = n => (STORE[n] ||= {});
+
+// ── API compatible con Firestore (lo que usa la app) ─────
+function initializeApp() { return {}; }
+function initializeFirestore() { return { demo: true }; }
+function persistentLocalCache() { return {}; }
+function persistentMultipleTabManager() { return {}; }
+function collection(_db, nombre) { return { kind: 'col', col: nombre }; }
+function doc(a, nombre, id) {
+  if (a && a.kind === 'col') return { kind: 'doc', col: a.col, id: idAuto() };
+  return { kind: 'doc', col: nombre, id: String(id) };
+}
+function query(c, ...cond) { return { kind: 'query', col: c.col, cond }; }
+function where(f, op, v) { return { t: 'where', f, op, v }; }
+function orderBy(f, dir = 'asc') { return { t: 'order', f, dir }; }
+function limit(n) { return { t: 'limit', n }; }
+
+const META = { fromCache: false, hasPendingWrites: false };
+function snapDoc(col, id) {
+  const d = coleccion(col)[id];
+  return { id, ref: { kind: 'doc', col, id }, metadata: META, exists: () => d !== undefined, data: () => clonar(d) };
+}
+function cmp(a, b) {
+  if (a === b) return 0;
+  if (a === undefined || a === null) return -1;
+  if (b === undefined || b === null) return 1;
+  return a < b ? -1 : 1;
+}
+function ejecutar(q) {
+  const col = q.col, cond = q.cond || [];
+  let ids = Object.keys(coleccion(col));
+  const datos = coleccion(col);
+  cond.filter(c => c.t === 'where').forEach(({ f, op, v }) => {
+    ids = ids.filter(id => {
+      const x = datos[id][f];
+      if (x === undefined) return false;
+      switch (op) {
+        case '==': return x === v; case '!=': return x !== v;
+        case '>=': return x >= v; case '<=': return x <= v;
+        case '>': return x > v; case '<': return x < v;
+        case 'in': return v.includes(x);
+        case 'array-contains': return Array.isArray(x) && x.includes(v);
+        default: return true;
+      }
+    });
+  });
+  const ords = cond.filter(c => c.t === 'order');
+  if (ords.length) ids.sort((a, b) => {
+    for (const o of ords) { const r = cmp(datos[a][o.f], datos[b][o.f]); if (r) return o.dir === 'desc' ? -r : r; }
+    return 0;
+  });
+  const lim = cond.find(c => c.t === 'limit');
+  if (lim) ids = ids.slice(0, lim.n);
+  const docs = ids.map(id => snapDoc(col, id));
+  return { docs, size: docs.length, empty: docs.length === 0, metadata: META, forEach: fn => docs.forEach(fn) };
+}
+const snapDe = t => t.kind === 'doc' ? snapDoc(t.col, t.id) : ejecutar(t.kind === 'col' ? { col: t.col, cond: [] } : t);
+
+async function getDoc(ref) { return snapDoc(ref.col, ref.id); }
+async function getDocs(q) { return snapDe(q); }
+
+function aplicar(op) {
+  const c = coleccion(op.ref.col);
+  if (op.tipo === 'set') c[op.ref.id] = op.merge && c[op.ref.id] ? { ...c[op.ref.id], ...clonar(op.data) } : clonar(op.data);
+  else if (op.tipo === 'update') {
+    if (!c[op.ref.id]) throw new Error('El registro ya no existe.');
+    c[op.ref.id] = { ...c[op.ref.id], ...clonar(op.data) };
+  } else if (op.tipo === 'delete') delete c[op.ref.id];
+}
+function confirmar(ops) {
+  ops.filter(o => o.tipo === 'update').forEach(o => { if (!coleccion(o.ref.col)[o.ref.id]) throw new Error('El registro ya no existe.'); });
+  ops.forEach(aplicar);
+  guardarStore();
+  avisarCambios();
+}
+async function setDoc(ref, data, opts) { confirmar([{ tipo: 'set', ref, data, merge: !!opts?.merge }]); }
+async function updateDoc(ref, data) { confirmar([{ tipo: 'update', ref, data }]); }
+async function deleteDoc(ref) { confirmar([{ tipo: 'delete', ref }]); }
+function writeBatch() {
+  const ops = [];
+  return {
+    set(ref, data, opts) { ops.push({ tipo: 'set', ref, data, merge: !!opts?.merge }); return this; },
+    update(ref, data) { ops.push({ tipo: 'update', ref, data }); return this; },
+    delete(ref) { ops.push({ tipo: 'delete', ref }); return this; },
+    async commit() { confirmar(ops); },
+  };
+}
+async function runTransaction(_db, fn) {
+  const ops = [];
+  const tx = {
+    async get(ref) { return snapDoc(ref.col, ref.id); },
+    set(ref, data, opts) { ops.push({ tipo: 'set', ref, data, merge: !!opts?.merge }); return tx; },
+    update(ref, data) { ops.push({ tipo: 'update', ref, data }); return tx; },
+    delete(ref) { ops.push({ tipo: 'delete', ref }); return tx; },
+  };
+  const r = await fn(tx);
+  confirmar(ops);
+  return r;
+}
+
+// Escuchas en "tiempo real"
+const escuchas = new Set();
+function onSnapshot(objetivo, a, b, c) {
+  let next = a, err = b;
+  if (a && typeof a === 'object' && typeof a !== 'function') { next = b; err = c; }
+  const e = { objetivo, next, err, activa: true };
+  escuchas.add(e);
+  setTimeout(() => { if (e.activa) try { next(snapDe(objetivo)); } catch (x) { console.error(x); } }, 0);
+  return () => { e.activa = false; escuchas.delete(e); };
+}
+let avisoPendiente = false;
+function avisarCambios() {
+  if (avisoPendiente) return;
+  avisoPendiente = true;
+  setTimeout(() => {
+    avisoPendiente = false;
+    [...escuchas].forEach(e => { if (e.activa) try { e.next(snapDe(e.objetivo)); } catch (x) { console.error(x); } });
+  }, 0);
+}
+// Si el demo está abierto en dos pestañas, se mantienen sincronizadas
+window.addEventListener('storage', ev => {
+  if (ev.key !== DEMO_KEY || !ev.newValue) return;
+  try { STORE = JSON.parse(ev.newValue); avisarCambios(); } catch (e) {}
+});
+
+// ── "Sesión" del demo (sin contraseña) ───────────────────
+const authEscuchas = new Set();
+function sesionActiva() { try { return sessionStorage.getItem(DEMO_SESION) === '1'; } catch (e) { return !!window.__demoSesion; } }
+function setSesion(v) { try { v ? sessionStorage.setItem(DEMO_SESION, '1') : sessionStorage.removeItem(DEMO_SESION); } catch (e) {} window.__demoSesion = v; }
+const usuarioDemo = () => sesionActiva() ? { uid: 'demo', email: 'demo@vetgestion' } : null;
+function getAuth() { return {}; }
+async function signInWithEmailAndPassword() { setSesion(true); authEscuchas.forEach(f => f(usuarioDemo())); return { user: usuarioDemo() }; }
+async function signOut() { setSesion(false); authEscuchas.forEach(f => f(null)); }
+function onAuthStateChanged(_a, fn) { authEscuchas.add(fn); setTimeout(() => fn(usuarioDemo()), 0); return () => authEscuchas.delete(fn); }
+
+window.reiniciarDemo = function () {
+  if (!confirm('¿Volver a los datos de ejemplo originales? Se pierde lo que cargaste en el demo.')) return;
+  STORE = crearDatosDemo();
+  guardarStore();
+  location.reload();
+};
+
+// En el demo no se mandan WhatsApp reales (los teléfonos son inventados): se muestra el mensaje que saldría.
+const abrirOriginal = window.open.bind(window);
+window.open = function (url, ...resto) {
+  if (typeof url === 'string' && url.startsWith('https://wa.me/')) {
+    const u = new URL(url);
+    const texto = u.searchParams.get('text');
+    const cont = document.getElementById('wa-demo-texto');
+    cont.textContent = texto || '(Se abre el chat de WhatsApp con el cliente, listo para escribir.)';
+    document.getElementById('wa-demo-overlay').classList.add('visible');
+    return null;
+  }
+  return abrirOriginal(url, ...resto);
+};
+window.cerrarWaDemo = () => document.getElementById('wa-demo-overlay').classList.remove('visible');
+
+let CUOTA_BASE = 350;
+let CUOTA_EXTRA = 120;
+let CLINICA = 'Veterinaria Demo';
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Setiembre','Octubre','Noviembre','Diciembre'];
+const LOGO_URL = 'data:image/jpeg;base64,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';
+document.querySelectorAll('img[data-logo]').forEach(i => i.src = LOGO_URL);
+
+const app = initializeApp();
+let db;
+try {
+  // Caché local: la app abre rápido y sigue mostrando datos con mala conexión
+  db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch (e) {
+  db = initializeFirestore(app, {});
+}
+
+const auth = getAuth(app);
+const CUENTA = 'demo@vetgestion';
+
+let socios = [], cobros = [], reciboActual = null, perfilActual = null, mascIdx = 0;
+let socioAtrasado = null;
+let unsubs = [];
+let sociosLoaded = false, cobrosLoaded = false;
+let pagosIdx = new Set();     // "socioId|anio|mes" → búsqueda instantánea de pagos
+let deudaCache = new Map();   // socioId → meses adeudados (se recalcula al cambiar datos)
+let guardando = false;        // evita doble clic en botones de guardar
+
+// ── UTILIDADES ───────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function cuota(n) { return CUOTA_BASE + Math.max(0,(parseInt(n)||1)-1)*CUOTA_EXTRA; }
+function nroFmt(n) { return String(n||'—').padStart(3,'0'); }
+function soloDigitos(v) { return String(v||'').replace(/\D/g,''); }
+function sinTildes(v) { return String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function cobroId(socioId, anio, mes) { return `${socioId}_${anio}_${String(mes).padStart(2,'0')}`; }
+function esCliente(s) { return s?.tipo === 'cliente'; }
+function activo(s) { return !s.baja && !esCliente(s); }
+function mascotasActivas(s) { return (s?.mascotas||[]).filter(m => !m.fallecida); }
+function nMasc(s) { return Math.max(1, mascotasActivas(s).length); }
+function nuevoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function nroTxt(s) { return esCliente(s) ? 'C' : nroFmt(s.nroSocio); }
+
+// Convierte 099 123 456 / 99123456 / 598 99 123 456 / +598 099... al formato de WhatsApp (59899123456)
+function waNumero(tel) {
+  let d = soloDigitos(tel);
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('5980')) d = '598' + d.slice(4);
+  if (d.startsWith('598')) return d;
+  if (d.startsWith('0')) d = d.slice(1);
+  if (d.length === 8) return '598' + d;   // celular (9XXXXXXX) o fijo (2XXXXXXX / 4XXXXXXX)
+  return d;                               // número extranjero ya con código de país
+}
+
+function setGuardando(on) {
+  guardando = on;
+  document.body.classList.toggle('guardando', on);
+}
+
+function detenerDatos() {
+  unsubs.forEach(u => u());
+  unsubs = [];
+  socios = []; cobros = []; pagosIdx = new Set(); deudaCache = new Map();
+  sociosLoaded = false; cobrosLoaded = false;
+  if (typeof cerrarFicha === 'function') { try { cerrarFicha(); } catch(e) {} }
+}
+
+// ── DATOS ────────────────────────────────────────────────
+function listo() { return sociosLoaded && cobrosLoaded; }
+
+function renderTodo() {
+  if (!listo()) return;
+  deudaCache = new Map();
+  renderResumen(); renderSocios(); renderCobros(); renderMora();
+}
+
+const idsPendientes = new Set();
+function asignarIdsMascotas() {
+  socios.filter(s => (s.mascotas||[]).some(m => !m.id) && !idsPendientes.has(s.id)).forEach(s => {
+    idsPendientes.add(s.id);
+    runTransaction(db, async tx => {
+      const ref = doc(db,'socios',s.id);
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return;
+      const ms = (snap.data().mascotas||[]);
+      if (!ms.some(m => !m.id)) return;
+      tx.update(ref, { mascotas: ms.map(m => m.id ? m : { ...m, id: nuevoId() }) });
+    }).catch(()=>{}).finally(()=>idsPendientes.delete(s.id));
+  });
+}
+
+function limpiarNombre(v) { return String(v||'').replace(/[<>&"'`$\\]/g,'').trim().slice(0,60); }
+function aplicarClinica() {
+  document.querySelectorAll('.clinica-nombre').forEach(e => e.textContent = CLINICA);
+  document.title = CLINICA + ' — VetGestión (demo)';
+}
+function initData() {
+  unsubs.push(onSnapshot(doc(db,'config','clinica'), snap => {
+    CLINICA = (snap.exists() && limpiarNombre(snap.data().nombre)) || 'Veterinaria Demo';
+    aplicarClinica();
+  }, () => {}));
+  unsubs.push(onSnapshot(doc(db,'config','veterinarios'), snap => {
+    VETS = snap.exists() ? (snap.data().lista||[]) : [];
+  }, () => {}));
+  unsubs.push(onSnapshot(doc(db,'config','tarifas'), snap => {
+    if (snap.exists()) {
+      CUOTA_BASE = Number(snap.data().base ?? 300);
+      CUOTA_EXTRA = Number(snap.data().extra ?? 100);
+      updateTarifasDisplay();
+      renderTodo();
+    }
+  }, () => {}));
+
+  unsubs.push(onSnapshot(query(collection(db,'cobros'),orderBy('ts','desc')), snap => {
+    cobros = snap.docs.map(d=>({id:d.id,...d.data()}));
+    pagosIdx = new Set(cobros.map(c => `${c.socioId}|${Number(c.anio)}|${Number(c.mes)}`));
+    cobrosLoaded = true;
+    renderTodo();
+  }, () => setSync(false)));
+
+  unsubs.push(onSnapshot(query(collection(db,'socios'),orderBy('nombre')), { includeMetadataChanges: true }, snap => {
+    socios = snap.docs.map(d=>({id:d.id,...d.data()}));
+    asignarIdsMascotas();
+    sociosLoaded = true;
+    setSync(!snap.metadata.fromCache);
+    renderTodo();
+  }, () => setSync(false)));
+}
+
+function setSync(ok) {
+  $('sync-status').textContent = ok ? '● Demo' : '● Sin conexión';
+  $('sync-status').className = 'sync-status ' + (ok ? 'sync-ok' : 'sync-err');
+}
+window.addEventListener('online', () => setSync(true));
+window.addEventListener('offline', () => setSync(false));
+
+window.showTab = function(t,el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  $('tab-'+t).classList.add('active');
+  if(el) el.classList.add('active');
+  if (t === 'clinica') { renderClinica(); cargarVencimientos(); setTimeout(()=>$('cl-search')?.focus(), 50); }
+};
+
+// ── CONTRASEÑA (finanzas y configuración) ─────────────────
+const CLAVE_INICIAL_HASH = 'c577f2bde2035d7249178cc0d10d2920a168b771c088b6302a4c5346dd5ad0f0';   // demo: 1234
+let desbloqueado = false;
+async function hashClave(t) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vetgestion|' + t));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+async function hashGuardado() {
+  try { const d = await getDoc(doc(db,'config','seguridad')); if (d.exists() && d.data().hash) return d.data().hash; } catch(e) {}
+  return CLAVE_INICIAL_HASH;
+}
+function pedirTexto(titulo, sub) {
+  return new Promise(res => {
+    $('clave-titulo').textContent = titulo;
+    $('clave-sub').textContent = sub || '';
+    $('clave-input').value = '';
+    $('clave-error').textContent = '';
+    $('clave-overlay').classList.add('visible');
+    setTimeout(() => $('clave-input').focus(), 50);
+    const fin = v => { $('clave-overlay').classList.remove('visible'); $('clave-ok').onclick = $('clave-cancel').onclick = $('clave-input').onkeydown = null; res(v); };
+    $('clave-ok').onclick = () => fin($('clave-input').value);
+    $('clave-cancel').onclick = () => fin(null);
+    $('clave-input').onkeydown = e => { if (e.key === 'Enter') fin($('clave-input').value); if (e.key === 'Escape') fin(null); };
+  });
+}
+async function verificarClave() {
+  if (desbloqueado) return true;
+  const v = await pedirTexto('🔒 Ingresá la contraseña', 'Para ver finanzas y configuración — en el demo es 1234');
+  if (v === null) return false;
+  if (await hashClave(v) === await hashGuardado()) { desbloqueado = true; $('btn-bloquear').style.display = 'inline-block'; return true; }
+  alert('Contraseña incorrecta');
+  return false;
+}
+window.bloquear = function() {
+  desbloqueado = false;
+  $('finanzas-panel').style.display = 'none';
+  $('btn-bloquear').style.display = 'none';
+};
+window.cambiarClave = async function() {
+  const n1 = await pedirTexto('Nueva contraseña', 'Mínimo 4 caracteres');
+  if (n1 === null) return;
+  if (n1.length < 4) { alert('La contraseña debe tener al menos 4 caracteres.'); return; }
+  const n2 = await pedirTexto('Repetí la nueva contraseña', '');
+  if (n2 === null) return;
+  if (n1 !== n2) { alert('Las contraseñas no coinciden.'); return; }
+  try { await setDoc(doc(db,'config','seguridad'), { hash: await hashClave(n1), cambiada: Date.now() }); alert('Contraseña cambiada.'); }
+  catch(e) { alert('Error: '+e.message); }
+};
+
+window.abrirFinanzas = async function() {
+  const p = $('finanzas-panel');
+  if (p.style.display !== 'none') { p.style.display = 'none'; return; }
+  if (await verificarClave()) p.style.display = 'block';
+};
+window.toggleFinanzas = function() {
+  const p = $('finanzas-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+};
+
+// ── CONFIGURACIÓN ────────────────────────────────────────
+window.abrirConfig = async function() {
+  if (!(await verificarClave())) return;
+  $('cfg-clinica').value = CLINICA;
+  $('cfg-base').value = CUOTA_BASE;
+  $('cfg-extra').value = CUOTA_EXTRA;
+  $('cfg-vets').value = VETS.join('\n');
+  actualizarEjemplos();
+  $('config-overlay').classList.add('visible');
+};
+window.cerrarConfig = function() { $('config-overlay').classList.remove('visible'); };
+
+function updateTarifasDisplay() {
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = '$'+v.toLocaleString(); };
+  set('cfg-show-base', CUOTA_BASE); set('cfg-show-extra', CUOTA_EXTRA);
+  set('cuota-preview', cuota(Math.max(1, document.querySelectorAll('#mascotas-form .mascota-block').length)));
+}
+
+function actualizarEjemplos() {
+  const b = parseInt($('cfg-base').value)||0;
+  const e = parseInt($('cfg-extra').value)||0;
+  $('cfg-ej1').textContent = '$'+b.toLocaleString();
+  $('cfg-ej2').textContent = '$'+(b+e).toLocaleString();
+  $('cfg-ej3').textContent = '$'+(b+e*2).toLocaleString();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'cfg-base' || ev.target.id === 'cfg-extra') actualizarEjemplos();
+});
+
+window.guardarConfig = async function() {
+  const b = parseInt($('cfg-base').value);
+  const e = parseInt($('cfg-extra').value);
+  if (isNaN(b)||isNaN(e)||b<0||e<0) { alert('Ingresá valores válidos'); return; }
+  try {
+    const nom = limpiarNombre($('cfg-clinica').value);
+    if (nom) await setDoc(doc(db,'config','clinica'), { nombre: nom });
+    await setDoc(doc(db,'config','tarifas'), { base: b, extra: e, actualizado: Date.now(), por: '' });
+    const vets = $('cfg-vets').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    await setDoc(doc(db,'config','veterinarios'), { lista: vets, actualizado: Date.now() });
+    cerrarConfig();
+    alert('Configuración guardada.');
+  } catch(err) { alert('Error: '+err.message); }
+};
+
+async function borrarColeccion(lista, col) {
+  for (let i = 0; i < lista.length; i += 400) {
+    const batch = writeBatch(db);
+    lista.slice(i, i+400).forEach(x => batch.delete(doc(db, col, x.id)));
+    await batch.commit();
+  }
+}
+function confirmarBorrado(que) {
+  const r = prompt(`Vas a borrar ${que}. Esta acción NO se puede deshacer.\n\nTe recomendamos descargar un respaldo antes.\n\nPara confirmar escribí BORRAR:`);
+  return r !== null && r.trim().toUpperCase() === 'BORRAR';
+}
+window.borrarCobros = async function() {
+  if (!confirmarBorrado('TODOS los cobros')) return;
+  try { await borrarColeccion(cobros, 'cobros'); alert('Cobros borrados.'); } catch(e) { alert('Error: '+e.message); }
+};
+window.borrarSocios = async function() {
+  if (!confirmarBorrado('TODOS los socios')) return;
+  try { await borrarColeccion(socios, 'socios'); alert('Socios borrados.'); } catch(e) { alert('Error: '+e.message); }
+};
+window.borrarTodo = async function() {
+  if (!confirmarBorrado('TODOS los socios, clientes, cobros e historias clínicas')) return;
+  try {
+    const h = await getDocs(collection(db,'historia'));
+    await borrarColeccion(h.docs.map(d=>({id:d.id})), 'historia');
+    const ad = await getDocs(collection(db,'adjuntos'));
+    for (const d of ad.docs) await deleteDoc(doc(db,'adjuntos',d.id));
+    await borrarColeccion(cobros, 'cobros');
+    await borrarColeccion(socios, 'socios');
+    await setDoc(doc(db,'config','contadores'), { socio: 0, recibo: 0 });
+    cerrarConfig();
+    alert('Todos los datos fueron borrados.');
+  } catch(e) { alert('Error: '+e.message); }
+};
+
+// ── RESPALDO ─────────────────────────────────────────────
+window.descargarRespaldo = async function() {
+  if (!listo()) { alert('Esperá a que terminen de cargar los datos.'); return; }
+  try {
+    const tarifas = await getDoc(doc(db,'config','tarifas'));
+    const contadores = await getDoc(doc(db,'config','contadores'));
+    const wb = XLSX.utils.book_new();
+    const orden = [...socios].sort((a,b)=>(a.nroSocio||0)-(b.nroSocio||0));
+
+    const hS = [['ID sistema','Tipo','N° Socio','Nombre','Cédula','Teléfono','Email','Dirección','Alta','Baja (último mes)','Cant. mascotas','Cuota','Notas']];
+    orden.forEach(s => hS.push([s.id, esCliente(s)?'Cliente':'Socio', s.nroSocio||'', s.nombre||'', s.ci||'', s.tel||'', s.email||'', s.dir||'', s.alta||'', s.baja||'', mascotasActivas(s).length, esCliente(s)?'':cuota(nMasc(s)), s.notas||'']));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hS), 'Socios');
+
+    const hM = [['ID socio','ID mascota','N° Socio','Tutor','Mascota','Especie','Raza','Sexo','Color','Nacimiento','Castrado','Chip','Alertas','Ya no está']];
+    orden.forEach(s => (s.mascotas||[]).forEach(m => hM.push([s.id, m.id||'', s.nroSocio||'', s.nombre||'', m.nombre||'', m.especie||'', m.raza||'', m.sexo||'', m.color||'', m.fnac||'', m.castrado||'', m.chip||'', m.alertas||'', m.fallecida?'Sí':''])));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hM), 'Mascotas');
+
+    const hC = [['ID sistema','ID socio','N° Socio','Socio','N° Recibo','Mes','Año','Monto','Forma de pago','Fecha','Observación','Teléfono']];
+    [...cobros].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(c => {
+      const so = socios.find(x=>x.id===c.socioId);
+      hC.push([c.id, c.socioId, so?.nroSocio ?? c.nroSocio ?? '', c.nombre||'', c.nRecibo||'', Number(c.mes), Number(c.anio), Number(c.monto||0), c.forma||'', c.fecha||'', c.obs||'', c.tel||'']);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hC), 'Cobros');
+
+    const hist = (await getDocs(collection(db,'historia'))).docs.map(d=>({id:d.id,...d.data()}))
+      .sort((a,b)=> String(a.fecha).localeCompare(String(b.fecha)) || (a.ts||0)-(b.ts||0));
+    const camposH = [...new Set(CAMPOS_REG_ORDEN)];
+    const hH = [['ID registro','ID socio','ID mascota','Tutor','Mascota','Tipo','Fecha','Veterinario', ...camposH.map(k=>ETIQUETA_CAMPO[k]||k), 'Próxima fecha', 'Archivos adjuntos']];
+    hist.forEach(r => hH.push([r.id, r.socioId, r.mascotaId, r.tutorNombre||'', r.mascotaNombre||'', TIPOS_REG[r.tipo]?.lbl||r.tipo, r.fecha||'', r.veterinario||'', ...camposH.map(k=>r[k]??''), r.proxima||'', (r.adjuntos||[]).map(a=>a.nombre).join(', ')]));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hH), 'Historia clínica');
+
+    const t = tarifas.exists() ? tarifas.data() : {}, k = contadores.exists() ? contadores.data() : {};
+    const hK = [['Dato','Valor'],
+      ['Respaldo generado', new Date().toLocaleString('es-UY')],
+      ['Cuota base', t.base ?? CUOTA_BASE], ['Adicional por mascota extra', t.extra ?? CUOTA_EXTRA],
+      ['Último N° de socio', k.socio ?? ''], ['Último N° de recibo', k.recibo ?? ''],
+      ['Total socios', socios.length], ['Total cobros', cobros.length]];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hK), 'Configuración');
+
+    XLSX.writeFile(wb, `Respaldo_VetGestion_${new Date().toISOString().slice(0,10)}.xlsx`);
+    try { localStorage.setItem('ultimoRespaldo', String(Date.now())); } catch(e) {}
+    avisoRespaldo();
+  } catch(e) { alert('Error al generar el respaldo: '+e.message); }
+};
+
+function avisoRespaldo() {
+  const el = $('aviso-respaldo');
+  if (!el) return;
+  if (document.body) { el.style.display = 'none'; return; }   // demo: sin recordatorio de respaldo
+  let ult = 0;
+  try { ult = Number(localStorage.getItem('ultimoRespaldo')||0); } catch(e) {}
+  const dias = ult ? Math.floor((Date.now()-ult)/86400000) : null;
+  const mostrar = socios.length > 0 && (dias === null || dias >= 30);
+  el.style.display = mostrar ? 'flex' : 'none';
+  if (mostrar) $('aviso-respaldo-txt').textContent = dias === null
+    ? 'Todavía no descargaste un respaldo desde este dispositivo.'
+    : `Tu último respaldo desde este dispositivo fue hace ${dias} días.`;
+}
+
+// ── NUMERACIÓN SEGURA ────────────────────────────────────
+// Lee el contador dentro de una transacción. Si no existe (base vieja), parte del máximo actual.
+async function leerContadores(tx) {
+  const ref = doc(db,'config','contadores');
+  const snap = await tx.get(ref);
+  let c = snap.exists() ? snap.data() : {};
+  if (c.socio == null) c.socio = socios.reduce((m,s)=>Math.max(m, Number(s.nroSocio)||0), 0);
+  if (c.recibo == null) c.recibo = cobros.reduce((m,x)=>Math.max(m, Number(String(x.nRecibo||'').replace(/\D/g,''))||0), 0);
+  return { ref, c };
+}
+
+// ── SOCIOS: FORMULARIOS ──────────────────────────────────
+function htmlMascota(prefix, idx, num, data) {
+  const sel = (v, opt) => v === opt ? 'selected' : '';
+  return `<h3>Mascota ${num}</h3>
+    <button class="mascota-remove" onclick="${prefix==='m'?'removeMascota':'removeEditMascota'}('${prefix==='m'?'masc':'emasc'}-${idx}')">&times;</button>
+    <div class="form-row">
+      <div class="form-group"><label>Nombre</label><input type="text" class="${prefix}-nombre" placeholder="Firulais" value="${esc(data?.nombre)}"></div>
+      <div class="form-group"><label>Especie</label><select class="${prefix}-especie"><option ${sel(data?.especie,'Perro')}>Perro</option><option ${sel(data?.especie,'Gato')}>Gato</option><option ${sel(data?.especie,'Otro')}>Otro</option></select></div>
+    </div>
+    <div class="form-row tri">
+      <div class="form-group"><label>Raza</label><input type="text" class="${prefix}-raza" placeholder="Labrador" value="${esc(data?.raza)}"></div>
+      <div class="form-group"><label>Sexo</label><select class="${prefix}-sexo"><option ${sel(data?.sexo,'Macho')}>Macho</option><option ${sel(data?.sexo,'Hembra')}>Hembra</option></select></div>
+      <div class="form-group"><label>Color</label><input type="text" class="${prefix}-color" placeholder="Negro" value="${esc(data?.color)}"></div>
+    </div>
+    <div class="form-row tri">
+      <div class="form-group"><label>Fecha de nacimiento</label><input type="date" class="${prefix}-fnac" value="${esc(data?.fnac)}"></div>
+      <div class="form-group"><label>Castrado/a</label><select class="${prefix}-castrado"><option value="" ${sel(data?.castrado||'','')}>Sin dato</option><option ${sel(data?.castrado,'Sí')}>Sí</option><option ${sel(data?.castrado,'No')}>No</option></select></div>
+      <div class="form-group"><label>N° de chip</label><input type="text" class="${prefix}-chip" placeholder="15 dígitos" value="${esc(data?.chip)}"></div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group"><label>⚠️ Alertas (alergias, enfermedades crónicas, agresivo…)</label><input type="text" class="${prefix}-alertas" placeholder="Ej: alérgico a la penicilina" value="${esc(data?.alertas)}"></div>
+    </div>
+    <label class="check-fallecida"><input type="checkbox" class="${prefix}-fallecida" ${data?.fallecida?'checked':''} onchange="${prefix==='m'?'updateCuotaPreview':'updateCuotaEditPreview'}()"> Ya no está (falleció / se dio) — no cuenta para la cuota y se conserva su historia</label>`;
+}
+
+function crearBloqueMascota(contenedor, clase, idBloque, prefix, idx, data) {
+  const num = document.querySelectorAll(`#${contenedor} .mascota-block`).length + 1;
+  const div = document.createElement('div');
+  div.className = clase; div.id = idBloque;
+  div.dataset.id = data?.id || nuevoId();
+  div.innerHTML = htmlMascota(prefix, idx, num, data);
+  $(contenedor).appendChild(div);
+}
+
+function leerMascotas(blockSel, prefix) {
+  return Array.from(document.querySelectorAll(blockSel)).map(b => ({
+    id: b.dataset.id || nuevoId(),
+    nombre: b.querySelector(`.${prefix}-nombre`).value.trim(),
+    especie: b.querySelector(`.${prefix}-especie`).value,
+    raza: b.querySelector(`.${prefix}-raza`).value.trim(),
+    sexo: b.querySelector(`.${prefix}-sexo`).value,
+    color: b.querySelector(`.${prefix}-color`).value.trim(),
+    fnac: b.querySelector(`.${prefix}-fnac`).value,
+    castrado: b.querySelector(`.${prefix}-castrado`).value,
+    chip: b.querySelector(`.${prefix}-chip`).value.trim(),
+    alertas: b.querySelector(`.${prefix}-alertas`).value.trim(),
+    fallecida: b.querySelector(`.${prefix}-fallecida`).checked,
+  }));
+}
+function contarActivas(sel, prefix) {
+  return Math.max(1, Array.from(document.querySelectorAll(sel)).filter(b => !b.querySelector(`.${prefix}-fallecida`)?.checked).length);
+}
+
+function cedulaDuplicada(ci, excluirId) {
+  const d = soloDigitos(ci);
+  if (!d) return null;
+  return socios.find(s => s.id !== excluirId && soloDigitos(s.ci) === d) || null;
+}
+
+window.addMascota = function() {
+  const idx = mascIdx++;
+  crearBloqueMascota('mascotas-form', 'mascota-block', 'masc-'+idx, 'm', idx);
+  updateCuotaPreview();
+};
+window.removeMascota = function(id) { $(id)?.remove(); updateCuotaPreview(); };
+window.updateCuotaPreview = updateCuotaPreview;
+function updateCuotaPreview() {
+  const n = contarActivas('#mascotas-form .mascota-block', 'm');
+  $('cuota-preview').textContent='$'+cuota(n).toLocaleString();
+}
+
+window.agregarSocio = async function() {
+  if (guardando) return;
+  const nombre=$('n-nombre').value.trim();
+  const ci=$('n-ci').value.trim();
+  const alta=$('n-fecha').value;
+  const cliente = $('n-tipo').value === 'cliente';
+  if (!nombre||!ci) { alert('Nombre y cédula son obligatorios'); return; }
+  if (!cliente && !alta) { alert('La fecha de alta es obligatoria'); return; }
+  const mascotas=leerMascotas('#mascotas-form .mascota-block','m');
+  if (!mascotas.length) { alert('Agregá al menos una mascota'); return; }
+  const dup = cedulaDuplicada(ci);
+  if (dup && !confirm(`Ya existe un ${esCliente(dup)?'cliente':'socio'} con esa cédula: ${nroTxt(dup)} — ${dup.nombre}${dup.baja?' (dado de baja)':''}.\n\n¿Registrarlo igual?`)) return;
+  setGuardando(true);
+  try {
+    const ref = doc(collection(db,'socios'));
+    if (cliente) {
+      await setDoc(ref, { tipo:'cliente', nroSocio:null, nombre, ci,
+        tel:$('n-tel').value.trim(), email:$('n-email').value.trim(), dir:$('n-dir').value.trim(),
+        notas:$('n-notas').value.trim(), alta:'', mascotas, ts:Date.now() });
+      limpiarForm();
+      alert('Cliente registrado. Ya podés cargar su historia clínica en la pestaña 🩺 Clínica.');
+      return;
+    }
+    const nroSocio = await runTransaction(db, async tx => {
+      const { ref: cRef, c } = await leerContadores(tx);
+      const n = c.socio + 1;
+      tx.set(cRef, { socio: n, recibo: c.recibo }, { merge: true });
+      tx.set(ref, {
+        tipo: 'socio', nroSocio: n, nombre, ci,
+        tel:$('n-tel').value.trim(),
+        email:$('n-email').value.trim(),
+        dir:$('n-dir').value.trim(),
+        notas:$('n-notas').value.trim(),
+        alta, mascotas, ts:Date.now(), creadoPor: ''
+      });
+      return n;
+    });
+    limpiarForm();
+    document.querySelectorAll('.tab')[1].click();
+    alert(`Socio registrado con el N° ${nroFmt(nroSocio)}.`);
+  } catch(e) { alert('Error: '+e.message); }
+  finally { setGuardando(false); }
+};
+
+window.limpiarForm = function() {
+  ['n-nombre','n-ci','n-tel','n-email','n-dir','n-notas'].forEach(id=>$(id).value='');
+  $('n-fecha').value = hoyISO();
+  $('mascotas-form').innerHTML='';
+  mascIdx=0;
+  $('cuota-preview').textContent='$'+cuota(1).toLocaleString();
+  $('n-tipo').value = 'socio'; cambiarTipoNuevo();
+};
+window.cambiarTipoNuevo = function() {
+  const cli = $('n-tipo').value === 'cliente';
+  $('n-cuota-info').style.display = cli ? 'none' : '';
+  $('n-grupo-alta').style.display = cli ? 'none' : '';
+  $('n-titulo').textContent = cli ? 'Registrar cliente (no socio)' : 'Registrar nuevo socio';
+  $('n-btn').textContent = cli ? '+ Registrar cliente' : '+ Registrar socio';
+};
+
+window.abrirEditar = function(id) {
+  const s = socios.find(x => x.id === id);
+  if (!s) return;
+  $('e-id').value = id;
+  $('e-nombre').value = s.nombre||'';
+  $('e-ci').value = s.ci||'';
+  $('e-tel').value = s.tel||'';
+  $('e-email').value = s.email||'';
+  $('e-dir').value = s.dir||'';
+  $('e-fecha').value = s.alta||'';
+  $('e-notas').value = s.notas||'';
+  $('e-baja').value = s.baja||'';
+  $('e-titulo').textContent = esCliente(s) ? '✏️ Editar cliente' : '✏️ Editar socio';
+  $('e-grupo-alta').style.display = esCliente(s) ? 'none' : '';
+  $('e-grupo-baja').style.display = esCliente(s) ? 'none' : '';
+  $('e-mascotas-form').innerHTML = '';
+  (s.mascotas||[]).forEach(m => addMascotaEdit(m));
+  updateCuotaEditPreview();
+  $('editar-overlay').classList.add('visible');
+};
+
+let editMascIdx = 0;
+window.addMascotaEdit = function(data) {
+  const idx = editMascIdx++;
+  crearBloqueMascota('e-mascotas-form', 'mascota-block e-mascota-block', 'emasc-'+idx, 'em', idx, data);
+  updateCuotaEditPreview();
+};
+window.removeEditMascota = async function(id) {
+  const b = $(id); if (!b) return;
+  try {
+    const h = await getDocs(query(collection(db,'historia'), where('mascotaId','==', b.dataset.id), limit(1)));
+    if (!h.empty) { alert('Esta mascota tiene historia clínica. En lugar de borrarla, marcá "Ya no está" para conservar su historia.'); return; }
+  } catch(e) {}
+  b.remove(); updateCuotaEditPreview();
+};
+window.updateCuotaEditPreview = updateCuotaEditPreview;
+function updateCuotaEditPreview() {
+  const n = contarActivas('.e-mascota-block', 'em');
+  $('e-cuota-preview').textContent = '$' + cuota(n).toLocaleString();
+}
+window.cerrarEditar = function() { $('editar-overlay').classList.remove('visible'); };
+
+window.guardarEdicion = async function() {
+  if (guardando) return;
+  const id = $('e-id').value;
+  const nombre = $('e-nombre').value.trim();
+  const ci = $('e-ci').value.trim();
+  if (!nombre||!ci) { alert('Nombre y cédula son obligatorios'); return; }
+  const mascotas = leerMascotas('.e-mascota-block','em');
+  if (!mascotas.length) { alert('Agregá al menos una mascota'); return; }
+  const alta = $('e-fecha').value;
+  const baja = $('e-baja').value;
+  if (baja && alta && baja < alta.slice(0,7)) { alert('El último mes no puede ser anterior a la fecha de alta.'); return; }
+  const sAct = socios.find(x=>x.id===id);
+  if (!esCliente(sAct) && !alta) { alert('La fecha de alta es obligatoria para socios.'); return; }
+  const dup = cedulaDuplicada(ci, id);
+  if (dup && !confirm(`Ya existe otro socio con esa cédula: N° ${nroFmt(dup.nroSocio)} — ${dup.nombre}.\n\n¿Guardar igual?`)) return;
+  setGuardando(true);
+  try {
+    await updateDoc(doc(db,'socios',id), {
+      nombre, ci,
+      tel: $('e-tel').value.trim(),
+      email: $('e-email').value.trim(),
+      dir: $('e-dir').value.trim(),
+      alta, baja: baja || null,
+      notas: $('e-notas').value.trim(),
+      mascotas, editado: Date.now(), editadoPor: ''
+    });
+    cerrarEditar();
+  } catch(e) { alert('Error: '+e.message); }
+  finally { setGuardando(false); }
+};
+
+// ── BAJA / ELIMINAR ──────────────────────────────────────
+window.darDeBaja = async function(id) {
+  const s = socios.find(x=>x.id===id);
+  if (!s) return;
+  const actual = hoyISO().slice(0,7);
+  const r = prompt(`Dar de baja a ${s.nombre}.\n\n¿Cuál es el último mes que debe pagar? (formato AAAA-MM)\nLos meses posteriores no generan deuda. El socio y sus cobros se conservan.`, actual);
+  if (r === null) return;
+  const v = r.trim();
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) { alert('Formato inválido. Ejemplo: '+actual); return; }
+  if (s.alta && v < s.alta.slice(0,7)) { alert('El último mes no puede ser anterior a la fecha de alta.'); return; }
+  try { await updateDoc(doc(db,'socios',id), { baja: v, bajaRegistrada: Date.now(), bajaPor: '' }); }
+  catch(e) { alert('Error: '+e.message); }
+};
+
+window.reactivar = async function(id) {
+  const s = socios.find(x=>x.id===id);
+  if (!s || !confirm(`¿Reactivar a ${s.nombre}? Volverá a generar cuotas desde su fecha de alta (los meses ya pagados no se tocan).`)) return;
+  try { await updateDoc(doc(db,'socios',id), { baja: null }); } catch(e) { alert('Error: '+e.message); }
+};
+
+window.hacerSocio = async function(id) {
+  const s = socios.find(x=>x.id===id);
+  if (!s) return;
+  const r = prompt(`Pasar a ${s.nombre} a socio del mutualismo.\n\nFecha de alta (AAAA-MM-DD):`, hoyISO());
+  if (r === null) return;
+  const alta = r.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(alta)) { alert('Formato inválido. Ejemplo: ' + hoyISO()); return; }
+  try {
+    const n = await runTransaction(db, async tx => {
+      const { ref: cRef, c } = await leerContadores(tx);
+      const nro = c.socio + 1;
+      tx.set(cRef, { socio: nro, recibo: c.recibo }, { merge: true });
+      tx.update(doc(db,'socios',id), { tipo:'socio', nroSocio: nro, alta, baja: null });
+      return nro;
+    });
+    alert(`${s.nombre} ahora es socio N° ${nroFmt(n)}. Conserva toda su historia clínica.`);
+  } catch(e) { alert('Error: '+e.message); }
+};
+
+window.eliminarSocio = async function(id) {
+  const s = socios.find(x=>x.id===id);
+  if (!s) return;
+  const tieneCobros = cobros.some(c => c.socioId === id);
+  if (tieneCobros) { alert('Este socio tiene cobros registrados, así que no se puede eliminar sin perder historial. Usá "Dar de baja".'); return; }
+  try {
+    const h = await getDocs(query(collection(db,'historia'), where('socioId','==',id), limit(1)));
+    if (!h.empty) { alert('Tiene historia clínica registrada, así que no se puede eliminar. Si es socio, usá "Dar de baja".'); return; }
+  } catch(e) { alert('Error: '+e.message); return; }
+  if (!confirm(`¿Eliminar definitivamente a ${s.nombre}? (No tiene cobros ni historia clínica)`)) return;
+  try { await deleteDoc(doc(db,'socios',id)); } catch(e) { alert('Error: '+e.message); }
+};
+
+// ── DEUDA ────────────────────────────────────────────────
+function hoyISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function calcularDeuda(s, pagado, hoy = new Date()) {
+  if (!s.alta) return [];
+  const [ay, am] = s.alta.split('-').map(Number);
+  let limY = hoy.getFullYear(), limM = hoy.getMonth() + 1;
+  if (s.baja) {
+    const [by, bm] = s.baja.split('-').map(Number);
+    if (by < limY || (by === limY && bm < limM)) { limY = by; limM = bm; }
+  }
+  const deuda = [];
+  let y = ay, m = am;
+  while (y < limY || (y === limY && m <= limM)) {
+    if (!pagado(s.id, y, m)) deuda.push({ mes: m, anio: y });
+    m++; if (m>12) { m=1; y++; }
+  }
+  return deuda;
+}
+
+function getMesesDeuda(s) {
+  if (esCliente(s)) return [];
+  if (deudaCache.has(s.id)) return deudaCache.get(s.id);
+  const d = calcularDeuda(s, (id,y,m) => pagosIdx.has(`${id}|${y}|${m}`));
+  deudaCache.set(s.id, d);
+  return d;
+}
+
+function listaMeses(deuda, q, pref) {
+  return deuda.map((d,i) =>
+    `<div class="mes-check" id="${pref}m-${i}">
+      <label><input type="checkbox" data-mes="${d.mes}" data-anio="${d.anio}" data-monto="${q}" onchange="actualizarTotal('${pref}')">
+        ${MESES[d.mes-1]} ${d.anio}</label>
+      <span class="monto">$${q.toLocaleString()}</span>
+    </div>`).join('');
+}
+
+window.actualizarTotal = function(pref) {
+  const lista = pref === 'at' ? 'at-meses-list' : 'c-meses-list';
+  let total = 0;
+  document.querySelectorAll(`#${lista} input[type=checkbox]`).forEach(c => {
+    const box = c.closest('.mes-check');
+    if (c.checked) { total += parseInt(c.dataset.monto); box.classList.add('selected'); }
+    else box.classList.remove('selected');
+  });
+  const totalId = pref === 'at' ? 'at-total' : 'c-total';
+  const boxId = pref === 'at' ? 'at-total-box' : 'c-total-box';
+  $(totalId).textContent = '$'+total.toLocaleString();
+  $(boxId).style.display = total>0 ? 'flex' : 'none';
+};
+window.actualizarTotalAt = () => actualizarTotal('at');
+window.actualizarTotalCobro = () => actualizarTotal('c');
+
+function periodosMarcados(listaId) {
+  return Array.from(document.querySelectorAll(`#${listaId} input[type=checkbox]`)).filter(c=>c.checked)
+    .map(c => ({ mes:parseInt(c.dataset.mes), anio:parseInt(c.dataset.anio), monto:parseInt(c.dataset.monto) }));
+}
+
+// ── COBROS ───────────────────────────────────────────────
+// Un pago = un número de recibo. Cada mes se guarda con ID fijo (socio_año_mes),
+// así es imposible cobrar dos veces el mismo mes, aunque se use desde dos celulares a la vez.
+async function registrarPago(s, periodos, forma, obs) {
+  const yaLocal = periodos.filter(p => pagosIdx.has(`${s.id}|${p.anio}|${p.mes}`));
+  if (yaLocal.length) {
+    const err = new Error('Estos meses ya estaban cobrados: ' + yaLocal.map(p=>`${MESES[p.mes-1]} ${p.anio}`).join(', ') + '. No se registró nada.');
+    err.duplicado = true; throw err;
+  }
+  const fecha = new Date().toLocaleDateString('es-UY');
+  const ts = Date.now();
+  const por = '';
+  const nRecibo = await runTransaction(db, async tx => {
+    const { ref: cRef, c } = await leerContadores(tx);
+    const refs = periodos.map(p => doc(db,'cobros', cobroId(s.id, p.anio, p.mes)));
+    const snaps = [];
+    for (const r of refs) snaps.push(await tx.get(r));
+    const ya = snaps.map((sn,i) => sn.exists() ? periodos[i] : null).filter(Boolean);
+    if (ya.length) {
+      const err = new Error('Estos meses ya estaban cobrados: ' + ya.map(p=>`${MESES[p.mes-1]} ${p.anio}`).join(', ') + '. No se registró nada.');
+      err.duplicado = true; throw err;
+    }
+    const n = c.recibo + 1;
+    const nr = 'REC-' + String(n).padStart(4,'0');
+    tx.set(cRef, { socio: c.socio, recibo: n }, { merge: true });
+    refs.forEach((r,i) => tx.set(r, {
+      socioId: s.id, nroSocio: s.nroSocio||null, nombre: s.nombre, mes: periodos[i].mes, anio: periodos[i].anio,
+      monto: periodos[i].monto, forma, obs, fecha, nRecibo: nr, tel: s.tel||'', ts, por
+    }));
+    return nr;
+  });
+  const totalMonto = periodos.reduce((a,p)=>a+p.monto,0);
+  const periodosStr = periodos.map(p=>`${MESES[p.mes-1]} ${p.anio}`).join(', ');
+  mostrarRecibo({ nRecibo, fecha, forma, obs, totalMonto, periodosStr }, s);
+}
+
+window.abrirAtrasados = function(id) {
+  const s = socios.find(x=>x.id===id);
+  if (!s) return;
+  const deuda = getMesesDeuda(s);
+  if (!deuda.length) { alert('Este socio no tiene meses pendientes.'); return; }
+  socioAtrasado = s;
+  $('at-socio-nombre').textContent = `N° ${nroFmt(s.nroSocio)} — ${s.nombre}`;
+  $('at-meses-list').innerHTML = listaMeses(deuda, cuota(nMasc(s)), 'at');
+  $('at-total-box').style.display = 'none';
+  $('at-total').textContent = '$0';
+  $('atrasados-overlay').classList.add('visible');
+};
+
+window.registrarAtrasados = async function() {
+  if (guardando) return;
+  const periodos = periodosMarcados('at-meses-list');
+  if (!periodos.length) { alert('Seleccioná al menos un mes'); return; }
+  const s = socioAtrasado;
+  const forma = $('at-forma').value, obs = $('at-obs').value.trim();
+  setGuardando(true);
+  try { cerrarAtrasados(); await registrarPago(s, periodos, forma, obs); }
+  catch(e) { alert(e.duplicado ? e.message : 'Error: '+e.message); }
+  finally { setGuardando(false); }
+};
+
+window.cerrarAtrasados = function() {
+  $('atrasados-overlay').classList.remove('visible');
+  socioAtrasado = null;
+  $('at-obs').value = '';
+};
+
+window.filtrarSociosCobro = function() {
+  const q = sinTildes($('c-socio-search').value.trim());
+  const dd = $('c-socio-dropdown');
+  $('c-socio').value = '';
+  $('c-meses-container').style.display = 'none';
+  $('c-aldía').style.display = 'none';
+  if (!q) { dd.style.display = 'none'; return; }
+  const fil = socios.filter(s => !esCliente(s) && coincide(s, q))
+    .sort((a,b) => (a.nroSocio||0)-(b.nroSocio||0)).slice(0,8);
+  if (!fil.length) { dd.style.display = 'none'; return; }
+  dd.style.display = 'block';
+  dd.innerHTML = fil.map(s => {
+    const pets = (s.mascotas||[]).map(m=>m.nombre||m.especie).join(', ');
+    return `<div onclick="seleccionarSocioCobro('${s.id}')" style="padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:14px" onmouseover="this.style.background='#EBF3FF'" onmouseout="this.style.background='#fff'">
+      <strong>${nroFmt(s.nroSocio)} — ${esc(s.nombre)}</strong>${s.baja?' <span class="badge baja">Baja</span>':''}
+      <div style="font-size:12px;color:#888">${esc(pets)}</div>
+    </div>`;
+  }).join('');
+};
+
+window.seleccionarSocioCobro = function(id) {
+  const s = socios.find(x => x.id === id);
+  if (!s) return;
+  $('c-socio-search').value = `${nroFmt(s.nroSocio)} — ${s.nombre}`;
+  $('c-socio').value = id;
+  $('c-socio-dropdown').style.display = 'none';
+  cargarMesesPendientes();
+};
+
+window.cargarMesesPendientes = function() {
+  const id = $('c-socio').value;
+  $('c-meses-container').style.display = 'none';
+  $('c-aldía').style.display = 'none';
+  $('c-total-box').style.display = 'none';
+  if (!id) return;
+  const s = socios.find(s => s.id === id);
+  if (!s) return;
+  const deuda = getMesesDeuda(s);
+  if (!deuda.length) { $('c-aldía').style.display = 'block'; return; }
+  $('c-meses-list').innerHTML = listaMeses(deuda, cuota(nMasc(s)), 'c');
+  $('c-meses-container').style.display = 'block';
+};
+
+window.registrarCobro = async function() {
+  if (guardando) return;
+  const id = $('c-socio').value;
+  if (!id) { alert('Seleccioná un socio'); return; }
+  const periodos = periodosMarcados('c-meses-list');
+  if (!periodos.length) { alert('Seleccioná al menos un mes para cobrar'); return; }
+  const s = socios.find(s => s.id === id);
+  setGuardando(true);
+  try {
+    await registrarPago(s, periodos, $('c-forma').value, $('c-obs').value.trim());
+    $('c-obs').value = ''; $('c-socio-search').value = ''; $('c-socio').value = '';
+    $('c-meses-container').style.display = 'none';
+    $('c-aldía').style.display = 'none';
+    $('c-total-box').style.display = 'none';
+  } catch(e) { alert(e.duplicado ? e.message : 'Error: '+e.message); }
+  finally { setGuardando(false); }
+};
+
+// ── RECIBOS ──────────────────────────────────────────────
+function mostrarRecibo(c, s) {
+  reciboActual = { cobro: c, socio: s };
+  $('r-num').textContent = 'N° '+c.nRecibo+' · '+c.fecha;
+  $('r-total').textContent = '$'+c.totalMonto.toLocaleString();
+  const pets = (s.mascotas||[]).map(m=>m.nombre||m.especie).join(', ')||'—';
+  const varios = c.periodosStr.includes(',');
+  $('r-body').innerHTML = `
+    <div class="recibo-row"><span class="rl">Socio</span><span class="rv">N° ${nroFmt(s.nroSocio)} — ${esc(s.nombre)}</span></div>
+    <div class="recibo-row"><span class="rl">Cédula</span><span class="rv">${esc(s.ci)}</span></div>
+    <div class="recibo-row"><span class="rl">Mascotas</span><span class="rv">${esc(pets)}</span></div>
+    <div class="recibo-row"><span class="rl">${varios?'Períodos cubiertos':'Período'}</span><span class="rv" style="text-align:right;max-width:60%;word-break:break-word;white-space:normal">${esc(c.periodosStr)}</span></div>
+    <div class="recibo-row"><span class="rl">Forma de pago</span><span class="rv">${esc(c.forma)}</span></div>
+    ${c.obs?`<div class="recibo-row"><span class="rl">Observación</span><span class="rv">${esc(c.obs)}</span></div>`:''}`;
+  $('btn-wa').style.display = waNumero(s.tel) ? 'inline-block' : 'none';
+  $('recibo-overlay').classList.add('visible');
+}
+
+window.cerrarRecibo=function(){ $('recibo-overlay').classList.remove('visible'); reciboActual=null; };
+
+window.enviarWA=function(){
+  if(!reciboActual)return;
+  const {cobro:c,socio:s}=reciboActual;
+  const num = waNumero(s.tel);
+  if (!num) { alert('El socio no tiene un teléfono válido.'); return; }
+  const pets=(s.mascotas||[]).map(m=>m.nombre||m.especie).join(', ');
+  const periodo=c.periodosStr.includes(',')?`Períodos: ${c.periodosStr}`:`Período: ${c.periodosStr}`;
+  const msg=encodeURIComponent(`*${CLINICA} — Comprobante de pago*\n\nRecibo N°: ${c.nRecibo}\nSocio: ${s.nombre} (N° ${nroFmt(s.nroSocio)})\nMascotas: ${pets}\n${periodo}\nForma de pago: ${c.forma}\n*Total abonado: $${c.totalMonto.toLocaleString()}*\n\nGracias por confiar en ${CLINICA}.`);
+  window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+
+window.imprimirRecibo=function(){
+  if(!reciboActual)return;
+  const {cobro:c,socio:s}=reciboActual;
+  const pets=(s.mascotas||[]).map(m=>m.nombre||m.especie).join(', ');
+  const varios = c.periodosStr.includes(',');
+  const w=window.open('','_blank');
+  if (!w) { alert('El navegador bloqueó la ventana de impresión. Permití las ventanas emergentes para este sitio.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><title>Recibo ${esc(c.nRecibo)}</title><style>
+    body{font-family:Arial,sans-serif;max-width:400px;margin:40px auto;padding:20px;border:1px solid #ccc}
+    .logo{text-align:center;margin-bottom:8px} .logo img{height:70px;width:auto;object-fit:contain}
+    h2{text-align:center;margin-bottom:4px;color:#1B3A6B}p{text-align:center;color:#666;font-size:13px}
+    .num{text-align:center;font-size:12px;color:#999;margin:8px 0 16px;border-bottom:1px solid #eee;padding-bottom:12px}
+    .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:14px;flex-wrap:wrap;gap:4px}
+    .total{background:#d4edda;padding:12px;display:flex;justify-content:space-between;margin:12px 0;border-radius:6px}
+    .total span:first-child{font-weight:bold;color:#155724}.total span:last-child{font-size:20px;font-weight:bold;color:#155724}
+    .footer{text-align:center;font-size:12px;color:#999;margin-top:12px}
+  </style></head><body>
+    <div class='logo'><img src='${LOGO_URL}' onload='window.print()' onerror='window.print()'></div>
+    <h2>${CLINICA}</h2><p>Comprobante de pago — Mutualismo</p>
+    <div class="num">N° ${esc(c.nRecibo)} · ${esc(c.fecha)}</div>
+    <div class="row"><span>Socio</span><span>N° ${nroFmt(s.nroSocio)} — ${esc(s.nombre)}</span></div>
+    <div class="row"><span>Cédula</span><span>${esc(s.ci)}</span></div>
+    <div class="row"><span>Mascotas</span><span>${esc(pets)}</span></div>
+    <div class="row"><span>${varios?'Períodos cubiertos':'Período'}</span><span style="text-align:right;max-width:55%">${esc(c.periodosStr)}</span></div>
+    <div class="row"><span>Forma de pago</span><span>${esc(c.forma)}</span></div>
+    ${c.obs?`<div class="row"><span>Observación</span><span>${esc(c.obs)}</span></div>`:''}
+    <div class="total"><span>Total abonado</span><span>$${c.totalMonto.toLocaleString()}</span></div>
+    <div class="footer">Gracias por confiar en ${CLINICA}</div>
+  </body></html>`);
+  w.document.close();
+};
+
+// Reimprime el recibo completo (todos los meses que se pagaron juntos con ese número)
+window.reimprimirRecibo=function(id){
+  const c=cobros.find(x=>x.id===id);
+  const s=socios.find(x=>x.id===c?.socioId);
+  if(!c||!s) { alert('No se encontró el socio de este cobro.'); return; }
+  const grupo = cobros.filter(x => x.nRecibo === c.nRecibo && x.socioId === c.socioId)
+    .sort((a,b)=> a.anio-b.anio || a.mes-b.mes);
+  mostrarRecibo({
+    nRecibo: c.nRecibo, fecha: c.fecha, forma: c.forma, obs: c.obs||'',
+    totalMonto: grupo.reduce((a,x)=>a+Number(x.monto||0),0),
+    periodosStr: grupo.map(x=>`${MESES[x.mes-1]} ${x.anio}`).join(', ')
+  }, s);
+};
+
+// ── LISTADOS ─────────────────────────────────────────────
+function coincide(s, q) {
+  if (!q) return true;
+  return sinTildes(s.nombre).includes(q) ||
+    soloDigitos(s.ci).includes(soloDigitos(q) || '§') ||
+    String(s.nroSocio||'') === q.replace(/^0+/,'') ||
+    soloDigitos(s.tel).includes(q.length >= 4 ? soloDigitos(q) || '§' : '§') ||
+    (s.mascotas||[]).some(m => sinTildes(m.nombre).includes(q));
+}
+
+window.renderSocios = function() {
+  if (!listo()) return;
+  const q = sinTildes(($('search-input')?.value || '').trim());
+  const verBajas = $('ver-bajas')?.checked;
+  const verClientes = $('ver-clientes')?.checked;
+  const visible = s => esCliente(s) ? verClientes : (verBajas || !s.baja);
+  const fil = socios.filter(s => visible(s) && coincide(s, q))
+    .sort((a,b) => (esCliente(a)-esCliente(b)) || (a.nroSocio||0) - (b.nroSocio||0) || String(a.nombre).localeCompare(b.nombre));
+  const tbody=$('tabla-socios');
+  const empty=$('tabla-empty');
+  const nBajas = socios.filter(s=>!esCliente(s) && s.baja).length;
+  const nCli = socios.filter(esCliente).length;
+  const lbl = $('ver-bajas-lbl'); if (lbl) lbl.textContent = `Mostrar dados de baja (${nBajas})`;
+  const lblc = $('ver-clientes-lbl'); if (lblc) lblc.textContent = `Mostrar clientes no socios (${nCli})`;
+  if (!fil.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML=fil.map(s=>{
+    const nm=nMasc(s);
+    const deuda=getMesesDeuda(s);
+    const ok=deuda.length===0;
+    let badge = ok?'<span class="badge ok">Al día</span>':
+      deuda.length===1?'<span class="badge mora">Pendiente</span>':
+      `<span class="badge atrasado">${deuda.length} meses</span>`;
+    if (s.baja) badge = `<span class="badge baja">Baja ${esc(s.baja)}</span>` + (ok ? '' : ' ' + badge);
+    if (esCliente(s)) badge = '<span class="badge cliente">Cliente</span>';
+    const btnAt=!ok?`<button class="action-btn" title="Cobrar atrasados" onclick="abrirAtrasados('${s.id}')" style="color:#e67e22">💳</button>`:'';
+    const btnBaja = esCliente(s)
+      ? `<button class="action-btn" title="Hacer socio del mutualismo" onclick="hacerSocio('${s.id}')">⭐</button>`
+      : s.baja
+      ? `<button class="action-btn" title="Reactivar" onclick="reactivar('${s.id}')">↩️</button>`
+      : `<button class="action-btn" title="Dar de baja" onclick="darDeBaja('${s.id}')">⛔</button>`;
+    const btnDel = cobros.some(c=>c.socioId===s.id) ? '' :
+      `<button class="action-btn" title="Eliminar (solo sin cobros)" onclick="eliminarSocio('${s.id}')">🗑</button>`;
+    return `<tr${s.baja?' class="fila-baja"':''}>
+      <td style="text-align:center;font-weight:bold;color:#1B3A6B">${nroTxt(s)}</td>
+      <td title="${esc(s.nombre)}">${esc(s.nombre)}</td><td>${esc(s.ci)}</td>
+      <td style="text-align:center">${mascotasActivas(s).length}</td><td>${esCliente(s)?'—':'$'+cuota(nm).toLocaleString()}</td>
+      <td>${badge}</td><td>${esc(s.tel||'—')}</td>
+      <td>
+        <button class="action-btn" title="Ver perfil" onclick="verPerfil('${s.id}')">👁</button>
+        <button class="action-btn" title="Historia clínica" onclick="abrirClinicaTutor('${s.id}')">🩺</button>
+        <button class="action-btn" title="Editar" onclick="abrirEditar('${s.id}')" style="color:#1B3A6B">✏️</button>
+        ${btnAt}${btnBaja}${btnDel}
+      </td></tr>`;
+  }).join('');
+};
+
+window.verPerfil = function(id) {
+  const s=socios.find(x=>x.id===id);
+  if (!s) return;
+  perfilActual=s;
+  const nm=nMasc(s);
+  const deuda=getMesesDeuda(s);
+  const ok=deuda.length===0;
+  const initials=(s.nombre||'?').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  $('p-avatar').textContent=initials;
+  $('p-nombre').textContent= esCliente(s) ? `${s.nombre} (cliente)` : `N° ${nroFmt(s.nroSocio)} — ${s.nombre}`;
+  const estadoBadge=ok?'<span class="badge ok">Al día</span>':
+    `<span class="badge ${deuda.length===1?'mora':'atrasado'}">${deuda.length} mes${deuda.length>1?'es':''} pendiente${deuda.length>1?'s':''}</span>`;
+  $('p-sub').innerHTML= esCliente(s) ? '<span class="badge cliente">Cliente — no socio del mutualismo</span>' : `Alta: ${esc(s.alta||'—')} &nbsp;·&nbsp; ${estadoBadge}${s.baja?` &nbsp;·&nbsp; <span class="badge baja">Baja desde ${esc(s.baja)}</span>`:''}`;
+  $('p-tutor').innerHTML=[
+    ['Cédula',s.ci],['Teléfono',s.tel||'—'],['Email',s.email||'—'],
+    ['Dirección',s.dir||'—'], esCliente(s)?null:['Cuota mensual','$'+cuota(nm).toLocaleString()],
+    deuda.length?['Deuda total','$'+(deuda.length*cuota(nm)).toLocaleString()]:null,
+    s.notas?['Notas',s.notas]:null
+  ].filter(Boolean).map(([l,v])=>`<div class="perfil-field"><span class="fl">${esc(l)}</span><span class="fv">${esc(v)}</span></div>`).join('');
+  $('p-mascotas').innerHTML=(s.mascotas||[]).map(m=>`
+    <div class="pet-card"${m.fallecida?' style="opacity:.6"':''}>
+      <div class="pet-name" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>${esc(m.nombre||'Sin nombre')} — ${esc(m.especie)}${m.fallecida?' <span class="badge baja">Ya no está</span>':''}</span>
+        ${m.id?`<button class="btn btn-outline" style="padding:3px 10px;font-size:12px" onclick="cerrarPerfil();abrirFicha('${s.id}','${m.id}')">🩺 Historia clínica</button>`:''}
+      </div>
+      <div class="pet-details">
+        ${m.raza?`<span>Raza: ${esc(m.raza)}</span>`:''}
+        ${m.sexo?`<span>${esc(m.sexo)}</span>`:''}
+        ${m.color?`<span>Color: ${esc(m.color)}</span>`:''}
+        ${m.fnac?`<span>Edad: ${esc(edadTxt(m.fnac))}</span>`:''}
+        ${m.castrado?`<span>Castrado/a: ${esc(m.castrado)}</span>`:''}
+        ${m.chip?`<span>Chip: ${esc(m.chip)}</span>`:''}
+      </div>
+      ${m.alertas?`<div class="alerta-mini">⚠️ ${esc(m.alertas)}</div>`:''}
+    </div>`).join('')||'<div style="font-size:13px;color:#999;padding:8px 0">Sin mascotas registradas</div>';
+  const hist=cobros.filter(c=>c.socioId===s.id).sort((a,b)=>b.anio-a.anio||b.mes-a.mes);
+  $('p-cobros').innerHTML=hist.length
+    ?hist.map(c=>`<div class="perfil-field"><span class="fl">${MESES[c.mes-1]} ${c.anio} · ${esc(c.nRecibo)} · ${esc(c.fecha)}</span><span class="fv" style="color:#28a745">$${Number(c.monto).toLocaleString()} · ${esc(c.forma)}</span></div>`).join('')
+    :'<div style="font-size:13px;color:#999;padding:8px 0">Sin cobros registrados</div>';
+  $('p-btn-wa').style.display=waNumero(s.tel)?'inline-block':'none';
+  $('perfil-overlay').classList.add('visible');
+};
+
+window.cerrarPerfil=function(){ $('perfil-overlay').classList.remove('visible'); perfilActual=null; };
+window.waDesde=function(){ const n=waNumero(perfilActual?.tel); if(n) window.open('https://wa.me/'+n,'_blank'); };
+
+window.renderCobros=function(){
+  const tbody=$('tabla-cobros');
+  const empty=$('cobros-empty');
+  if(!cobros.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tbody.innerHTML=cobros.slice(0,100).map(c=>
+    `<tr><td>${esc(c.nombre)}</td><td>${MESES[c.mes-1]} ${c.anio}</td><td>$${Number(c.monto).toLocaleString()}</td>
+    <td>${esc(c.forma)}</td><td>${esc(c.fecha)}</td>
+    <td><button class="action-btn" title="${esc(c.nRecibo)}" onclick="reimprimirRecibo('${c.id}')">🖨️ ${esc(String(c.nRecibo||'').replace('REC-',''))}</button></td></tr>`
+  ).join('');
+};
+
+window.renderMora=function(){
+  const el=$('mora-list');
+  const morosos=socios.map(s=>({s, deuda:getMesesDeuda(s)})).filter(x=>x.deuda.length>0)
+    .sort((a,b)=>b.deuda.length-a.deuda.length);
+  if(!morosos.length){el.innerHTML='<div class="empty">✓ Todos los socios están al día</div>';return;}
+  const totalGral = morosos.reduce((a,{s,deuda})=>a+deuda.length*cuota(nMasc(s)),0);
+  el.innerHTML=`<div class="mora-total">${morosos.length} socio${morosos.length>1?'s':''} con deuda · Total adeudado: <strong>$${totalGral.toLocaleString()}</strong></div>` +
+  morosos.map(({s,deuda})=>{
+    const nm=nMasc(s);
+    const total=deuda.length*cuota(nm);
+    return `<div class="mora-item">
+      <div>
+        <div style="font-size:14px;font-weight:bold">${nroFmt(s.nroSocio)} — ${esc(s.nombre)}${s.baja?' <span class="badge baja">Baja</span>':''}</div>
+        <div style="font-size:13px;color:#666">CI: ${esc(s.ci)} · ${nm} mascota${nm>1?'s':''} · ${deuda.length} mes${deuda.length>1?'es':''} adeudado${deuda.length>1?'s':''}</div>
+        <div style="font-size:12px;color:#999">${deuda.map(d=>`${MESES[d.mes-1]} ${d.anio}`).join(', ')}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+        <div style="font-size:14px;font-weight:bold;color:#dc3545">$${total.toLocaleString()}</div>
+        <button class="btn btn-warning" style="padding:5px 10px;font-size:13px" onclick="abrirAtrasados('${s.id}')">💳 Cobrar</button>
+        ${waNumero(s.tel)?`<button class="btn btn-wa" style="padding:5px 10px;font-size:13px" title="Enviar recordatorio" onclick="recordatorioWA('${s.id}')">📱</button>`:''}
+        <button class="action-btn" onclick="verPerfil('${s.id}')">👁</button>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+window.recordatorioWA=function(id){
+  const s = socios.find(x=>x.id===id);
+  const num = waNumero(s?.tel);
+  if (!num) return;
+  const deuda = getMesesDeuda(s);
+  const cuotaMes = cuota(nMasc(s));
+  const meses = deuda.length;
+  const detalle = deuda.map(d=>`${MESES[d.mes-1]} ${d.anio}`).join(', ');
+  const msg=encodeURIComponent(`Hola ${s.nombre}, le recordamos que tiene *${meses} mes${meses>1?'es':''} pendiente${meses>1?'s':''}* en el mutualismo de *${CLINICA}* (${detalle}) por un total de *$${(meses*cuotaMes).toLocaleString()}*.\n\nPuede ponerse al día cuando lo desee. Cualquier consulta estamos a las órdenes.`);
+  window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+};
+
+function renderResumen(){
+  const now=new Date(),mes=now.getMonth()+1,anio=now.getFullYear();
+  const activos = socios.filter(activo);
+  const esperado=activos.reduce((a,s)=>a+cuota(nMasc(s)),0);
+  const cobradoMes=cobros.filter(c=>Number(c.mes)===mes&&Number(c.anio)===anio).reduce((a,c)=>a+Number(c.monto||0),0);
+  const ingresosMes=cobros.filter(c=>{ const d=new Date(c.ts); return d.getMonth()+1===mes && d.getFullYear()===anio; }).reduce((a,c)=>a+Number(c.monto||0),0);
+  const historico=cobros.reduce((a,c)=>a+Number(c.monto||0),0);
+  const morosos=socios.filter(s=>getMesesDeuda(s).length>0);
+  $('m-socios').textContent=activos.length;
+  $('m-mascotas').textContent=activos.reduce((a,s)=>a+mascotasActivas(s).length,0);
+  $('m-esperado').textContent='$'+esperado.toLocaleString();
+  $('m-cobrado').textContent='$'+cobradoMes.toLocaleString();
+  $('m-pendiente').textContent='$'+Math.max(0,esperado-cobradoMes).toLocaleString();
+  $('m-mora').textContent=morosos.length;
+  $('m-historico').textContent='$'+historico.toLocaleString();
+  const ing=$('m-ingresos'); if (ing) ing.textContent='$'+ingresosMes.toLocaleString();
+  avisoRespaldo();
+  const act=$('actividad-list');
+  if(!cobros.length){act.innerHTML='<div class="empty">Sin movimientos registrados</div>';return;}
+  act.innerHTML=cobros.slice(0,6).map(c=>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0">
+      <div><div style="font-size:14px;font-weight:bold">${esc(c.nombre)}</div>
+      <div style="font-size:12px;color:#888">${MESES[c.mes-1]} ${c.anio} · ${esc(c.forma)} · ${esc(c.nRecibo)}</div></div>
+      <div style="font-size:15px;font-weight:bold;color:#28a745">+$${Number(c.monto).toLocaleString()}</div>
+    </div>`
+  ).join('');
+}
+
+// ── EXPORTAR EXCEL ───────────────────────────────────────
+window.exportarExcel = function() {
+  if (!listo()) { alert('Esperá a que terminen de cargar los datos.'); return; }
+  const wb = XLSX.utils.book_new();
+  const sociosData = [['Tipo','N° Socio','Nombre','Cédula','Teléfono','Email','Dirección','Mascotas','Cuota','Alta','Baja (último mes)','Meses adeudados','Deuda','Notas']];
+  [...socios].sort((a,b)=>(a.nroSocio||0)-(b.nroSocio||0)).forEach(s => {
+    const nm = nMasc(s);
+    const pets = (s.mascotas||[]).map(m=>`${m.nombre||'?'} (${m.especie})`).join(', ');
+    const deuda = getMesesDeuda(s);
+    sociosData.push([esCliente(s)?'Cliente':'Socio', esCliente(s)?'':nroFmt(s.nroSocio),s.nombre,s.ci,s.tel||'',s.email||'',s.dir||'',pets,cuota(nm),s.alta||'',s.baja||'',deuda.length,deuda.length*cuota(nm),s.notas||'']);
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sociosData), 'Socios');
+
+  const cobrosData = [['N° Recibo','N° Socio','Socio','Mes','Año','Monto','Forma de pago','Fecha','Registrado por','Observación']];
+  cobros.forEach(c => {
+    const s = socios.find(x=>x.id===c.socioId);
+    cobrosData.push([c.nRecibo,nroFmt(s?.nroSocio ?? c.nroSocio),c.nombre,MESES[c.mes-1],c.anio,Number(c.monto),c.forma,c.fecha,c.por||'',c.obs||'']);
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cobrosData), 'Cobros');
+
+  const moraData = [['N° Socio','Socio','Cédula','Teléfono','Cuota','Cant. meses','Deuda total','Meses adeudados']];
+  socios.forEach(s => {
+    const deuda = getMesesDeuda(s);
+    if (deuda.length) {
+      const q = cuota(nMasc(s));
+      moraData.push([nroFmt(s.nroSocio),s.nombre,s.ci,s.tel||'',q,deuda.length,deuda.length*q,deuda.map(d=>`${MESES[d.mes-1]} ${d.anio}`).join(', ')]);
+    }
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(moraData), 'Morosos');
+
+  const fecha = new Date().toLocaleDateString('es-UY').replace(/\//g,'-');
+  XLSX.writeFile(wb, `VetGestion_${fecha}.xlsx`);
+};
+
+// ── HISTORIA CLÍNICA ─────────────────────────────────────
+let VETS = [];
+let fichaActual = null;          // { socioId, mascotaId }
+let fichaRegs = [];
+let fichaUnsub = null;
+let regEditando = null;          // { tipo, id|null }
+
+const TIPOS_REG = {
+  consulta:        { ico:'🩺', lbl:'Consulta' },
+  vacuna:          { ico:'💉', lbl:'Vacuna' },
+  desparasitacion: { ico:'🪱', lbl:'Desparasitación' },
+  cirugia:         { ico:'🏥', lbl:'Cirugía / procedimiento' },
+  estudio:         { ico:'🔬', lbl:'Estudio / análisis' },
+  nota:            { ico:'📝', lbl:'Nota' },
+};
+
+// Campos de cada tipo de registro: [clave, etiqueta, tipo de campo, opciones]
+const CAMPOS_REG = {
+  consulta: [
+    ['motivo','Motivo de consulta','text'],
+    ['anamnesis','Anamnesis (lo que cuenta el tutor)','area'],
+    ['peso','Peso (kg)','num'], ['temp','Temperatura (°C)','num'],
+    ['fc','Frecuencia cardíaca (lpm)','num'], ['fr','Frecuencia respiratoria (rpm)','num'],
+    ['mucosas','Mucosas','sel',['','Rosadas','Pálidas','Congestivas','Ictéricas','Cianóticas']],
+    ['hidratacion','Hidratación','sel',['','Normal','Deshidratación leve','Deshidratación moderada','Deshidratación severa']],
+    ['examen','Examen físico / hallazgos','area'],
+    ['diagPres','Diagnóstico presuntivo','text'], ['diagDef','Diagnóstico definitivo','text'],
+    ['tratamiento','Tratamiento realizado en la clínica','area'],
+    ['receta','Receta / indicaciones para el tutor','area'],
+    ['proxima','Próximo control','date'],
+  ],
+  vacuna: [
+    ['vacuna','Vacuna','list',['Antirrábica','Séxtuple (polivalente canina)','Óctuple (polivalente canina)','Tos de las perreras','Triple felina','Leucemia felina']],
+    ['producto','Marca / laboratorio','text'], ['lote','Lote','text'],
+    ['peso','Peso (kg)','num'],
+    ['obs','Observaciones','area'],
+    ['proxima','Próxima dosis','date'],
+  ],
+  desparasitacion: [
+    ['tipoDesp','Tipo','sel',['Interna','Externa','Interna y externa']],
+    ['producto','Producto','text'], ['dosis','Dosis','text'],
+    ['peso','Peso (kg)','num'],
+    ['obs','Observaciones','area'],
+    ['proxima','Próxima desparasitación','date'],
+  ],
+  cirugia: [
+    ['procedimiento','Procedimiento','text'],
+    ['anestesia','Anestesia / sedación','text'],
+    ['peso','Peso (kg)','num'],
+    ['descripcion','Descripción / hallazgos','area'],
+    ['receta','Indicaciones posoperatorias / receta','area'],
+    ['proxima','Próximo control','date'],
+  ],
+  estudio: [
+    ['tipoEstudio','Tipo de estudio','list',['Ecografía','Radiografía','Análisis de sangre','Análisis de orina','Coproparasitario','Citología','Electrocardiograma','Otro']],
+    ['laboratorio','Laboratorio / lugar','text'],
+    ['resultado','Resultado / informe','area'],
+    ['proxima','Repetir el','date'],
+  ],
+  nota: [
+    ['titulo','Título (ej.: Llamada, Observación)','text'],
+    ['detalle','Detalle / resultado','area'],
+    ['proxima','Recordar el','date'],
+  ],
+};
+const ETIQUETA_CAMPO = {};
+const CAMPOS_REG_ORDEN = [];
+Object.values(CAMPOS_REG).forEach(l => l.forEach(([k,lbl]) => {
+  if (k === 'proxima') return;
+  if (!ETIQUETA_CAMPO[k]) { ETIQUETA_CAMPO[k] = lbl; CAMPOS_REG_ORDEN.push(k); }
+}));
+
+function fmtFecha(iso) {
+  if (!iso) return '';
+  const [y,m,d] = String(iso).split('-');
+  return d && m && y ? `${d}/${m}/${y}` : iso;
+}
+function sumarDias(iso, dias) {
+  const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + dias);
+  return d.toISOString().slice(0,10);
+}
+function sumarMeses(iso, meses) {
+  const d = new Date(iso + 'T12:00:00'); d.setMonth(d.getMonth() + meses);
+  return d.toISOString().slice(0,10);
+}
+function edadTxt(fnac) {
+  if (!fnac) return '';
+  const n = new Date(fnac + 'T12:00:00'), h = new Date();
+  let meses = (h.getFullYear()-n.getFullYear())*12 + (h.getMonth()-n.getMonth());
+  if (h.getDate() < n.getDate()) meses--;
+  if (meses < 0) return '';
+  if (meses < 12) return `${meses} mes${meses===1?'':'es'}`;
+  const a = Math.floor(meses/12), r = meses%12;
+  return `${a} año${a===1?'':'s'}${r?` y ${r} mes${r===1?'':'es'}`:''}`;
+}
+function iconoEspecie(e) { return e === 'Gato' ? '🐱' : e === 'Perro' ? '🐶' : '🐾'; }
+function grupoReg(tipo, datos) {
+  if (tipo === 'vacuna') return 'vacuna:' + sinTildes(datos.vacuna||'');
+  if (tipo === 'desparasitacion') return 'desp:' + sinTildes(datos.tipoDesp||'');
+  return tipo;
+}
+function buscarMascota(socioId, mascotaId) {
+  const s = socios.find(x => x.id === socioId);
+  const m = (s?.mascotas||[]).find(x => x.id === mascotaId);
+  return { s, m };
+}
+function estadoTutorHtml(s) {
+  if (!s) return '';
+  if (esCliente(s)) return '<span class="badge cliente">Cliente (no socio)</span>';
+  const d = getMesesDeuda(s);
+  if (s.baja) return `<span class="badge baja">Socio N° ${nroFmt(s.nroSocio)} — baja ${esc(s.baja)}</span>`;
+  return d.length ? `<span class="badge ${d.length===1?'mora':'atrasado'}">Socio N° ${nroFmt(s.nroSocio)} — debe ${d.length} mes${d.length>1?'es':''}</span>`
+                  : `<span class="badge ok">Socio N° ${nroFmt(s.nroSocio)} — al día</span>`;
+}
+
+// ── BÚSQUEDA DE PACIENTES ────────────────────────────────
+window.renderClinica = function() {
+  const cont = $('cl-resultados');
+  if (!cont) return;
+  const q = sinTildes(($('cl-search')?.value || '').trim());
+  if (!q) { cont.innerHTML = '<div class="empty">Escribí el nombre de la mascota, del tutor, la cédula, el teléfono o el chip.</div>'; return; }
+  const qd = soloDigitos(q);
+  const res = [];
+  socios.forEach(s => (s.mascotas||[]).forEach(m => {
+    const ok = sinTildes(m.nombre).includes(q) || sinTildes(s.nombre).includes(q) ||
+      (qd.length >= 4 && (soloDigitos(s.ci).includes(qd) || soloDigitos(s.tel).includes(qd) || soloDigitos(m.chip).includes(qd)));
+    if (ok && m.id) res.push({ s, m });
+  }));
+  if (!res.length) { cont.innerHTML = '<div class="empty">No se encontraron pacientes. Si es nuevo, registralo en <strong>+ Nuevo</strong> como socio o cliente.</div>'; return; }
+  cont.innerHTML = res.slice(0, 40).map(({s,m}) => `
+    <div class="paciente-row${m.fallecida?' fila-baja':''}" onclick="abrirFicha('${s.id}','${m.id}')">
+      <div>
+        <div style="font-weight:bold">${iconoEspecie(m.especie)} ${esc(m.nombre||'Sin nombre')}
+          <span style="font-weight:normal;color:#777;font-size:13px">${esc([m.especie, m.raza, edadTxt(m.fnac)].filter(Boolean).join(' · '))}</span>
+          ${m.fallecida?'<span class="badge baja">Ya no está</span>':''}</div>
+        <div style="font-size:13px;color:#666">Tutor: ${esc(s.nombre)} · CI ${esc(s.ci||'—')} · ${esc(s.tel||'sin teléfono')}</div>
+        ${m.alertas?`<div class="alerta-mini">⚠️ ${esc(m.alertas)}</div>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">${estadoTutorHtml(s)}<span style="font-size:20px;color:#1B3A6B">›</span></div>
+    </div>`).join('') + (res.length > 40 ? `<div class="empty">Mostrando 40 de ${res.length}. Escribí más para afinar.</div>` : '');
+};
+
+window.abrirClinicaTutor = function(socioId) {
+  const s = socios.find(x => x.id === socioId);
+  if (!s) return;
+  const ms = (s.mascotas||[]).filter(m => m.id);
+  const vivas = ms.filter(m => !m.fallecida);
+  if (vivas.length === 1 || ms.length === 1) { abrirFicha(s.id, (vivas[0]||ms[0]).id); return; }
+  $('cl-search').value = s.nombre;
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.tab === 'clinica') b.click(); });
+  renderClinica();
+};
+
+// ── FICHA ────────────────────────────────────────────────
+window.abrirFicha = function(socioId, mascotaId) {
+  cerrarFicha();
+  fichaActual = { socioId, mascotaId };
+  fichaRegs = [];
+  renderFicha();
+  $('ficha-overlay').classList.add('visible');
+  fichaUnsub = onSnapshot(query(collection(db,'historia'), where('mascotaId','==', mascotaId)), snap => {
+    fichaRegs = snap.docs.map(d => ({ id:d.id, ...d.data() }))
+      .sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)) || (b.ts||0)-(a.ts||0));
+    renderFicha();
+  }, err => { $('f-historia').innerHTML = `<div class="empty">No se pudo cargar la historia: ${esc(err.message)}</div>`; });
+};
+
+window.cerrarFicha = function() {
+  if (fichaUnsub) { fichaUnsub(); fichaUnsub = null; }
+  fichaActual = null;
+  $('ficha-overlay')?.classList.remove('visible');
+};
+
+function ultimoPeso() {
+  const r = fichaRegs.find(x => x.peso);
+  return r ? `${r.peso} kg (${fmtFecha(r.fecha)})` : '';
+}
+
+function renderFicha() {
+  if (!fichaActual) return;
+  const { s, m } = buscarMascota(fichaActual.socioId, fichaActual.mascotaId);
+  if (!s || !m) { $('f-titulo').textContent = 'Paciente no encontrado'; return; }
+  $('f-titulo').textContent = `${iconoEspecie(m.especie)} ${m.nombre || 'Sin nombre'}`;
+  $('f-sub').innerHTML = estadoTutorHtml(s);
+  $('f-alertas').innerHTML =
+    (m.fallecida ? '<div class="alerta-box gris">Esta mascota figura como que ya no está. Su historia se conserva.</div>' : '') +
+    (m.alertas ? `<div class="alerta-box">⚠️ ${esc(m.alertas)}</div>` : '');
+  const datos = [
+    ['Especie', m.especie], ['Raza', m.raza], ['Sexo', m.sexo], ['Castrado/a', m.castrado],
+    ['Edad', m.fnac ? `${edadTxt(m.fnac)} (nac. ${fmtFecha(m.fnac)})` : ''], ['Color', m.color],
+    ['Chip', m.chip], ['Último peso', ultimoPeso()],
+    ['Tutor', s.nombre], ['Cédula', s.ci], ['Teléfono', s.tel], ['Dirección', s.dir],
+  ].filter(([,v]) => v);
+  $('f-datos').innerHTML = datos.map(([l,v]) => `<div><span class="fl">${esc(l)}</span><span class="fv">${esc(v)}</span></div>`).join('');
+  $('f-btn-wa').style.display = waNumero(s.tel) ? '' : 'none';
+
+  const h = $('f-historia');
+  if (!fichaRegs.length) { h.innerHTML = '<div class="empty">Sin registros todavía. Usá los botones de arriba para cargar el primero.</div>'; return; }
+  const hoy = hoyISO();
+  h.innerHTML = fichaRegs.map(r => {
+    const t = TIPOS_REG[r.tipo] || { ico:'•', lbl:r.tipo };
+    const titulo = r.tipo === 'vacuna' ? r.vacuna : r.tipo === 'desparasitacion' ? r.tipoDesp
+      : r.tipo === 'consulta' ? r.motivo : r.tipo === 'cirugia' ? r.procedimiento : r.tipo === 'estudio' ? r.tipoEstudio : r.titulo;
+    const lineas = (CAMPOS_REG[r.tipo]||[]).filter(([k]) => k !== 'proxima' && r[k] !== undefined && r[k] !== '' && r[k] !== null)
+      .filter(([k]) => !(r.tipo==='vacuna' && k==='vacuna') && !(r.tipo==='desparasitacion' && k==='tipoDesp') && !(r.tipo==='consulta' && k==='motivo') && !(r.tipo==='cirugia' && k==='procedimiento') && !(r.tipo==='nota' && k==='titulo') && !(r.tipo==='estudio' && k==='tipoEstudio'))
+      .map(([k,lbl]) => `<div class="reg-linea"><span class="fl">${esc(lbl)}:</span> ${esc(r[k]).replace(/\n/g,'<br>')}</div>`).join('');
+    let prox = '';
+    if (r.proxima) {
+      const venc = r.proxima < hoy && !r.reemplazada;
+      prox = `<span class="badge ${r.reemplazada?'baja':venc?'mora':'ok'}">${r.tipo==='vacuna'?'Próxima dosis':r.tipo==='desparasitacion'?'Próxima':'Control'}: ${fmtFecha(r.proxima)}${r.reemplazada?' ✓':venc?' (vencida)':''}</span>`;
+    }
+    const conReceta = r.receta ? `<button class="action-btn" title="Imprimir receta" onclick="imprimirReceta('${r.id}')">📄</button><button class="action-btn" title="Enviar indicaciones por WhatsApp" onclick="enviarRecetaWA('${r.id}')">📱</button>` : '';
+    return `<div class="reg-item reg-${esc(r.tipo)}">
+      <div class="reg-head">
+        <div><strong>${t.ico} ${esc(t.lbl)}${titulo?` — ${esc(titulo)}`:''}</strong>
+          <div style="font-size:12px;color:#777">${fmtFecha(r.fecha)}${r.veterinario?` · ${esc(r.veterinario)}`:''}${r.editado?' · editado':''}</div></div>
+        <div style="white-space:nowrap">${conReceta}
+          <button class="action-btn" title="Editar" onclick="editarRegistro('${r.id}')">✏️</button>
+          <button class="action-btn" title="Borrar" onclick="borrarRegistro('${r.id}')">🗑</button></div>
+      </div>
+      ${lineas}
+      ${(r.adjuntos||[]).length?`<div class="adj-chips">${r.adjuntos.map(a=>`<button class="adj-chip" onclick="verAdjunto('${a.id}')">${String(a.mime).startsWith('image')?'🖼️':'📄'} ${esc(a.nombre)}</button>`).join('')}</div>`:''}
+      ${prox?`<div style="margin-top:6px">${prox}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+window.editarDatosFicha = function() {
+  if (!fichaActual) return;
+  const id = fichaActual.socioId;
+  cerrarFicha();
+  abrirEditar(id);
+};
+window.waFicha = function() {
+  const { s } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  const n = waNumero(s?.tel); if (n) window.open('https://wa.me/'+n, '_blank');
+};
+
+// ── REGISTROS ────────────────────────────────────────────
+function campoHtml([k, lbl, tipo, opts], val) {
+  const v = val ?? '';
+  if (tipo === 'area') return `<div class="form-group full"><label>${esc(lbl)}</label><textarea id="rg-${k}" rows="3">${esc(v)}</textarea></div>`;
+  if (tipo === 'sel') return `<div class="form-group"><label>${esc(lbl)}</label><select id="rg-${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join('')}</select></div>`;
+  if (tipo === 'list') return `<div class="form-group"><label>${esc(lbl)}</label><input type="text" id="rg-${k}" list="dl-${k}" value="${esc(v)}" placeholder="Elegí o escribí"><datalist id="dl-${k}">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></div>`;
+  if (tipo === 'num') return `<div class="form-group"><label>${esc(lbl)}</label><input type="number" step="any" id="rg-${k}" value="${esc(v)}"></div>`;
+  if (tipo === 'date') return `<div class="form-group"><label>${esc(lbl)}</label><input type="date" id="rg-${k}" value="${esc(v)}"></div>`;
+  return `<div class="form-group"><label>${esc(lbl)}</label><input type="text" id="rg-${k}" value="${esc(v)}"></div>`;
+}
+
+function proximaSugerida(tipo, fecha) {
+  if (tipo === 'vacuna') return sumarMeses(fecha, 12);
+  if (tipo === 'desparasitacion') return sumarMeses(fecha, 3);
+  return '';
+}
+
+function abrirFormRegistro(tipo, r) {
+  const { m } = buscarMascota(fichaActual.socioId, fichaActual.mascotaId);
+  regEditando = { tipo, id: r?.id || null };
+  const fecha = r?.fecha || hoyISO();
+  const vetOpts = [...new Set(['', ...VETS, ...(r?.veterinario && !VETS.includes(r.veterinario) ? [r.veterinario] : [])])];
+  const vetHtml = VETS.length || r?.veterinario
+    ? `<div class="form-group"><label>Veterinario/a</label><select id="rg-veterinario">${vetOpts.map(v=>`<option value="${esc(v)}" ${v===(r?.veterinario||'')?'selected':''}>${esc(v||'—')}</option>`).join('')}</select></div>`
+    : `<div class="form-group"><label>Veterinario/a</label><input type="text" id="rg-veterinario" placeholder="Cargá la lista en ⚙️ Configuración"></div>`;
+  $('reg-titulo').textContent = `${TIPOS_REG[tipo].ico} ${r ? 'Editar' : 'Nueva'} ${TIPOS_REG[tipo].lbl.toLowerCase()} — ${m?.nombre||''}`;
+  $('reg-form').innerHTML = `<div class="form-row">
+      <div class="form-group"><label>Fecha</label><input type="date" id="rg-fecha" value="${esc(fecha)}" onchange="sugerirProxima()"></div>
+      ${vetHtml}
+    </div>
+    <div class="form-row">${CAMPOS_REG[tipo].map(c => campoHtml(c, r ? r[c[0]] : (c[0]==='proxima' ? proximaSugerida(tipo, fecha) : ''))).join('')}</div>
+    <div class="section-divider">📎 Archivos (fotos, PDF)</div>
+    <div id="rg-adj-exist" class="adj-chips"></div>
+    <input type="file" id="rg-files" multiple accept="image/*,application/pdf" onchange="listarArchivosNuevos()">
+    <div id="rg-adj-nuevos" style="font-size:13px;color:#555;margin-top:4px"></div>
+    <div style="font-size:12px;color:#888;margin-top:4px">En el celular podés sacar la foto en el momento. Las fotos se comprimen solas; los PDF pueden pesar hasta 700 KB.</div>`;
+  regEditando.adjuntos = [...(r?.adjuntos || [])];
+  regEditando.borrar = [];
+  renderAdjExistentes();
+  $('reg-overlay').classList.add('visible');
+  setTimeout(() => $('reg-form').querySelector('input:not([type=date]),textarea,select')?.focus(), 50);
+}
+
+function renderAdjExistentes() {
+  const el = $('rg-adj-exist'); if (!el || !regEditando) return;
+  el.innerHTML = regEditando.adjuntos.map(a => `<span class="adj-chip">${String(a.mime).startsWith('image')?'🖼️':'📄'} ${esc(a.nombre)}
+    <button class="adj-x" title="Quitar" onclick="quitarAdjunto('${a.id}')">✕</button></span>`).join('');
+}
+window.quitarAdjunto = function(id) {
+  if (!regEditando) return;
+  regEditando.adjuntos = regEditando.adjuntos.filter(a => a.id !== id);
+  regEditando.borrar.push(id);
+  renderAdjExistentes();
+};
+window.listarArchivosNuevos = function() {
+  const fs = Array.from($('rg-files').files || []);
+  $('rg-adj-nuevos').textContent = fs.length ? 'Se van a subir: ' + fs.map(f => f.name).join(', ') : '';
+};
+
+const MAX_DATA = 950000;  // caracteres en base64 (~700 KB), por debajo del límite de 1 MB por documento
+function leerComoDataURL(file) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(file); });
+}
+async function comprimirImagen(file) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen')); i.src = url; });
+  URL.revokeObjectURL(url);
+  let max = 1800, q = 0.78, data = '';
+  for (let k = 0; k < 7; k++) {
+    const f = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * f)); c.height = Math.max(1, Math.round(img.height * f));
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+    data = c.toDataURL('image/jpeg', q);
+    if (data.length < MAX_DATA) return data;
+    max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.06);
+  }
+  return null;
+}
+async function prepararArchivos(files) {
+  const listos = [], errores = [];
+  for (const f of files) {
+    try {
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+        const data = await leerComoDataURL(f);
+        if (data.length > MAX_DATA) { errores.push(`"${f.name}" pesa ${Math.round(f.size/1024)} KB (máximo 700 KB). Sacale una foto o comprimilo.`); continue; }
+        listos.push({ nombre: f.name, mime: 'application/pdf', data });
+      } else if (String(f.type).startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(f.name)) {
+        const data = await comprimirImagen(f);
+        if (!data) { errores.push(`"${f.name}" no se pudo achicar lo suficiente.`); continue; }
+        listos.push({ nombre: f.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data });
+      } else {
+        errores.push(`"${f.name}": solo se aceptan fotos o PDF.`);
+      }
+    } catch (e) { errores.push(`"${f.name}": ${e.message}`); }
+  }
+  return { listos, errores };
+}
+
+window.sugerirProxima = function() {
+  if (!regEditando || regEditando.id) return;
+  const p = proximaSugerida(regEditando.tipo, $('rg-fecha').value);
+  if (p && $('rg-proxima')) $('rg-proxima').value = p;
+};
+window.nuevoRegistro = function(tipo) { if (fichaActual) abrirFormRegistro(tipo, null); };
+window.editarRegistro = function(id) {
+  const r = fichaRegs.find(x => x.id === id);
+  if (r) abrirFormRegistro(r.tipo, r);
+};
+window.cerrarRegistro = function() { $('reg-overlay').classList.remove('visible'); regEditando = null; };
+
+window.guardarRegistro = async function() {
+  if (guardando || !regEditando || !fichaActual) return;
+  const { tipo, id } = regEditando;
+  const { s, m } = buscarMascota(fichaActual.socioId, fichaActual.mascotaId);
+  const fecha = $('rg-fecha').value;
+  if (!fecha) { alert('La fecha es obligatoria.'); return; }
+  const datos = { veterinario: $('rg-veterinario').value.trim() };
+  CAMPOS_REG[tipo].forEach(([k,,t]) => {
+    const v = $('rg-'+k).value;
+    datos[k] = t === 'num' ? (v === '' ? '' : Number(v)) : v.trim();
+  });
+  if (tipo === 'vacuna' && !datos.vacuna) { alert('Indicá qué vacuna se aplicó.'); return; }
+  if (tipo === 'consulta' && !datos.motivo && !datos.diagPres && !datos.examen) { alert('Completá al menos el motivo, el examen o el diagnóstico.'); return; }
+  if (datos.proxima && datos.proxima < fecha) { alert('La próxima fecha no puede ser anterior a la fecha del registro.'); return; }
+  const grupo = grupoReg(tipo, datos);
+  const files = Array.from($('rg-files')?.files || []);
+  setGuardando(true);
+  const btn = $('reg-guardar'); const txtBtn = btn ? btn.textContent : '';
+  try {
+    let nuevos = [];
+    if (files.length) {
+      if (btn) btn.textContent = 'Procesando archivos…';
+      const { listos, errores } = await prepararArchivos(files);
+      if (errores.length && !confirm('Algunos archivos no se pueden subir:\n\n' + errores.join('\n') + (listos.length ? '\n\n¿Guardar igual con el resto?' : '\n\n¿Guardar el registro sin esos archivos?'))) return;
+      nuevos = listos;
+    }
+    const ref = id ? doc(db,'historia',id) : doc(collection(db,'historia'));
+    if (btn && nuevos.length) btn.textContent = 'Subiendo archivos…';
+    const meta = [];
+    for (const a of nuevos) {
+      const aRef = doc(collection(db,'adjuntos'));
+      await setDoc(aRef, { regId: ref.id, mascotaId: m.id, socioId: s.id, nombre: a.nombre, mime: a.mime, data: a.data, ts: Date.now() });
+      meta.push({ id: aRef.id, nombre: a.nombre, mime: a.mime, kb: Math.round(a.data.length * 0.75 / 1024) });
+    }
+    for (const bId of regEditando.borrar) { try { await deleteDoc(doc(db,'adjuntos',bId)); } catch(e) {} }
+    const adjuntos = [...regEditando.adjuntos, ...meta];
+    if (id) {
+      await updateDoc(ref, { ...datos, fecha, grupo, adjuntos, editado: Date.now() });
+    } else {
+      const batch = writeBatch(db);
+      batch.set(ref, { ...datos, tipo, fecha, grupo, adjuntos, socioId: s.id, mascotaId: m.id,
+        mascotaNombre: m.nombre||'', tutorNombre: s.nombre||'', ts: Date.now() });
+      // Un registro nuevo del mismo tipo reemplaza los recordatorios anteriores (ej.: la antirrábica de este año reemplaza la del año pasado)
+      fichaRegs.filter(x => x.grupo === grupo && x.proxima && !x.reemplazada && x.fecha <= fecha)
+        .forEach(x => batch.update(doc(db,'historia',x.id), { reemplazada: true }));
+      await batch.commit();
+    }
+    cerrarRegistro();
+  } catch(e) { alert('Error: ' + e.message); }
+  finally { setGuardando(false); if (btn) btn.textContent = txtBtn || '✓ Guardar'; }
+};
+
+window.borrarRegistro = async function(id) {
+  const r = fichaRegs.find(x => x.id === id);
+  if (!r || !confirm(`¿Borrar este registro (${TIPOS_REG[r.tipo]?.lbl} del ${fmtFecha(r.fecha)})${(r.adjuntos||[]).length?` y sus ${r.adjuntos.length} archivo(s)`:''}? No se puede deshacer.`)) return;
+  try {
+    for (const a of (r.adjuntos||[])) { try { await deleteDoc(doc(db,'adjuntos',a.id)); } catch(e) {} }
+    await deleteDoc(doc(db,'historia',id));
+  } catch(e) { alert('Error: ' + e.message); }
+};
+
+// ── RECETA E IMPRESIÓN ───────────────────────────────────
+function ventanaImpresion(titulo, cuerpo) {
+  const w = window.open('', '_blank');
+  if (!w) { alert('El navegador bloqueó la ventana. Permití las ventanas emergentes para este sitio.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><title>${esc(titulo)}</title><style>
+    body{font-family:Arial,sans-serif;max-width:720px;margin:30px auto;padding:0 24px;color:#222;font-size:14px}
+    .enc{display:flex;align-items:center;gap:14px;border-bottom:2px solid #1B3A6B;padding-bottom:10px;margin-bottom:16px}
+    .enc img{height:64px} .enc h1{margin:0;color:#1B3A6B;font-size:20px} .enc p{margin:2px 0 0;color:#666;font-size:13px}
+    .datos{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:14px;font-size:13px}
+    .reg{border-top:1px solid #ddd;padding:8px 0} .reg h3{margin:0 0 4px;font-size:14px;color:#1B3A6B}
+    .l{color:#666} .rp{font-size:28px;font-weight:bold;color:#1B3A6B;margin:10px 0 4px}
+    .texto{white-space:pre-wrap;font-size:15px;line-height:1.5;min-height:180px}
+    .firma{margin-top:60px;text-align:right} .firma div{display:inline-block;border-top:1px solid #333;padding-top:4px;min-width:220px;text-align:center}
+    @media print{body{margin:0}}
+  </style></head><body>
+    <div class="enc"><img src="${LOGO_URL}"><div><h1>${CLINICA}</h1><p>${esc(titulo)}</p></div></div>
+    ${cuerpo}
+    <script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function datosPacienteHtml(s, m, peso) {
+  const d = [['Paciente', m.nombre], ['Especie / raza', [m.especie, m.raza].filter(Boolean).join(' — ')],
+    ['Sexo', [m.sexo, m.castrado==='Sí'?'castrado/a':''].filter(Boolean).join(', ')], ['Edad', edadTxt(m.fnac)],
+    ['Peso', peso ? peso + ' kg' : ''], ['Chip', m.chip],
+    ['Tutor', s.nombre], ['Cédula', s.ci]].filter(([,v]) => v);
+  return `<div class="datos">${d.map(([l,v]) => `<div><span class="l">${esc(l)}:</span> ${esc(v)}</div>`).join('')}</div>`;
+}
+
+window.imprimirReceta = function(id) {
+  const r = fichaRegs.find(x => x.id === id);
+  const { s, m } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  if (!r || !s || !m) return;
+  ventanaImpresion(`Receta — ${fmtFecha(r.fecha)}`,
+    datosPacienteHtml(s, m, r.peso || '') +
+    (r.diagPres || r.diagDef ? `<div><span class="l">Diagnóstico:</span> ${esc(r.diagDef || r.diagPres)}</div>` : '') +
+    `<div class="rp">Rp/</div><div class="texto">${esc(r.receta)}</div>` +
+    (r.proxima ? `<div><strong>Próximo control:</strong> ${fmtFecha(r.proxima)}</div>` : '') +
+    `<div class="firma"><div>${esc(r.veterinario || 'Firma y sello del veterinario')}</div></div>`);
+};
+
+window.enviarRecetaWA = function(id) {
+  const r = fichaRegs.find(x => x.id === id);
+  const { s, m } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  const n = waNumero(s?.tel);
+  if (!r || !n) { alert('El tutor no tiene un teléfono válido.'); return; }
+  const msg = `*${CLINICA} — Indicaciones para ${m.nombre}*\n${fmtFecha(r.fecha)}${r.veterinario ? ' · ' + r.veterinario : ''}\n\n${r.receta}` +
+    (r.proxima ? `\n\n*Próximo control:* ${fmtFecha(r.proxima)}` : '') + `\n\nAnte cualquier duda, estamos a las órdenes.`;
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+};
+
+window.imprimirHistoria = function() {
+  const { s, m } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  if (!s || !m) return;
+  const regs = [...fichaRegs].reverse();
+  const cuerpo = datosPacienteHtml(s, m, fichaRegs.find(x => x.peso)?.peso || '') +
+    (m.alertas ? `<div style="color:#a12a2a;margin-bottom:10px"><strong>⚠️ Alertas:</strong> ${esc(m.alertas)}</div>` : '') +
+    (regs.length ? regs.map(r => `<div class="reg"><h3>${fmtFecha(r.fecha)} — ${esc(TIPOS_REG[r.tipo]?.lbl || r.tipo)}${r.veterinario ? ' · ' + esc(r.veterinario) : ''}</h3>` +
+      (CAMPOS_REG[r.tipo]||[]).filter(([k]) => r[k] !== undefined && r[k] !== '' && r[k] !== null)
+        .map(([k,lbl]) => `<div><span class="l">${esc(lbl)}:</span> ${k==='proxima' ? fmtFecha(r[k]) : esc(r[k]).replace(/\n/g,'<br>')}</div>`).join('') +
+      `</div>`).join('') : '<p>Sin registros.</p>');
+  ventanaImpresion(`Historia clínica — ${m.nombre}`, cuerpo);
+};
+
+// ── ARCHIVOS: VER Y COMPARTIR ────────────────────────────
+let visorActual = null;   // { nombre, mime, blob }
+function dataURLaBlob(dataUrl) {
+  const [cab, b64] = dataUrl.split(',');
+  const mime = (cab.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
+  const bin = atob(b64); const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+function telefonoFicha() { return buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId).s?.tel || ''; }
+
+async function compartirArchivo(blob, nombre, texto, tel) {
+  const file = new File([blob], nombre, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: nombre, text: texto }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  const n = waNumero(tel);
+  if (n) window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(texto), '_blank');
+  alert(`Se descargó "${nombre}".` + (n ? '\n\nEn el chat de WhatsApp que se abrió, tocá el clip 📎 → Documento y elegilo de la carpeta Descargas.' : '\n\nPodés adjuntarlo en WhatsApp desde la carpeta Descargas.'));
+}
+
+window.verAdjunto = async function(id) {
+  $('visor-titulo').textContent = 'Cargando…';
+  $('visor-cuerpo').innerHTML = '<div class="loading">Cargando archivo…</div>';
+  $('visor-overlay').classList.add('visible');
+  try {
+    const d = await getDoc(doc(db,'adjuntos',id));
+    if (!d.exists()) { $('visor-cuerpo').innerHTML = '<div class="empty">El archivo ya no existe.</div>'; return; }
+    const a = d.data();
+    const blob = dataURLaBlob(a.data);
+    if (visorActual?.url) URL.revokeObjectURL(visorActual.url);
+    const url = URL.createObjectURL(blob);
+    visorActual = { nombre: a.nombre, mime: a.mime, blob, url };
+    $('visor-titulo').textContent = a.nombre;
+    $('visor-descargar').href = url; $('visor-descargar').download = a.nombre;
+    $('visor-cuerpo').innerHTML = String(a.mime).startsWith('image')
+      ? `<img src="${url}" style="max-width:100%;max-height:70vh;border-radius:8px">`
+      : `<iframe src="${url}" style="width:100%;height:65vh;border:1px solid #ddd;border-radius:8px"></iframe>
+         <div style="margin-top:8px"><a href="${url}" target="_blank" rel="noopener" class="btn btn-outline">Abrir PDF en pantalla completa</a></div>`;
+  } catch(e) { $('visor-cuerpo').innerHTML = `<div class="empty">No se pudo abrir: ${esc(e.message)}</div>`; }
+};
+window.cerrarVisor = function() {
+  $('visor-overlay').classList.remove('visible');
+  $('visor-cuerpo').innerHTML = '';
+  const u = visorActual?.url;
+  if (u) setTimeout(() => URL.revokeObjectURL(u), 1000);
+  visorActual = null;
+};
+window.compartirAdjunto = function() {
+  if (!visorActual) return;
+  const { m } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  compartirArchivo(visorActual.blob, visorActual.nombre, `${CLINICA} — ${visorActual.nombre}${m ? ' (' + m.nombre + ')' : ''}`, telefonoFicha());
+};
+
+// ── HISTORIA EN PDF ──────────────────────────────────────
+function generarPdfHistoria(s, m, regs) {
+  if (!window.jspdf) throw new Error('No se pudo cargar el generador de PDF. Revisá la conexión a internet y recargá la app.');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+  const M = 15, ANCHO = 180, ALTO = 282;
+  let y = 15;
+  const salto = h => { if (y + h > ALTO) { pdf.addPage(); y = 15; } };
+  const txt = v => String(v ?? '').replace(/[^\x00-\xFF–—•€]/g, '').trim();
+  try { pdf.addImage(LOGO_URL, 'JPEG', M + 3, y, 21, 21); } catch (e) {}
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(17); pdf.setTextColor(27, 58, 107);
+  pdf.text(txt(CLINICA), M + 32, y + 8);
+  pdf.setFont('helvetica', 'normal'); pdf.setFontSize(11); pdf.setTextColor(90, 90, 90);
+  pdf.text(txt(`Historia clínica de ${m.nombre}`), M + 32, y + 15);
+  pdf.setFontSize(9); pdf.text(`Emitida el ${new Date().toLocaleDateString('es-UY')}`, M + 32, y + 20);
+  y += 26; pdf.setDrawColor(27, 58, 107); pdf.setLineWidth(0.6); pdf.line(M, y, M + ANCHO, y); y += 6;
+
+  const datos = [['Paciente', m.nombre], ['Especie / raza', [m.especie, m.raza].filter(Boolean).join(' — ')],
+    ['Sexo', [m.sexo, m.castrado === 'Sí' ? 'castrado/a' : m.castrado === 'No' ? 'entero/a' : ''].filter(Boolean).join(', ')],
+    ['Edad', m.fnac ? `${edadTxt(m.fnac)} (nac. ${fmtFecha(m.fnac)})` : ''], ['Color', m.color], ['Chip', m.chip],
+    ['Tutor', s.nombre], ['Cédula', s.ci], ['Teléfono', s.tel]].filter(([, v]) => v);
+  pdf.setFontSize(10);
+  datos.forEach(([l, v], i) => {
+    const x = i % 2 === 0 ? M : M + 92;
+    if (i % 2 === 0) salto(6);
+    pdf.setTextColor(110, 110, 110); pdf.setFont('helvetica', 'normal'); pdf.text(txt(l) + ':', x, y);
+    pdf.setTextColor(20, 20, 20); pdf.setFont('helvetica', 'bold');
+    pdf.text(pdf.splitTextToSize(txt(v), 62)[0], x + 26, y);
+    if (i % 2 === 1 || i === datos.length - 1) y += 6;
+  });
+  if (m.alertas) {
+    y += 2; const l = pdf.splitTextToSize(txt('ALERTAS: ' + m.alertas), ANCHO - 6); salto(l.length * 5 + 6);
+    pdf.setFillColor(253, 236, 234); pdf.rect(M, y - 4, ANCHO, l.length * 5 + 4, 'F');
+    pdf.setTextColor(161, 42, 42); pdf.setFont('helvetica', 'bold'); pdf.text(l, M + 3, y); y += l.length * 5 + 4;
+  }
+  y += 4;
+  const orden = [...regs].sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || (a.ts || 0) - (b.ts || 0));
+  if (!orden.length) { pdf.setTextColor(120); pdf.setFont('helvetica', 'normal'); pdf.text('Sin registros.', M, y); }
+  orden.forEach(r => {
+    const t = TIPOS_REG[r.tipo]?.lbl || r.tipo;
+    salto(16);
+    pdf.setFillColor(235, 243, 255); pdf.rect(M, y - 4.5, ANCHO, 7, 'F');
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10.5); pdf.setTextColor(27, 58, 107);
+    pdf.text(pdf.splitTextToSize(txt(`${fmtFecha(r.fecha)}  —  ${t}${r.veterinario ? '  ·  ' + r.veterinario : ''}`), ANCHO - 4)[0], M + 2, y);
+    y += 7; pdf.setFontSize(10);
+    (CAMPOS_REG[r.tipo] || []).filter(([k]) => r[k] !== undefined && r[k] !== '' && r[k] !== null).forEach(([k, lbl]) => {
+      const val = k === 'proxima' ? fmtFecha(r[k]) : r[k];
+      const lineas = pdf.splitTextToSize(txt(`${lbl}: ${val}`), ANCHO - 4);
+      salto(lineas.length * 4.8);
+      pdf.setFont('helvetica', 'normal'); pdf.setTextColor(30, 30, 30);
+      pdf.text(lineas, M + 2, y); y += lineas.length * 4.8;
+    });
+    if ((r.adjuntos || []).length) {
+      const l = pdf.splitTextToSize(txt('Archivos adjuntos: ' + r.adjuntos.map(a => a.nombre).join(', ')), ANCHO - 4);
+      salto(l.length * 4.8); pdf.setTextColor(110, 110, 110); pdf.text(l, M + 2, y); y += l.length * 4.8;
+    }
+    y += 4;
+  });
+  const n = pdf.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    pdf.setPage(i); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(150, 150, 150);
+    pdf.text(txt(`${CLINICA} — Historia clínica de ${m.nombre} — Página ${i} de ${n}`), 105, 292, { align: 'center' });
+  }
+  return pdf.output('blob');
+}
+
+window.enviarHistoriaPDF = function() {
+  const { s, m } = buscarMascota(fichaActual?.socioId, fichaActual?.mascotaId);
+  if (!s || !m) return;
+  try {
+    const blob = generarPdfHistoria(s, m, fichaRegs);
+    const nombre = `Historia_clinica_${String(m.nombre || 'mascota').replace(/[^\wÁÉÍÓÚÑáéíóúñ-]+/g, '_')}.pdf`;
+    compartirArchivo(blob, nombre, `${CLINICA} — Historia clínica de ${m.nombre}`, s.tel);
+  } catch (e) { alert(e.message); }
+};
+
+// ── VENCIMIENTOS ─────────────────────────────────────────
+window.cargarVencimientos = async function() {
+  const el = $('venc-list');
+  if (!el || !listo()) return;
+  const rango = $('venc-rango').value;
+  const hoy = hoyISO();
+  const desde = sumarDias(hoy, -90);
+  const hasta = rango === 'vencidos' ? sumarDias(hoy, -1) : sumarDias(hoy, Number(rango));
+  el.innerHTML = '<div class="loading">Cargando…</div>';
+  try {
+    const snap = await getDocs(query(collection(db,'historia'), where('proxima','>=',desde), where('proxima','<=',hasta)));
+    const items = snap.docs.map(d => ({ id:d.id, ...d.data() }))
+      .filter(r => !r.reemplazada)
+      .map(r => ({ r, ...buscarMascota(r.socioId, r.mascotaId) }))
+      .filter(x => x.s && x.m && !x.m.fallecida)
+      .sort((a,b) => a.r.proxima.localeCompare(b.r.proxima));
+    if (!items.length) { el.innerHTML = '<div class="empty">✓ No hay vencimientos en este período.</div>'; return; }
+    el.innerHTML = items.map(({ r, s, m }) => {
+      const venc = r.proxima < hoy;
+      const que = r.tipo === 'vacuna' ? `Vacuna ${r.vacuna||''}` : r.tipo === 'desparasitacion' ? `Desparasitación ${String(r.tipoDesp||'').toLowerCase()}` : 'Control';
+      return `<div class="mora-item">
+        <div>
+          <div style="font-size:14px;font-weight:bold">${iconoEspecie(m.especie)} ${esc(m.nombre)} — ${esc(que)}</div>
+          <div style="font-size:13px;color:${venc?'#dc3545':'#666'}">${venc?'Venció':'Vence'} el ${fmtFecha(r.proxima)} · Tutor: ${esc(s.nombre)}${esCliente(s)?' (cliente)':''}</div>
+          ${r.avisado?`<div style="font-size:12px;color:#28a745">✓ Avisado el ${new Date(r.avisado).toLocaleDateString('es-UY')}</div>`:''}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          ${waNumero(s.tel)?`<button class="btn btn-wa" style="padding:5px 10px;font-size:13px" onclick="avisarVencimiento('${r.id}')">📱 Avisar</button>`:''}
+          <button class="action-btn" title="Abrir ficha" onclick="abrirFicha('${s.id}','${m.id}')">🩺</button>
+        </div>
+      </div>`;
+    }).join('');
+    window._vencItems = items;
+  } catch(e) { el.innerHTML = `<div class="empty">No se pudieron cargar: ${esc(e.message)}</div>`; }
+};
+
+window.avisarVencimiento = async function(id) {
+  const it = (window._vencItems||[]).find(x => x.r.id === id);
+  if (!it) return;
+  const { r, s, m } = it;
+  const n = waNumero(s.tel); if (!n) return;
+  const venc = r.proxima < hoyISO();
+  const que = r.tipo === 'vacuna' ? `la vacuna ${r.vacuna||''}`.trim() : r.tipo === 'desparasitacion' ? `la desparasitación ${String(r.tipoDesp||'').toLowerCase()}` : 'su control';
+  const msg = `Hola ${s.nombre}, le recordamos desde *${CLINICA}* que a *${m.nombre}* le ${venc?'correspondía':'corresponde'} ${que} ${venc?'el':'el próximo'} ${fmtFecha(r.proxima)}.\n\nPuede pasar por la clínica o escribirnos para coordinar. ¡Lo esperamos!`;
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+  try { await updateDoc(doc(db,'historia',id), { avisado: Date.now() }); cargarVencimientos(); } catch(e) {}
+};
+
+
+// ── INICIO ───────────────────────────────────────────────
+const now=new Date();
+$('mes-actual').textContent=MESES[now.getMonth()]+' '+now.getFullYear();
+$('n-fecha').value=hoyISO();
+window.ingresar = async function() {
+  $('login-error').textContent = '';
+  $('login-btn').disabled = true;
+  try { await signInWithEmailAndPassword(auth, CUENTA, 'demo'); }
+  catch (e) {
+    const c = e.code || '';
+    $('login-error').textContent =
+      (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) ? 'Contraseña incorrecta.' :
+      c.includes('too-many-requests') ? 'Demasiados intentos. Esperá unos minutos.' :
+      c.includes('network') ? 'Sin conexión a internet.' : 'No se pudo ingresar: ' + e.message;
+  } finally { $('login-btn').disabled = false; }
+};
+window.salir = async function() {
+  if (!confirm('¿Salir del demo? Tus cambios quedan guardados en este navegador.')) return;
+  desbloqueado = false;
+  await signOut(auth);
+};
+onAuthStateChanged(auth, user => {
+  detenerDatos();
+  if (user) {
+    $('login-screen').style.display = 'none';
+    $('app-main').style.display = 'block';
+    initData();
+  } else {
+    $('app-main').style.display = 'none';
+    $('login-screen').style.display = 'flex';
+  }
+});
+
+
+
+</script>
+</body>
+</html>
