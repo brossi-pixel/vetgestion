@@ -11,6 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VetGestión">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: Arial, sans-serif; background: #F7F8FA; color: #1a1a1a; font-size: 15px; }
@@ -162,6 +164,62 @@ tr.fila-baja td { color:#999; }
 .mora-total { background:#fdecea; color:#a12a2a; border-radius:8px; padding:10px 14px; font-size:14px; margin-bottom:10px; }
 .ver-bajas { display:flex; align-items:center; gap:6px; font-size:13px; color:#666; margin-top:8px; }
 body.guardando .btn, body.guardando button { pointer-events:none; opacity:.6; }
+
+/* ── v3 rediseño: más grande, más simple ── */
+body { font-family:'Nunito Sans', Arial, sans-serif; background:#F3F5F9; color:#1A2233; font-size:16px; }
+.app { max-width:1180px; padding:1.25rem; }
+.header { border-radius:18px; padding:14px 24px; }
+.header h1 { font-size:22px; font-weight:800; }
+.header p { font-size:14px; }
+.user-box button { min-height:40px; padding:0 16px; border-radius:10px; font:700 14px 'Nunito Sans',sans-serif; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; }
+.tabs { gap:10px; margin-bottom:1.25rem; }
+.tab { min-height:48px; padding:0 20px; border:2px solid #D5DCE8; border-radius:14px; font:700 16px 'Nunito Sans',sans-serif; color:#1A2233; }
+.tab.active { background:#1B3A6B; border-color:#1B3A6B; color:#fff; }
+.btn { min-height:46px; padding:0 20px; border-radius:12px; font:700 15px 'Nunito Sans',sans-serif; }
+.btn-outline { border:2px solid #D5DCE8; color:#1A2233; }
+.btn-success { background:#1E8E5A; }
+.card { border-radius:18px; border-color:#E1E6EF; padding:1.25rem 1.5rem; }
+.card h2 { font-size:18px; font-weight:800; }
+.metric { border-radius:16px; border-color:#E1E6EF; }
+.metric .value { font-size:30px; font-weight:800; }
+.form-group label { font-size:14px; font-weight:700; color:#3A4458; }
+.form-group input, .form-group select, .form-group textarea { min-height:46px; padding:10px 12px; border:2px solid #D5DCE8; border-radius:12px; font:600 16px 'Nunito Sans',sans-serif; }
+.search-bar input { min-height:56px; padding:0 18px; border:2px solid #D5DCE8; border-radius:14px; font:600 17px 'Nunito Sans',sans-serif; }
+.modal { border-radius:18px; }
+.modal-header h2 { font-weight:800; }
+table { font-size:15px; }
+.ficha-botones .btn { min-height:44px; padding:0 14px; font-size:14px; }
+.home-busca { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid #D5DCE8; border-radius:16px; padding:0 20px; height:64px; margin-bottom:18px; }
+.home-busca:focus-within { border-color:#1B3A6B; }
+.home-busca input { flex:1; min-width:0; border:0; outline:0; font:600 19px 'Nunito Sans',sans-serif; color:#1A2233; background:transparent; }
+.tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:18px; }
+.tile { all:unset; box-sizing:border-box; cursor:pointer; border-radius:18px; padding:20px; min-height:146px; display:flex; flex-direction:column; justify-content:space-between; background:#fff; color:#1A2233; border:2px solid #D5DCE8; transition:transform .12s; }
+.tile:hover { transform:translateY(-2px); }
+.tile:focus-visible { outline:3px solid #1B3A6B; outline-offset:3px; }
+.tile .tt { font-size:24px; font-weight:800; line-height:1.1; }
+.tile .ts { font-size:15px; margin-top:4px; color:#5A6478; }
+.tile .top { display:flex; justify-content:space-between; align-items:flex-start; }
+.tile .num { font-size:38px; font-weight:800; line-height:1; }
+.tile.c { color:#fff; border:0; }
+.tile.c .ts { color:rgba(255,255,255,.9); }
+.t-verde { background:#1E8E5A; box-shadow:0 6px 16px rgba(30,142,90,.25); }
+.t-turq { background:#0E8C93; box-shadow:0 6px 16px rgba(14,140,147,.25); }
+.t-azul { background:#2F5DB8; box-shadow:0 6px 16px rgba(47,93,184,.25); }
+.t-rojo { border-color:#F2B8B5; }
+@media (max-width:760px) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .tile { min-height:118px; padding:14px; } .tile .tt { font-size:19px; } .tile .ts { font-size:13px; } .tile .num { font-size:30px; } .tile svg { width:32px; height:32px; } .home-busca { height:56px; } .home-busca input { font-size:17px; } .tab { min-height:44px; padding:0 14px; font-size:15px; } }
+@media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 8px; }
+.chip { min-height:42px; padding:0 14px; border-radius:12px; border:2px solid #D5DCE8; background:#fff; color:#1A2233; font:700 15px 'Nunito Sans',sans-serif; cursor:pointer; }
+.chip.on { background:#0E8C93; border-color:#0E8C93; color:#fff; }
+.mic-wrap { position:relative; }
+.mic-wrap textarea { padding-right:58px; }
+.mic { position:absolute; right:8px; bottom:10px; width:44px; height:44px; border-radius:50%; border:0; background:#0E8C93; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.mic.rec { background:#C62828; animation:pulso 1s infinite; }
+@keyframes pulso { 50% { opacity:.6; } }
+details.mas { border:2px dashed #D5DCE8; border-radius:14px; padding:10px 14px; margin:6px 0 12px; }
+details.mas summary { cursor:pointer; font-weight:800; color:#1B3A6B; min-height:32px; display:flex; align-items:center; }
+details.mas[open] summary { margin-bottom:10px; }
+@media (max-width:760px) { .header { padding:12px 16px; } .header-right { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; } .header-right .user-box, .header-right .sync-status { margin-top:0; } }
 
 /* ── VetGestión demo ── */
 .demo-banner { background:#e9f7ef; border:1px solid #b6e3c8; color:#1d5c3a; border-radius:10px; padding:10px 14px; margin-bottom:1rem; font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
@@ -411,7 +469,7 @@ body.guardando .btn, body.guardando button { pointer-events:none; opacity:.6; }
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="showTab('resumen',this)">📊 Resumen</button>
+    <button class="tab active" onclick="showTab('resumen',this)" aria-label="Inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Inicio</button>
     <button class="tab" onclick="showTab('socios',this)">👥 Socios</button>
     <button class="tab" onclick="showTab('nuevo',this)">+ Nuevo</button>
     <button class="tab" data-tab="clinica" onclick="showTab('clinica',this)">🩺 Clínica</button>
@@ -421,13 +479,26 @@ body.guardando .btn, body.guardando button { pointer-events:none; opacity:.6; }
 
   <div id="tab-resumen" class="section active">
     <div class="aviso" id="aviso-respaldo"><span id="aviso-respaldo-txt"></span><button class="btn btn-outline" style="padding:5px 10px;font-size:13px" onclick="descargarRespaldo()">💾 Descargar respaldo</button></div>
-    <div class="metrics">
+
+    <label class="home-busca">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="home-busca" placeholder="Buscar socio, mascota o cédula…" aria-label="Buscar socio o mascota" autocomplete="off" onkeydown="if(event.key==='Enter')buscarDesdeInicio()">
+    </label>
+    <div class="tiles">
+      <button class="tile c t-verde" onclick="irA('cobros','c-socio-search')"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M7 9v.01M17 15v.01"></path></svg><div><div class="tt">Cobrar cuota</div><div class="ts">Buscás el socio y listo</div></div></button>
+      <button class="tile c t-turq" onclick="irA('clinica','cl-search')"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-2"></path><circle cx="20" cy="11" r="2"></circle></svg><div><div class="tt">Nueva consulta</div><div class="ts">Buscás la mascota y cargás</div></div></button>
+      <button class="tile c t-azul" onclick="irA('nuevo')"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0"></path><path d="M19 8v6M16 11h6"></path></svg><div><div class="tt">Nuevo socio</div><div class="ts">Dueño y mascotas</div></div></button>
+      <button class="tile" onclick="irA('socios')"><div class="top"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0"></path><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"></path></svg><span class="num" id="t-socios" style="color:#1B3A6B">—</span></div><div><div class="tt">Socios</div><div class="ts" id="t-socios-sub">activos</div></div></button>
+      <button class="tile t-rojo" onclick="irA('mora')"><div class="top"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.01"></path></svg><span class="num" id="t-mora" style="color:#C62828">—</span></div><div><div class="tt">Morosos</div><div class="ts">Avisar por WhatsApp</div></div></button>
+      <button class="tile" onclick="irA('clinica','venc-rango')"><div class="top"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6A3FB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M17 7l-9.5 9.5M14 4l6 6M10 12l2 2M7 15l2 2M4 20l3.5-3.5"></path></svg></div><div><div class="tt">Vacunas y controles</div><div class="ts">Vencidos y próximos</div></div></button>
+    </div>
+    <div class="metrics" style="display:none">
       <div class="metric"><div class="label">Socios activos</div><div class="value" id="m-socios">—</div></div>
       <div class="metric"><div class="label">Mascotas</div><div class="value" id="m-mascotas">—</div></div>
       <div class="metric"><div class="label">En mora</div><div class="value danger" id="m-mora">—</div></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:1rem;flex-wrap:wrap">
-      <button class="btn btn-outline" onclick="abrirFinanzas()">📈 Ver finanzas</button>
+      <button class="btn btn-outline" onclick="abrirFinanzas()">📈 Cuotas del mes</button>
       <button class="btn btn-outline" onclick="abrirConfig()">⚙️ Configuración</button>
       <button class="btn btn-outline" id="btn-bloquear" onclick="bloquear()" style="display:none">🔒 Bloquear</button>
       <button class="btn btn-export" onclick="exportarExcel()">📥 Exportar a Excel</button>
@@ -1141,6 +1212,23 @@ window.showTab = function(t,el) {
   if(el) el.classList.add('active');
   if (t === 'clinica') { renderClinica(); cargarVencimientos(); setTimeout(()=>$('cl-search')?.focus(), 50); }
 };
+
+window.irA = function(t, foco) {
+  const b = [...document.querySelectorAll('.tab')].find(x => (x.getAttribute('onclick')||'').includes("'"+t+"'"));
+  showTab(t, b); window.scrollTo(0,0);
+  if (foco) setTimeout(() => $(foco)?.focus(), 80);
+};
+window.buscarDesdeInicio = function() {
+  const q = $('home-busca').value.trim(); irA('clinica');
+  setTimeout(() => { const i = $('cl-search'); if (i) { i.value = q; renderClinica(); i.focus(); } }, 60);
+};
+function syncTiles() {
+  const s = $('m-socios')?.textContent, m = $('m-mora')?.textContent, ma = $('m-mascotas')?.textContent;
+  const set = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+  set('t-socios', s || '—'); set('t-mora', m || '—');
+  set('t-socios-sub', 'activos' + (ma && ma !== '—' ? ' · ' + ma + ' mascotas' : ''));
+}
+['m-socios','m-mora','m-mascotas'].forEach(id => { const e = $(id); if (e) new MutationObserver(syncTiles).observe(e, { childList:true, characterData:true, subtree:true }); });
 
 // ── CONTRASEÑA (finanzas y configuración) ─────────────────
 const CLAVE_INICIAL_HASH = 'c577f2bde2035d7249178cc0d10d2920a168b771c088b6302a4c5346dd5ad0f0';   // demo: 1234
@@ -2344,8 +2432,59 @@ window.waFicha = function() {
 };
 
 // ── REGISTROS ────────────────────────────────────────────
+const ESENCIALES = {
+  consulta: ['motivo','peso','temp','examen','receta','proxima'],
+  vacuna: ['vacuna','peso','proxima'],
+  desparasitacion: ['tipoDesp','producto','peso','proxima'],
+  cirugia: ['procedimiento','peso','descripcion','receta','proxima'],
+  estudio: ['tipoEstudio','resultado','proxima'],
+  nota: ['titulo','detalle','proxima'],
+};
+const CHIPS_CAMPO = { motivo: ['Control','Vómitos','Diarrea','Piel / picazón','Cojera','Oídos','Decaimiento','No come'] };
+const HAY_DICTADO = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+function chipsHtml(k, opts, v) {
+  return `<div class="chips" data-chips="${k}">${opts.filter(o => o).map(o => `<button type="button" class="chip ${o===v?'on':''}" data-v="${esc(o)}" onclick="elegirChip('${k}', this)">${esc(o)}</button>`).join('')}</div>`;
+}
+function proxChipsHtml() {
+  return `<div class="chips">${[['15 días',0,15],['1 mes',1,0],['3 meses',3,0],['6 meses',6,0],['1 año',12,0],['Sin control',-1,0]].map(([l,mm,d]) =>
+    `<button type="button" class="chip" onclick="proxRapida(${mm},${d},this)">${l}</button>`).join('')}</div>`;
+}
+window.elegirChip = function(k, b) {
+  const el = $('rg-'+k); if (!el) return;
+  const box = b.parentElement, on = b.classList.contains('on');
+  box.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  if (on) { el.value = ''; } else { b.classList.add('on'); el.value = b.dataset.v; }
+};
+window.proxRapida = function(meses, dias, b) {
+  const el = $('rg-proxima'); if (!el) return;
+  b.parentElement.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  if (meses < 0) { el.value = ''; return; }
+  const f = $('rg-fecha').value || hoyISO();
+  if (dias) { const d = new Date(f + 'T12:00'); d.setDate(d.getDate() + dias); el.value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  else el.value = sumarMeses(f, meses);
+};
+let dictando = null;
+window.dictar = function(k, b) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  if (dictando) { dictando.stop(); return; }
+  const r = new SR(); r.lang = 'es-UY'; r.continuous = true; r.interimResults = false;
+  const el = $('rg-'+k);
+  r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { const t = e.results[i][0].transcript.trim(); el.value = (el.value ? el.value.replace(/\s+$/,'') + ' ' : '') + t.charAt(0).toUpperCase() + t.slice(1) + '.'; } };
+  r.onend = () => { b.classList.remove('rec'); dictando = null; };
+  r.onerror = () => { b.classList.remove('rec'); dictando = null; };
+  dictando = r; b.classList.add('rec'); r.start();
+};
+const MIC_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>';
 function campoHtml([k, lbl, tipo, opts], val) {
   const v = val ?? '';
+  if (tipo === 'area' && HAY_DICTADO) return `<div class="form-group full"><label>${esc(lbl)}</label><div class="mic-wrap"><textarea id="rg-${k}" rows="3">${esc(v)}</textarea><button type="button" class="mic" title="Dictar" aria-label="Dictar ${esc(lbl)}" onclick="dictar('${k}', this)">${MIC_SVG}</button></div></div>`;
+  if ((tipo === 'sel' || tipo === 'list') && opts.filter(o=>o).length <= 8) {
+    const inp = tipo === 'sel' ? `<select id="rg-${k}" style="display:none">${(opts.includes('') ? opts : ['', ...opts]).map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join('')}</select>`
+      : `<input type="text" id="rg-${k}" value="${esc(v)}" placeholder="O escribí otra">`;
+    return `<div class="form-group full"><label>${esc(lbl)}</label>${chipsHtml(k, opts, v)}${inp}</div>`;
+  }
+  if (CHIPS_CAMPO[k]) return `<div class="form-group full"><label>${esc(lbl)}</label>${chipsHtml(k, CHIPS_CAMPO[k], v)}<input type="text" id="rg-${k}" value="${esc(v)}" placeholder="O escribí el motivo"></div>`;
+  if (tipo === 'date' && k === 'proxima') return `<div class="form-group full"><label>${esc(lbl)}</label>${proxChipsHtml()}<input type="date" id="rg-${k}" value="${esc(v)}" style="max-width:240px"></div>`;
   if (tipo === 'area') return `<div class="form-group full"><label>${esc(lbl)}</label><textarea id="rg-${k}" rows="3">${esc(v)}</textarea></div>`;
   if (tipo === 'sel') return `<div class="form-group"><label>${esc(lbl)}</label><select id="rg-${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join('')}</select></div>`;
   if (tipo === 'list') return `<div class="form-group"><label>${esc(lbl)}</label><input type="text" id="rg-${k}" list="dl-${k}" value="${esc(v)}" placeholder="Elegí o escribí"><datalist id="dl-${k}">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></div>`;
@@ -2368,17 +2507,23 @@ function abrirFormRegistro(tipo, r) {
   const vetHtml = VETS.length || r?.veterinario
     ? `<div class="form-group"><label>Veterinario/a</label><select id="rg-veterinario">${vetOpts.map(v=>`<option value="${esc(v)}" ${v===(r?.veterinario||'')?'selected':''}>${esc(v||'—')}</option>`).join('')}</select></div>`
     : `<div class="form-group"><label>Veterinario/a</label><input type="text" id="rg-veterinario" placeholder="Cargá la lista en ⚙️ Configuración"></div>`;
+  const valor = c => r ? r[c[0]] : (c[0]==='proxima' ? proximaSugerida(tipo, fecha) : '');
+  const es = ESENCIALES[tipo] || CAMPOS_REG[tipo].map(c => c[0]);
+  const esen = es.map(k => CAMPOS_REG[tipo].find(c => c[0] === k)).filter(Boolean);
+  const resto = CAMPOS_REG[tipo].filter(c => !es.includes(c[0]));
+  const restoLleno = r && resto.some(c => r[c[0]] !== undefined && r[c[0]] !== '' && r[c[0]] !== null);
   $('reg-titulo').textContent = `${TIPOS_REG[tipo].ico} ${r ? 'Editar' : 'Nueva'} ${TIPOS_REG[tipo].lbl.toLowerCase()} — ${m?.nombre||''}`;
   $('reg-form').innerHTML = `<div class="form-row">
       <div class="form-group"><label>Fecha</label><input type="date" id="rg-fecha" value="${esc(fecha)}" onchange="sugerirProxima()"></div>
       ${vetHtml}
     </div>
-    <div class="form-row">${CAMPOS_REG[tipo].map(c => campoHtml(c, r ? r[c[0]] : (c[0]==='proxima' ? proximaSugerida(tipo, fecha) : ''))).join('')}</div>
-    <div class="section-divider">📎 Archivos (fotos, PDF)</div>
+    <div class="form-row">${esen.map(c => campoHtml(c, valor(c))).join('')}</div>
+    ${resto.length ? `<details class="mas" ${restoLleno ? 'open' : ''}><summary>➕ Más datos (opcional)</summary><div class="form-row">${resto.map(c => campoHtml(c, valor(c))).join('')}</div></details>` : ''}
+    <details class="mas" ${(r?.adjuntos||[]).length ? 'open' : ''}><summary>📎 Agregar fotos o PDF</summary>
     <div id="rg-adj-exist" class="adj-chips"></div>
     <input type="file" id="rg-files" multiple accept="image/*,application/pdf" onchange="listarArchivosNuevos()">
     <div id="rg-adj-nuevos" style="font-size:13px;color:#555;margin-top:4px"></div>
-    <div style="font-size:12px;color:#888;margin-top:4px">En el celular podés sacar la foto en el momento. Las fotos se comprimen solas; los PDF pueden pesar hasta 700 KB.</div>`;
+    <div style="font-size:12px;color:#888;margin-top:4px">En el celular podés sacar la foto en el momento. Las fotos se comprimen solas; los PDF pueden pesar hasta 700 KB.</div></details>`;
   regEditando.adjuntos = [...(r?.adjuntos || [])];
   regEditando.borrar = [];
   renderAdjExistentes();
@@ -2452,7 +2597,7 @@ window.editarRegistro = function(id) {
   const r = fichaRegs.find(x => x.id === id);
   if (r) abrirFormRegistro(r.tipo, r);
 };
-window.cerrarRegistro = function() { $('reg-overlay').classList.remove('visible'); regEditando = null; };
+window.cerrarRegistro = function() { if (dictando) dictando.stop(); $('reg-overlay').classList.remove('visible'); regEditando = null; };
 
 window.guardarRegistro = async function() {
   if (guardando || !regEditando || !fichaActual) return;
