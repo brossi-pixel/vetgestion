@@ -993,13 +993,13 @@ function crearAgendaDemo(S) {
   Object.entries(S.socios || {}).forEach(([sid, s]) => { if (!s.baja) (s.mascotas || []).forEach(m => { if (m.id && !m.fallecida) masc.push({ sid, s, m }); }); });
   const plan = [
     [0,'09:00','Consulta',30],[0,'10:30','Peluquería',60],[0,'16:00','Vacuna',15],
-    [1,'09:30','Control',30],[1,'11:00','Cirugía',120],[1,'17:00','Baño',45],
+    [1,'09:30','Control',30],[1,'11:00','Cirugía',120],[1,'17:00','Peluquería',45],
     [2,'10:00','Peluquería',60],[2,'15:30','Consulta',30],[2,'18:00','Vacuna',15],
     [3,'09:00','Cirugía',90],[3,'12:00','Control',30],[3,'16:30','Peluquería',60],
-    [4,'10:00','Consulta',30],[4,'11:30','Baño',45],[4,'17:30','Vacuna',15],
+    [4,'10:00','Consulta',30],[4,'11:30','Peluquería',45],[4,'17:30','Vacuna',15],
     [5,'09:30','Peluquería',60],[5,'11:00','Consulta',30],
     [7,'10:00','Control',30],[8,'09:00','Cirugía',120],[9,'16:00','Peluquería',60]];
-  const notas = { 'Peluquería':'Corte de verano', 'Cirugía':'Castración · en ayunas desde la noche anterior', 'Baño':'Baño antipulgas', 'Vacuna':'Refuerzo anual', 'Control':'Control post tratamiento', 'Consulta':'' };
+  const notas = { 'Peluquería':'Baño y corte', 'Cirugía':'Castración · en ayunas desde la noche anterior', 'Vacuna':'Refuerzo anual', 'Control':'Control post tratamiento', 'Consulta':'' };
   const A = {};
   plan.forEach(([dia, hora, tipo, dur], i) => {
     const d = new Date(lunes); d.setDate(lunes.getDate() + dia);
@@ -1285,7 +1285,7 @@ function aplicarClinica() {
 }
 function initData() {
   unsubs.push(onSnapshot(collection(db,'agenda'), snap => {
-    agenda = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    agenda = snap.docs.map(d => { const t = { id:d.id, ...d.data() }; if (t.tipo === 'Baño') t.tipo = 'Peluquería'; return t; });
     agendaLoaded = true; renderAgenda(); renderAgHoy();
   }, () => { const e = $('ag-hoy'); if (e) e.innerHTML = '<div class="empty">No se pudo leer la agenda (revisá las reglas de Firebase).</div>'; }));
   unsubs.push(onSnapshot(doc(db,'config','clinica'), snap => {
@@ -1356,7 +1356,7 @@ function syncTiles() {
 
 // ── AGENDA ───────────────────────────────────────────────
 let agenda = [], agendaLoaded = false, agFecha = hoyISO(), agModo = 'dia', turnoEdit = null, turnoSel = null, tuTipo = 'Consulta', tuDur = 30;
-const TIPOS_TURNO = { 'Consulta':'#0E8C93', 'Vacuna':'#1E8E5A', 'Peluquería':'#C2185B', 'Baño':'#7B4FC9', 'Cirugía':'#C62828', 'Control':'#2F5DB8', 'Otro':'#5A6478' };
+const TIPOS_TURNO = { 'Consulta':'#0E8C93', 'Vacuna':'#1E8E5A', 'Peluquería':'#C2185B', 'Cirugía':'#C62828', 'Control':'#2F5DB8', 'Otro':'#5A6478' };
 const DURS = [15, 30, 45, 60, 90, 120];
 const colorTipo = t => TIPOS_TURNO[t] || '#5A6478';
 const isoDe = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
