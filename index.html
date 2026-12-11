@@ -233,6 +233,43 @@ details.mas[open] summary { margin-bottom:10px; }
 .login-contacto a { color:#1B3A6B; text-decoration:none; font-weight:bold; }
 .wa-burbuja { background:#e7ffdb; border-radius:10px; padding:12px 14px; white-space:pre-wrap; font-size:14px; line-height:1.45; text-align:left; box-shadow:0 1px 1px rgba(0,0,0,.08); }
 .btn-danger { background:#dc3545; color:#fff; }
+
+/* ── Agenda ── */
+.ag-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.ag-nav { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ag-nav .btn { min-width:48px; }
+.ag-titulo { font-size:20px; font-weight:800; color:#1B3A6B; min-width:220px; }
+.ag-vista { display:flex; border:2px solid #D5DCE8; border-radius:12px; overflow:hidden; }
+.ag-vista button { border:0; background:#fff; min-height:44px; padding:0 18px; font:700 15px 'Nunito Sans',sans-serif; cursor:pointer; color:#1A2233; }
+.ag-vista button.on { background:#1B3A6B; color:#fff; }
+.ag-hora { display:grid; grid-template-columns:70px minmax(0,1fr); gap:12px; border-top:1px solid #EEF1F6; min-height:52px; padding:6px 0; }
+.ag-hora .h { font-weight:800; color:#5A6478; font-size:15px; padding-top:10px; }
+.ag-hora .slots { display:flex; flex-direction:column; gap:8px; }
+.ag-libre { all:unset; cursor:pointer; color:#9AA3B5; font-size:14px; padding:12px 6px; border-radius:10px; }
+.ag-libre:hover { background:#F3F7FF; color:#1B3A6B; }
+.turno { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#fff; border:2px solid #E1E6EF; border-radius:14px; padding:10px 12px; }
+.turno .th { font-size:18px; font-weight:800; min-width:56px; }
+.turno .ti { flex:1 1 220px; min-width:0; }
+.turno .tm { font-weight:800; font-size:16px; }
+.turno .ts2 { font-size:13px; color:#5A6478; }
+.turno .acc { display:flex; gap:6px; flex-wrap:wrap; }
+.turno .acc button { min-height:40px; padding:0 12px; border-radius:10px; border:2px solid #D5DCE8; background:#fff; font:700 14px 'Nunito Sans',sans-serif; cursor:pointer; }
+.turno .acc .wa { background:#25D366; border-color:#25D366; color:#fff; }
+.turno.hecho { opacity:.55; }
+.turno.hecho .tm { text-decoration:line-through; }
+.tipo-tag { display:inline-block; color:#fff; font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; }
+.ag-semana { display:grid; grid-template-columns:repeat(7,minmax(130px,1fr)); gap:8px; overflow-x:auto; }
+.ag-dia { background:#fff; border:1px solid #E1E6EF; border-radius:14px; padding:8px; min-height:220px; display:flex; flex-direction:column; gap:6px; }
+.ag-dia.hoy { border:2px solid #1B3A6B; }
+.ag-dia .dh { all:unset; cursor:pointer; font-weight:800; font-size:14px; color:#1B3A6B; padding:4px 2px 6px; border-bottom:1px solid #EEF1F6; text-transform:capitalize; }
+.ag-mini { all:unset; cursor:pointer; display:block; border-radius:10px; padding:6px 8px; color:#fff; font-size:13px; line-height:1.25; }
+.ag-mini b { display:block; }
+.ag-vacio { color:#9AA3B5; font-size:13px; padding:6px 2px; }
+#ag-drop { position:absolute; z-index:999; background:#fff; border:1px solid #ccc; border-radius:10px; max-height:240px; overflow-y:auto; width:100%; box-shadow:0 8px 24px rgba(0,0,0,.12); display:none; }
+#ag-drop div { padding:10px 14px; cursor:pointer; border-bottom:1px solid #f0f0f0; font-size:15px; }
+#ag-drop div:hover { background:#EBF3FF; }
+.ag-sel { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#EAF6F6; border:2px solid #0E8C93; border-radius:12px; padding:10px 14px; font-weight:700; }
+@media (max-width:760px) { .ag-titulo { min-width:0; width:100%; order:-1; } .ag-hora { grid-template-columns:52px minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -470,6 +507,7 @@ details.mas[open] summary { margin-bottom:10px; }
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('resumen',this)" aria-label="Inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Inicio</button>
+    <button class="tab" onclick="showTab('agenda',this)">📅 Agenda</button>
     <button class="tab" onclick="showTab('socios',this)">👥 Socios</button>
     <button class="tab" onclick="showTab('nuevo',this)">+ Nuevo</button>
     <button class="tab" data-tab="clinica" onclick="showTab('clinica',this)">🩺 Clínica</button>
@@ -519,6 +557,10 @@ details.mas[open] summary { margin-bottom:10px; }
       </div>
     </div>
     <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">📅 Turnos de hoy</h2><div style="display:flex;gap:8px"><button class="btn btn-success" onclick="nuevoTurno()">+ Nuevo turno</button><button class="btn btn-outline" onclick="irA('agenda')">Ver agenda</button></div></div>
+      <div id="ag-hoy"><div class="loading">Cargando...</div></div>
+    </div>
+    <div class="card">
       <h2>Actividad reciente</h2>
       <div id="actividad-list"><div class="loading">Cargando...</div></div>
     </div>
@@ -545,6 +587,33 @@ details.mas[open] summary { margin-bottom:10px; }
     </div>
   </div>
 
+  <div id="turno-overlay" class="overlay" style="z-index:1150">
+    <div class="modal">
+      <div class="modal-header"><h2 id="tu-titulo">📅 Nuevo turno</h2><button class="action-btn" onclick="cerrarTurno()" style="font-size:22px" aria-label="Cerrar">&times;</button></div>
+      <div class="form-group full"><label>Tipo</label><div class="chips" id="tu-tipos"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Fecha</label><input type="date" id="tu-fecha"></div>
+        <div class="form-group"><label>Hora</label><input type="time" id="tu-hora" step="900"></div>
+      </div>
+      <div class="form-group full"><label>Duración</label><div class="chips" id="tu-durs"></div></div>
+      <div class="form-group full" style="position:relative"><label>Mascota</label>
+        <div id="tu-sel" class="ag-sel" style="display:none"></div>
+        <input type="text" id="tu-buscar" placeholder="Buscá por mascota, dueño o cédula…" autocomplete="off" oninput="agBuscar()">
+        <div id="ag-drop"></div>
+      </div>
+      <div class="form-row" id="tu-libres">
+        <div class="form-group"><label>Mascota (si no tiene ficha)</label><input type="text" id="tu-mascota"></div>
+        <div class="form-group"><label>Dueño</label><input type="text" id="tu-tutor"></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="tu-tel" placeholder="099 123 456"></div>
+      </div>
+      <div class="form-group full"><label>Nota</label><input type="text" id="tu-nota" placeholder="Ej.: corte de verano, en ayunas, traer análisis…"></div>
+      <div class="btns" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px">
+        <button class="btn btn-outline" id="tu-borrar" style="color:#C62828;display:none" onclick="borrarTurno()">Borrar turno</button>
+        <div style="display:flex;gap:10px;margin-left:auto"><button class="btn btn-outline" onclick="cerrarTurno()">Cancelar</button><button class="btn btn-success" id="tu-guardar" onclick="guardarTurno()">✓ Guardar turno</button></div>
+      </div>
+    </div>
+  </div>
+
   <div id="ficha-overlay" class="overlay">
     <div class="modal modal-ancho">
       <div class="modal-header">
@@ -562,6 +631,7 @@ details.mas[open] summary { margin-bottom:10px; }
         <button class="btn btn-outline" onclick="nuevoRegistro('nota')">📝 Nota</button>
       </div>
       <div class="ficha-botones">
+        <button class="btn btn-outline" onclick="turnoDesdeFicha()">📅 Agendar turno</button>
         <button class="btn btn-outline" onclick="editarDatosFicha()">✏️ Editar datos</button>
         <button class="btn btn-outline" onclick="imprimirHistoria()">🖨️ Imprimir historia</button>
         <button class="btn btn-wa" onclick="enviarHistoriaPDF()">📤 Enviar historia (PDF)</button>
@@ -711,6 +781,24 @@ details.mas[open] summary { margin-bottom:10px; }
         <tbody id="tabla-cobros"></tbody>
       </table>
       <div id="cobros-empty" class="empty">Sin cobros registrados</div>
+    </div>
+  </div>
+
+  <div id="tab-agenda" class="section">
+    <div class="card">
+      <div class="ag-bar">
+        <div class="ag-nav">
+          <button class="btn btn-outline" onclick="agMover(-1)" aria-label="Anterior">‹</button>
+          <button class="btn btn-outline" onclick="agHoy()">Hoy</button>
+          <button class="btn btn-outline" onclick="agMover(1)" aria-label="Siguiente">›</button>
+          <div class="ag-titulo" id="ag-titulo"></div>
+        </div>
+        <div class="ag-nav">
+          <div class="ag-vista"><button id="ag-v-dia" class="on" onclick="agVista('dia')">Día</button><button id="ag-v-sem" onclick="agVista('semana')">Semana</button></div>
+          <button class="btn btn-success" onclick="nuevoTurno()">+ Nuevo turno</button>
+        </div>
+      </div>
+      <div id="ag-cuerpo"><div class="loading">Cargando...</div></div>
     </div>
   </div>
 
@@ -891,13 +979,43 @@ function crearDatosDemo() {
   regs.filter(r => r.proxima && !r.reemplazada).slice(0, 3).forEach(r => { r.avisado = Date.now() - 86400000 * 2; });
   regs.forEach(r => { const { id, ...d } = r; S.historia[id] = d; });
   socios.forEach(s => { const { id, ...d } = s; S.socios[id] = d; });
+  S.agenda = crearAgendaDemo(S);
   return S;
+}
+
+// Turnos de ejemplo para la agenda: esta semana y la próxima, relativos a hoy
+function crearAgendaDemo(S) {
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  const masc = [];
+  Object.entries(S.socios || {}).forEach(([sid, s]) => { if (!s.baja) (s.mascotas || []).forEach(m => { if (m.id && !m.fallecida) masc.push({ sid, s, m }); }); });
+  const plan = [
+    [0,'09:00','Consulta',30],[0,'10:30','Peluquería',60],[0,'16:00','Vacuna',15],
+    [1,'09:30','Control',30],[1,'11:00','Cirugía',120],[1,'17:00','Baño',45],
+    [2,'10:00','Peluquería',60],[2,'15:30','Consulta',30],[2,'18:00','Vacuna',15],
+    [3,'09:00','Cirugía',90],[3,'12:00','Control',30],[3,'16:30','Peluquería',60],
+    [4,'10:00','Consulta',30],[4,'11:30','Baño',45],[4,'17:30','Vacuna',15],
+    [5,'09:30','Peluquería',60],[5,'11:00','Consulta',30],
+    [7,'10:00','Control',30],[8,'09:00','Cirugía',120],[9,'16:00','Peluquería',60]];
+  const notas = { 'Peluquería':'Corte de verano', 'Cirugía':'Castración · en ayunas desde la noche anterior', 'Baño':'Baño antipulgas', 'Vacuna':'Refuerzo anual', 'Control':'Control post tratamiento', 'Consulta':'' };
+  const A = {};
+  plan.forEach(([dia, hora, tipo, dur], i) => {
+    const d = new Date(lunes); d.setDate(lunes.getDate() + dia);
+    const x = masc[(i * 7) % Math.max(1, masc.length)];
+    const f = iso(d);
+    A['turno' + pad(i)] = { fecha: f, hora, dur, tipo, nota: notas[tipo] || '', estado: f < iso(hoy) ? 'hecho' : 'pendiente', ts: Date.now() + i,
+      socioId: x ? x.sid : '', mascotaId: x ? x.m.id : '', mascota: x ? x.m.nombre : 'Firulais', tutor: x ? x.s.nombre : 'Cliente', tel: x ? (x.s.tel || '') : '' };
+  });
+  return A;
 }
 
 // ── ALMACENAMIENTO ───────────────────────────────────────
 let STORE = null;
 try { const t = localStorage.getItem(DEMO_KEY); if (t) STORE = JSON.parse(t); } catch (e) {}
 if (!STORE || !STORE.socios) STORE = crearDatosDemo();
+if (!STORE.agenda) STORE.agenda = crearAgendaDemo(STORE);
 let avisoEspacio = false;
 function guardarStore() {
   try { localStorage.setItem(DEMO_KEY, JSON.stringify(STORE)); }
@@ -1131,7 +1249,7 @@ function setGuardando(on) {
 function detenerDatos() {
   unsubs.forEach(u => u());
   unsubs = [];
-  socios = []; cobros = []; pagosIdx = new Set(); deudaCache = new Map();
+  socios = []; cobros = []; pagosIdx = new Set(); deudaCache = new Map(); agenda = []; agendaLoaded = false;
   sociosLoaded = false; cobrosLoaded = false;
   if (typeof cerrarFicha === 'function') { try { cerrarFicha(); } catch(e) {} }
 }
@@ -1166,6 +1284,10 @@ function aplicarClinica() {
   document.title = CLINICA + ' — VetGestión (demo)';
 }
 function initData() {
+  unsubs.push(onSnapshot(collection(db,'agenda'), snap => {
+    agenda = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    agendaLoaded = true; renderAgenda(); renderAgHoy();
+  }, () => { const e = $('ag-hoy'); if (e) e.innerHTML = '<div class="empty">No se pudo leer la agenda (revisá las reglas de Firebase).</div>'; }));
   unsubs.push(onSnapshot(doc(db,'config','clinica'), snap => {
     CLINICA = (snap.exists() && limpiarNombre(snap.data().nombre)) || 'Veterinaria Demo';
     aplicarClinica();
@@ -1210,6 +1332,7 @@ window.showTab = function(t,el) {
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
   $('tab-'+t).classList.add('active');
   if(el) el.classList.add('active');
+  if (t === 'agenda') renderAgenda();
   if (t === 'clinica') { renderClinica(); cargarVencimientos(); setTimeout(()=>$('cl-search')?.focus(), 50); }
 };
 
@@ -1229,6 +1352,151 @@ function syncTiles() {
   set('t-socios-sub', 'activos' + (ma && ma !== '—' ? ' · ' + ma + ' mascotas' : ''));
 }
 ['m-socios','m-mora','m-mascotas'].forEach(id => { const e = $(id); if (e) new MutationObserver(syncTiles).observe(e, { childList:true, characterData:true, subtree:true }); });
+
+
+// ── AGENDA ───────────────────────────────────────────────
+let agenda = [], agendaLoaded = false, agFecha = hoyISO(), agModo = 'dia', turnoEdit = null, turnoSel = null, tuTipo = 'Consulta', tuDur = 30;
+const TIPOS_TURNO = { 'Consulta':'#0E8C93', 'Vacuna':'#1E8E5A', 'Peluquería':'#C2185B', 'Baño':'#7B4FC9', 'Cirugía':'#C62828', 'Control':'#2F5DB8', 'Otro':'#5A6478' };
+const DURS = [15, 30, 45, 60, 90, 120];
+const colorTipo = t => TIPOS_TURNO[t] || '#5A6478';
+const isoDe = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const fechaDe = iso => new Date(iso + 'T12:00:00');
+const lunesDe = iso => { const d = fechaDe(iso); const w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return isoDe(d); };
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const nombreVet = () => ($('header-nombre')?.textContent || document.querySelector('.header h1')?.textContent || 'la veterinaria').trim();
+function turnosDe(iso) { return agenda.filter(t => t.fecha === iso).sort((a,b) => (a.hora||'').localeCompare(b.hora||'')); }
+function durTxt(m) { m = Number(m)||30; return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m/60) + ' h ' + (m%60) + ' min' : (m/60) + ' h'); }
+function datosTurno(t) {
+  if (t.socioId) { const s = socios.find(x => x.id === t.socioId); const m = (s?.mascotas||[]).find(x => x.id === t.mascotaId);
+    return { mascota: m?.nombre || t.mascota || '', tutor: s?.nombre || t.tutor || '', tel: s?.tel || t.tel || '' }; }
+  return { mascota: t.mascota || '', tutor: t.tutor || '', tel: t.tel || '' };
+}
+function turnoHtml(t, compacto) {
+  const d = datosTurno(t), c = colorTipo(t.tipo), n = waNumero(d.tel);
+  return `<div class="turno ${t.estado==='hecho'?'hecho':''}">
+    <div class="th">${esc(t.hora||'—')}</div>
+    <div class="ti"><span class="tipo-tag" style="background:${c}">${esc(t.tipo||'Otro')}</span> <span class="ts2">${durTxt(t.dur)}</span>
+      <div class="tm">${esc(d.mascota || 'Sin mascota')}</div>
+      <div class="ts2">${esc(d.tutor)}${d.tel ? ' · ' + esc(d.tel) : ''}${t.nota ? ' · ' + esc(t.nota) : ''}</div></div>
+    <div class="acc">${n ? `<button class="wa" onclick="recordarTurno('${t.id}')" title="Mandar recordatorio por WhatsApp">💬 Recordar</button>` : ''}
+      <button onclick="marcarTurno('${t.id}')">${t.estado==='hecho' ? '↩ Pendiente' : '✓ Hecho'}</button>
+      ${compacto ? '' : `<button onclick="editarTurno('${t.id}')">✏️</button>`}</div>
+  </div>`;
+}
+function renderAgHoy() {
+  const e = $('ag-hoy'); if (!e) return;
+  const l = turnosDe(hoyISO());
+  e.innerHTML = l.length ? `<div style="display:flex;flex-direction:column;gap:8px">${l.map(t => turnoHtml(t, true)).join('')}</div>` : '<div class="empty">No hay turnos para hoy.</div>';
+}
+function renderAgenda() {
+  const cu = $('ag-cuerpo'); if (!cu) return;
+  if (!agendaLoaded) return;
+  $('ag-v-dia').classList.toggle('on', agModo === 'dia'); $('ag-v-sem').classList.toggle('on', agModo === 'semana');
+  if (agModo === 'dia') {
+    const f = fechaDe(agFecha);
+    $('ag-titulo').textContent = agFecha === hoyISO() ? 'Hoy, ' + f.toLocaleDateString('es-UY', { weekday:'long', day:'numeric', month:'long' }) : mayus(f.toLocaleDateString('es-UY', { weekday:'long', day:'numeric', month:'long' }));
+    const l = turnosDe(agFecha);
+    const horas = new Set(); for (let h = 8; h <= 20; h++) horas.add(h);
+    l.forEach(t => horas.add(parseInt((t.hora||'00').slice(0,2)) || 0));
+    cu.innerHTML = [...horas].sort((a,b)=>a-b).map(h => {
+      const hh = String(h).padStart(2,'0'), ts = l.filter(t => (t.hora||'').slice(0,2) === hh);
+      return `<div class="ag-hora"><div class="h">${hh}:00</div><div class="slots">${ts.map(t => turnoHtml(t)).join('')}${ts.length ? '' : `<button class="ag-libre" onclick="nuevoTurno('${agFecha}','${hh}:00')">+ Agendar a las ${hh}:00</button>`}</div></div>`;
+    }).join('') + (l.length ? '' : '');
+  } else {
+    const lu = lunesDe(agFecha), dias = [...Array(7)].map((_,i) => sumarDias(lu, i));
+    const fi = fechaDe(dias[0]), ff = fechaDe(dias[6]);
+    $('ag-titulo').textContent = 'Semana del ' + fi.getDate() + ' al ' + ff.toLocaleDateString('es-UY', { day:'numeric', month:'long' });
+    cu.innerHTML = `<div class="ag-semana">${dias.map(iso => { const l = turnosDe(iso), f = fechaDe(iso);
+      return `<div class="ag-dia ${iso===hoyISO()?'hoy':''}"><button class="dh" onclick="agIrDia('${iso}')">${f.toLocaleDateString('es-UY',{weekday:'short', day:'numeric'})}</button>
+        ${l.map(t => { const d = datosTurno(t); return `<button class="ag-mini" style="background:${colorTipo(t.tipo)};${t.estado==='hecho'?'opacity:.5':''}" onclick="editarTurno('${t.id}')"><b>${esc(t.hora||'')} · ${esc(t.tipo||'')}</b>${esc(d.mascota||d.tutor||'')}</button>`; }).join('') || '<div class="ag-vacio">Sin turnos</div>'}
+        <button class="ag-libre" style="padding:6px" onclick="nuevoTurno('${iso}')">+ Turno</button></div>`; }).join('')}</div>`;
+  }
+}
+window.agMover = n => { agFecha = sumarDias(agFecha, agModo === 'dia' ? n : 7*n); renderAgenda(); };
+window.agHoy = () => { agFecha = hoyISO(); renderAgenda(); };
+window.agVista = m => { agModo = m; renderAgenda(); };
+window.agIrDia = iso => { agFecha = iso; agModo = 'dia'; renderAgenda(); };
+
+function pintarChipsTurno() {
+  $('tu-tipos').innerHTML = Object.keys(TIPOS_TURNO).map(t => `<button type="button" class="chip ${t===tuTipo?'on':''}" style="${t===tuTipo?`background:${colorTipo(t)};border-color:${colorTipo(t)}`:''}" onclick="tuElegirTipo('${t}')">${t}</button>`).join('');
+  $('tu-durs').innerHTML = DURS.map(m => `<button type="button" class="chip ${m===tuDur?'on':''}" onclick="tuElegirDur(${m})">${durTxt(m)}</button>`).join('');
+}
+window.tuElegirTipo = t => { tuTipo = t; if (t === 'Cirugía' && tuDur < 60) tuDur = 90; if (t === 'Peluquería' && tuDur < 60) tuDur = 60; pintarChipsTurno(); };
+window.tuElegirDur = m => { tuDur = m; pintarChipsTurno(); };
+function pintarSelTurno() {
+  const box = $('tu-sel');
+  if (turnoSel) { const s = socios.find(x => x.id === turnoSel.socioId), m = (s?.mascotas||[]).find(x => x.id === turnoSel.mascotaId);
+    box.innerHTML = `<span>🐾 ${esc(m?.nombre||'')} · ${esc(s?.nombre||'')}${s?.tel ? ' · ' + esc(s.tel) : ''}</span><button type="button" class="btn btn-outline" style="min-height:36px;padding:0 10px" onclick="tuQuitarSel()">Cambiar</button>`;
+    box.style.display = 'flex'; $('tu-buscar').style.display = 'none'; $('tu-libres').style.display = 'none';
+  } else { box.style.display = 'none'; $('tu-buscar').style.display = ''; $('tu-libres').style.display = ''; }
+}
+window.tuQuitarSel = () => { turnoSel = null; pintarSelTurno(); $('tu-buscar').value = ''; $('tu-buscar').focus(); };
+window.agBuscar = function() {
+  const q = sinTildes($('tu-buscar').value.trim()), dd = $('ag-drop');
+  if (q.length < 2) { dd.style.display = 'none'; return; }
+  const res = [];
+  socios.filter(s => !s.baja).forEach(s => (s.mascotas||[]).filter(m => !m.fallecida && m.id).forEach(m => {
+    if ((sinTildes(m.nombre) + ' ' + sinTildes(s.nombre) + ' ' + soloDigitos(s.ci)).includes(q) || soloDigitos(s.ci).includes(soloDigitos(q) || '§')) res.push({ s, m });
+  }));
+  dd.innerHTML = res.slice(0, 12).map(({s,m}) => `<div onclick="tuElegirMascota('${s.id}','${m.id}')"><strong>${esc(m.nombre)}</strong> <span style="color:#777">${esc(m.especie||'')}</span><div style="font-size:13px;color:#888">${esc(s.nombre)}${s.tel ? ' · ' + esc(s.tel) : ''}</div></div>`).join('') || '<div style="color:#888;cursor:default">Sin resultados: cargá los datos abajo.</div>';
+  dd.style.display = 'block';
+};
+window.tuElegirMascota = (socioId, mascotaId) => { turnoSel = { socioId, mascotaId }; $('ag-drop').style.display = 'none'; pintarSelTurno(); };
+function abrirTurno(t, pre) {
+  turnoEdit = t || null; pre = pre || {};
+  tuTipo = t?.tipo || pre.tipo || 'Consulta'; tuDur = Number(t?.dur) || pre.dur || 30;
+  $('tu-titulo').textContent = t ? '📅 Editar turno' : '📅 Nuevo turno';
+  $('tu-fecha').value = t?.fecha || pre.fecha || agFecha || hoyISO();
+  $('tu-hora').value = t?.hora || pre.hora || '';
+  $('tu-mascota').value = t && !t.socioId ? (t.mascota||'') : ''; $('tu-tutor').value = t && !t.socioId ? (t.tutor||'') : ''; $('tu-tel').value = t && !t.socioId ? (t.tel||'') : '';
+  $('tu-nota').value = t?.nota || ''; $('tu-buscar').value = ''; $('ag-drop').style.display = 'none';
+  turnoSel = t?.socioId ? { socioId: t.socioId, mascotaId: t.mascotaId } : (pre.socioId ? { socioId: pre.socioId, mascotaId: pre.mascotaId } : null);
+  $('tu-borrar').style.display = t ? '' : 'none';
+  pintarChipsTurno(); pintarSelTurno();
+  $('turno-overlay').classList.add('visible');
+  setTimeout(() => (turnoSel ? $('tu-hora') : $('tu-buscar')).focus(), 60);
+}
+window.nuevoTurno = (fecha, hora) => abrirTurno(null, { fecha: fecha || (($('tab-agenda')?.classList.contains('active')) ? agFecha : hoyISO()), hora });
+window.editarTurno = id => { const t = agenda.find(x => x.id === id); if (t) abrirTurno(t); };
+window.turnoDesdeFicha = () => { if (!fichaActual) return; abrirTurno(null, { fecha: hoyISO(), socioId: fichaActual.socioId, mascotaId: fichaActual.mascotaId }); };
+window.cerrarTurno = () => { $('turno-overlay').classList.remove('visible'); turnoEdit = null; };
+window.guardarTurno = async function() {
+  const fecha = $('tu-fecha').value, hora = $('tu-hora').value;
+  if (!fecha || !hora) { alert('Elegí la fecha y la hora del turno.'); return; }
+  const base = { fecha, hora, dur: tuDur, tipo: tuTipo, nota: $('tu-nota').value.trim(), estado: turnoEdit?.estado || 'pendiente', ts: turnoEdit?.ts || Date.now() };
+  let datos;
+  if (turnoSel) { const s = socios.find(x => x.id === turnoSel.socioId), m = (s?.mascotas||[]).find(x => x.id === turnoSel.mascotaId);
+    datos = { ...base, socioId: turnoSel.socioId, mascotaId: turnoSel.mascotaId, mascota: m?.nombre || '', tutor: s?.nombre || '', tel: s?.tel || '' };
+  } else {
+    const mascota = $('tu-mascota').value.trim(), tutor = $('tu-tutor').value.trim();
+    if (!mascota && !tutor) { alert('Elegí una mascota o escribí al menos el nombre de la mascota o del dueño.'); return; }
+    datos = { ...base, socioId: '', mascotaId: '', mascota, tutor, tel: $('tu-tel').value.trim() };
+  }
+  const choque = agenda.find(x => x.id !== turnoEdit?.id && x.fecha === fecha && x.hora === hora && x.estado !== 'hecho');
+  if (choque && !confirm(`Ya hay un turno a las ${hora} (${choque.tipo} · ${datosTurno(choque).mascota || datosTurno(choque).tutor}). ¿Agendar igual?`)) return;
+  $('tu-guardar').disabled = true;
+  try { await setDoc(doc(db, 'agenda', turnoEdit?.id || nuevoId()), datos); agFecha = fecha; cerrarTurno(); renderAgenda(); }
+  catch (e) { alert('No se pudo guardar el turno: ' + (e.code || e.message)); }
+  finally { $('tu-guardar').disabled = false; }
+};
+window.borrarTurno = async function() {
+  if (!turnoEdit || !confirm('¿Borrar este turno?')) return;
+  try { await deleteDoc(doc(db, 'agenda', turnoEdit.id)); cerrarTurno(); } catch (e) { alert('No se pudo borrar: ' + (e.code || e.message)); }
+};
+window.marcarTurno = async function(id) {
+  const t = agenda.find(x => x.id === id); if (!t) return;
+  try { await updateDoc(doc(db, 'agenda', id), { estado: t.estado === 'hecho' ? 'pendiente' : 'hecho' }); } catch (e) { alert('No se pudo actualizar: ' + (e.code || e.message)); }
+};
+window.recordarTurno = function(id) {
+  const t = agenda.find(x => x.id === id); if (!t) return;
+  const d = datosTurno(t), n = waNumero(d.tel); if (!n) { alert('No hay un teléfono válido para este turno.'); return; }
+  const dia = t.fecha === hoyISO() ? 'hoy' : t.fecha === sumarDias(hoyISO(), 1) ? 'mañana' : 'el ' + fechaDe(t.fecha).toLocaleDateString('es-UY', { weekday:'long', day:'numeric', month:'long' });
+  const nom = (d.tutor || '').split(' ')[0];
+  const msg = `¡Hola${nom ? ' ' + nom : ''}! Te recordamos el turno de *${d.mascota || 'tu mascota'}* (${(t.tipo||'').toLowerCase()}) ${dia} a las *${t.hora}* en ${nombreVet()}.${t.nota ? '\n' + t.nota : ''}\n\nSi no podés venir, avisanos por acá. ¡Gracias!`;
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+};
+document.addEventListener('click', e => { const dd = $('ag-drop'); if (dd && !e.target.closest('#ag-drop') && e.target.id !== 'tu-buscar') dd.style.display = 'none'; });
+setInterval(() => { if (agendaLoaded) renderAgHoy(); }, 5 * 60 * 1000);
 
 // ── CONTRASEÑA (finanzas y configuración) ─────────────────
 const CLAVE_INICIAL_HASH = 'c577f2bde2035d7249178cc0d10d2920a168b771c088b6302a4c5346dd5ad0f0';   // demo: 1234
