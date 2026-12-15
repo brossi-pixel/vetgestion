@@ -507,12 +507,11 @@ details.mas[open] summary { margin-bottom:10px; }
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('resumen',this)" aria-label="Inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Inicio</button>
-    <button class="tab" onclick="showTab('agenda',this)">📅 Agenda</button>
-    <button class="tab" onclick="showTab('socios',this)">👥 Socios</button>
-    <button class="tab" onclick="showTab('nuevo',this)">+ Nuevo</button>
-    <button class="tab" data-tab="clinica" onclick="showTab('clinica',this)">🩺 Clínica</button>
-    <button class="tab" onclick="showTab('cobros',this)">💰 Cobros</button>
-    <button class="tab" onclick="showTab('mora',this)">⚠️ Morosos</button>
+    <button class="tab" onclick="showTab('agenda',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Agenda</button>
+    <button class="tab" onclick="showTab('socios',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0"></path><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"></path></svg>Socios</button>
+    <button class="tab" data-tab="clinica" onclick="showTab('clinica',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v2a5 5 0 0 0 10 0v-2"></path><circle cx="20" cy="11" r="2"></circle></svg>Clínica</button>
+    <button class="tab" onclick="showTab('cobros',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>Cobros</button>
+    <button class="tab" onclick="showTab('mora',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.01"></path></svg>Morosos</button>
   </div>
 
   <div id="tab-resumen" class="section active">
@@ -557,6 +556,14 @@ details.mas[open] summary { margin-bottom:10px; }
       </div>
     </div>
     <div class="card">
+      <div id="avisos-box" style="display:none;margin:-4px 0 18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <h2 style="margin:0">💬 Avisos para mandar <span id="avisos-n" class="tipo-tag" style="background:#25D366;font-size:14px;vertical-align:3px"></span></h2>
+          <button class="btn btn-wa" id="avisos-sig" onclick="avisoSiguiente()">Enviar el siguiente</button>
+        </div>
+        <div class="ts2" style="font-size:14px;color:#5A6478;margin-bottom:8px">Vacunas, desparasitaciones y controles que vencen en los próximos 7 días o ya vencieron, y turnos de mañana. Cada toque abre WhatsApp con el mensaje listo.</div>
+        <div id="avisos-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">📅 Turnos de hoy</h2><div style="display:flex;gap:8px"><button class="btn btn-success" onclick="nuevoTurno()">+ Nuevo turno</button><button class="btn btn-outline" onclick="irA('agenda')">Ver agenda</button></div></div>
       <div id="ag-hoy"><div class="loading">Cargando...</div></div>
     </div>
@@ -1259,6 +1266,7 @@ function listo() { return sociosLoaded && cobrosLoaded; }
 
 function renderTodo() {
   if (!listo()) return;
+  if (!window._avisosIni) { window._avisosIni = true; setTimeout(() => cargarAvisos(), 300); }
   deudaCache = new Map();
   renderResumen(); renderSocios(); renderCobros(); renderMora();
 }
@@ -1286,7 +1294,7 @@ function aplicarClinica() {
 function initData() {
   unsubs.push(onSnapshot(collection(db,'agenda'), snap => {
     agenda = snap.docs.map(d => { const t = { id:d.id, ...d.data() }; if (t.tipo === 'Baño') t.tipo = 'Peluquería'; return t; });
-    agendaLoaded = true; renderAgenda(); renderAgHoy();
+    agendaLoaded = true; renderAgenda(); renderAgHoy(); cargarAvisos();
   }, () => { const e = $('ag-hoy'); if (e) e.innerHTML = '<div class="empty">No se pudo leer la agenda (revisá las reglas de Firebase).</div>'; }));
   unsubs.push(onSnapshot(doc(db,'config','clinica'), snap => {
     CLINICA = (snap.exists() && limpiarNombre(snap.data().nombre)) || 'Veterinaria Demo';
@@ -1494,6 +1502,7 @@ window.recordarTurno = function(id) {
   const nom = (d.tutor || '').split(' ')[0];
   const msg = `¡Hola${nom ? ' ' + nom : ''}! Te recordamos el turno de *${d.mascota || 'tu mascota'}* (${(t.tipo||'').toLowerCase()}) ${dia} a las *${t.hora}* en ${nombreVet()}.${t.nota ? '\n' + t.nota : ''}\n\nSi no podés venir, avisanos por acá. ¡Gracias!`;
   window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+  updateDoc(doc(db, 'agenda', id), { recordado: Date.now() }).then(() => cargarAvisos()).catch(() => {});
 };
 document.addEventListener('click', e => { const dd = $('ag-drop'); if (dd && !e.target.closest('#ag-drop') && e.target.id !== 'tu-buscar') dd.style.display = 'none'; });
 setInterval(() => { if (agendaLoaded) renderAgHoy(); }, 5 * 60 * 1000);
@@ -3164,7 +3173,7 @@ window.cargarVencimientos = async function() {
 };
 
 window.avisarVencimiento = async function(id) {
-  const it = (window._vencItems||[]).find(x => x.r.id === id);
+  const it = (window._vencItems||[]).concat(window._avisosVenc||[]).find(x => x.r.id === id);
   if (!it) return;
   const { r, s, m } = it;
   const n = waNumero(s.tel); if (!n) return;
@@ -3172,7 +3181,41 @@ window.avisarVencimiento = async function(id) {
   const que = r.tipo === 'vacuna' ? `la vacuna ${r.vacuna||''}`.trim() : r.tipo === 'desparasitacion' ? `la desparasitación ${String(r.tipoDesp||'').toLowerCase()}` : 'su control';
   const msg = `Hola ${s.nombre}, le recordamos desde *${CLINICA}* que a *${m.nombre}* le ${venc?'correspondía':'corresponde'} ${que} ${venc?'el':'el próximo'} ${fmtFecha(r.proxima)}.\n\nPuede pasar por la clínica o escribirnos para coordinar. ¡Lo esperamos!`;
   window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
-  try { await updateDoc(doc(db,'historia',id), { avisado: Date.now() }); cargarVencimientos(); } catch(e) {}
+  try { await updateDoc(doc(db,'historia',id), { avisado: Date.now() }); if ($('tab-clinica')?.classList.contains('active')) cargarVencimientos(); cargarAvisos(); } catch(e) {}
+};
+
+// ── AVISOS PARA MANDAR (vacunas, tratamientos y turnos de mañana) ──
+let avisosCargando = false;
+window.cargarAvisos = async function() {
+  const box = $('avisos-box'); if (!box || !listo() || avisosCargando) return;
+  avisosCargando = true;
+  try {
+    const hoy = hoyISO();
+    const snap = await getDocs(query(collection(db,'historia'), where('proxima','>=',sumarDias(hoy,-30)), where('proxima','<=',sumarDias(hoy,7))));
+    const venc = snap.docs.map(d => ({ id:d.id, ...d.data() }))
+      .filter(r => !r.reemplazada && !r.avisado)
+      .map(r => ({ r, ...buscarMascota(r.socioId, r.mascotaId) }))
+      .filter(x => x.s && x.m && !x.m.fallecida && waNumero(x.s.tel))
+      .sort((a,b) => a.r.proxima.localeCompare(b.r.proxima));
+    window._avisosVenc = venc;
+    const man = sumarDias(hoy, 1);
+    const turnos = (typeof agenda !== 'undefined' ? agenda : []).filter(t => t.fecha === man && t.estado !== 'hecho' && !t.recordado && waNumero(datosTurno(t).tel)).sort((a,b)=>(a.hora||'').localeCompare(b.hora||''));
+    const items = [...turnos.map(t => ({ k:'t', id:t.id, t })), ...venc.map(x => ({ k:'v', id:x.r.id, x }))];
+    window._avisos = items;
+    $('avisos-n').textContent = items.length;
+    box.style.display = items.length ? '' : 'none';
+    $('avisos-list').innerHTML = items.slice(0, 8).map(a => {
+      if (a.k === 't') { const d = datosTurno(a.t); return `<div class="turno"><div class="th" style="font-size:15px">Mañana ${esc(a.t.hora||'')}</div><div class="ti"><span class="tipo-tag" style="background:${colorTipo(a.t.tipo)}">Turno · ${esc(a.t.tipo||'')}</span><div class="tm">${esc(d.mascota||'')}</div><div class="ts2">${esc(d.tutor||'')}</div></div><div class="acc"><button class="wa" onclick="recordarTurno('${a.id}')">💬 Enviar</button></div></div>`; }
+      const { r, s, m } = a.x, vencido = r.proxima < hoy;
+      const que = r.tipo === 'vacuna' ? `Vacuna ${r.vacuna||''}` : r.tipo === 'desparasitacion' ? 'Desparasitación' : 'Control';
+      return `<div class="turno"><div class="th" style="font-size:15px;color:${vencido?'#C62828':'#1A2233'}">${vencido?'Venció':'Vence'} ${fmtFecha(r.proxima).slice(0,5)}</div><div class="ti"><span class="tipo-tag" style="background:${r.tipo==='vacuna'?'#1E8E5A':r.tipo==='desparasitacion'?'#B26A00':'#2F5DB8'}">${esc(que)}</span><div class="tm">${esc(m.nombre)}</div><div class="ts2">${esc(s.nombre)}</div></div><div class="acc"><button class="wa" onclick="avisarVencimiento('${r.id}')">💬 Enviar</button><button onclick="abrirFicha('${s.id}','${m.id}')" title="Abrir ficha">🩺</button></div></div>`;
+    }).join('') + (items.length > 8 ? `<div class="ts2" style="font-size:14px;color:#5A6478">Y ${items.length - 8} más: se van mostrando a medida que mandás.</div>` : '');
+  } catch (e) { box.style.display = 'none'; }
+  finally { avisosCargando = false; }
+};
+window.avisoSiguiente = function() {
+  const a = (window._avisos||[])[0]; if (!a) return;
+  if (a.k === 't') recordarTurno(a.id); else avisarVencimiento(a.id);
 };
 
 
