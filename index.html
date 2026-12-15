@@ -599,9 +599,10 @@ details.mas[open] summary { margin-bottom:10px; }
       <div class="modal-header"><h2 id="tu-titulo">📅 Nuevo turno</h2><button class="action-btn" onclick="cerrarTurno()" style="font-size:22px" aria-label="Cerrar">&times;</button></div>
       <div class="form-group full"><label>Tipo</label><div class="chips" id="tu-tipos"></div></div>
       <div class="form-row">
-        <div class="form-group"><label>Fecha</label><input type="date" id="tu-fecha"></div>
-        <div class="form-group"><label>Hora</label><input type="time" id="tu-hora" step="900"></div>
+        <div class="form-group"><label>Fecha</label><input type="date" id="tu-fecha" oninput="tuOcupado()"></div>
+        <div class="form-group"><label>Hora</label><input type="time" id="tu-hora" step="900" oninput="tuOcupado()"></div>
       </div>
+      <div id="tu-ocupado" style="font-size:14px;margin:-6px 0 10px;color:#5A6478"></div>
       <div class="form-group full"><label>Duración</label><div class="chips" id="tu-durs"></div></div>
       <div class="form-group full" style="position:relative"><label>Mascota</label>
         <div id="tu-sel" class="ag-sel" style="display:none"></div>
@@ -1367,6 +1368,14 @@ let agenda = [], agendaLoaded = false, agFecha = hoyISO(), agModo = 'dia', turno
 const TIPOS_TURNO = { 'Consulta':'#0E8C93', 'Vacuna':'#1E8E5A', 'Peluquería':'#C2185B', 'Cirugía':'#C62828', 'Control':'#2F5DB8', 'Otro':'#5A6478' };
 const DURS = [15, 30, 45, 60, 90, 120];
 const colorTipo = t => TIPOS_TURNO[t] || '#5A6478';
+const areaTurno = t => t === 'Peluquería' ? 'peluquería' : 'clínica';
+const aMin = h => { const [a,b] = String(h||'0:0').split(':'); return (parseInt(a)||0)*60 + (parseInt(b)||0); };
+const deMin = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+function choquesTurno(fecha, hora, dur, tipo, exceptoId) {
+  const ini = aMin(hora), fin = ini + (Number(dur)||30), area = areaTurno(tipo);
+  return agenda.filter(x => x.id !== exceptoId && x.fecha === fecha && x.estado !== 'hecho' && areaTurno(x.tipo) === area && x.hora
+    && aMin(x.hora) < fin && ini < aMin(x.hora) + (Number(x.dur)||30));
+}
 const isoDe = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 const fechaDe = iso => new Date(iso + 'T12:00:00');
 const lunesDe = iso => { const d = fechaDe(iso); const w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return isoDe(d); };
@@ -1425,9 +1434,19 @@ window.agHoy = () => { agFecha = hoyISO(); renderAgenda(); };
 window.agVista = m => { agModo = m; renderAgenda(); };
 window.agIrDia = iso => { agFecha = iso; agModo = 'dia'; renderAgenda(); };
 
+window.tuOcupado = function() {
+  const e = $('tu-ocupado'); if (!e) return;
+  const fecha = $('tu-fecha').value, area = areaTurno(tuTipo);
+  const ocup = agenda.filter(x => x.id !== turnoEdit?.id && x.fecha === fecha && x.estado !== 'hecho' && areaTurno(x.tipo) === area && x.hora)
+    .sort((a,b) => a.hora.localeCompare(b.hora));
+  const hora = $('tu-hora').value, ch = hora ? choquesTurno(fecha, hora, tuDur, tuTipo, turnoEdit?.id) : [];
+  if (ch.length) { const c = ch[0]; e.innerHTML = `<b style="color:#C62828">⚠ Se superpone en ${area} con ${esc(c.hora)}–${deMin(aMin(c.hora)+(Number(c.dur)||30))} (${esc(datosTurno(c).mascota || datosTurno(c).tutor)}).</b>`; return; }
+  e.innerHTML = ocup.length ? `Ocupado en ${area} ese día: ` + ocup.map(x => `${esc(x.hora)}–${deMin(aMin(x.hora)+(Number(x.dur)||30))}`).join(', ') : `${area.charAt(0).toUpperCase()+area.slice(1)}: día libre.`;
+};
 function pintarChipsTurno() {
   $('tu-tipos').innerHTML = Object.keys(TIPOS_TURNO).map(t => `<button type="button" class="chip ${t===tuTipo?'on':''}" style="${t===tuTipo?`background:${colorTipo(t)};border-color:${colorTipo(t)}`:''}" onclick="tuElegirTipo('${t}')">${t}</button>`).join('');
   $('tu-durs').innerHTML = DURS.map(m => `<button type="button" class="chip ${m===tuDur?'on':''}" onclick="tuElegirDur(${m})">${durTxt(m)}</button>`).join('');
+  tuOcupado();
 }
 window.tuElegirTipo = t => { tuTipo = t; if (t === 'Cirugía' && tuDur < 60) tuDur = 90; if (t === 'Peluquería' && tuDur < 60) tuDur = 60; pintarChipsTurno(); };
 window.tuElegirDur = m => { tuDur = m; pintarChipsTurno(); };
@@ -1480,8 +1499,8 @@ window.guardarTurno = async function() {
     if (!mascota && !tutor) { alert('Elegí una mascota o escribí al menos el nombre de la mascota o del dueño.'); return; }
     datos = { ...base, socioId: '', mascotaId: '', mascota, tutor, tel: $('tu-tel').value.trim() };
   }
-  const choque = agenda.find(x => x.id !== turnoEdit?.id && x.fecha === fecha && x.hora === hora && x.estado !== 'hecho');
-  if (choque && !confirm(`Ya hay un turno a las ${hora} (${choque.tipo} · ${datosTurno(choque).mascota || datosTurno(choque).tutor}). ¿Agendar igual?`)) return;
+  const choque = choquesTurno(fecha, hora, tuDur, tuTipo, turnoEdit?.id)[0];
+  if (choque && !confirm(`En ${areaTurno(tuTipo)} ya hay un turno de ${choque.hora} a ${deMin(aMin(choque.hora)+(Number(choque.dur)||30))} (${choque.tipo} · ${datosTurno(choque).mascota || datosTurno(choque).tutor}). ¿Agendar igual?`)) return;
   $('tu-guardar').disabled = true;
   try { await setDoc(doc(db, 'agenda', turnoEdit?.id || nuevoId()), datos); agFecha = fecha; cerrarTurno(); renderAgenda(); }
   catch (e) { alert('No se pudo guardar el turno: ' + (e.code || e.message)); }
